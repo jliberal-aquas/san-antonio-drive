@@ -1,0 +1,906 @@
+{
+  "initiative": "I1",
+  "items": [
+    {
+      "id": "F1",
+      "type": "feature",
+      "parent": "I1",
+      "title": "Primer tramo manejable: de la Redoma de San Antonio a la Redoma de Rosalito",
+      "acceptance": "Arranco en la Redoma de San Antonio, llego a Rosalito por el elevado o por debajo y regreso, puedo subir a las torres de OPS, hay tráfico y peatones, y ningún cruce bloqueado me deja salir.",
+      "test": "npx playwright test tests/e2e/full-drive.spec.ts",
+      "capabilities": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "spec": "work/specs/f1.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "1739d0f610009c90d00f8db58b0abff690467cd6"
+      ]
+    },
+    {
+      "id": "S1",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Vía, relieve y carro manejable",
+      "functional": "Arranco en la Redoma de San Antonio, acelero, giro, freno y llego a Rosalito; el velocímetro y la altura cambian con el terreno.",
+      "test": "npx playwright test tests/e2e/road.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "0e6d47139900c7f162d261d0a8190e897fd06935",
+        "8342602384d87125a7ec64e0764ed9c68f0bbd01",
+        "01c65e2173713e837bcbcf59ce5413d6be53ed23",
+        "73c475664cc5a5ec5cd4a90d3b396acc52e53a77"
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Elevado",
+      "functional": "Puedo subir al elevado y verlo desde arriba, o pasar por debajo, sin atravesarlo.",
+      "test": "npx playwright test tests/e2e/overpass.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "e1c37455e9d0e410fed85c90fde6f855ea009b1e",
+        "6c0ea07e3b0ae232f7ce480fd08c5ce50c335251",
+        "1f7813e6f39aa828efc1d7e3076d950c8e716cae"
+      ]
+    },
+    {
+      "id": "S3",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Subida a las torres OPS",
+      "functional": "Salgo de la avenida y subo manejando hasta las siete torres de OPS.",
+      "test": "npx playwright test tests/e2e/ops-climb.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "7064b80e70dcd4a77c638fcb6bde458d614e8e84",
+        "3ddb6fa97b73d68ba1430dc57c127d5681f33657",
+        "c2c82aea4ac061ae3f30610a2cb221e41ed62f31",
+        "4d4adacb63d07e00a22dbe7340794f59a937c81d"
+      ]
+    },
+    {
+      "id": "S4",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Bloqueos",
+      "functional": "En cada salida sin construir hay un bloqueo visible que detiene el carro.",
+      "test": "npx playwright test tests/e2e/roadblocks.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "c64ee11a6f644fb5bb65585d7dd271027cc056ed",
+        "5f3cfac51b0c099b3948454e59c5808566abcae2",
+        "0a1258a9b34ea9224601dcaee38b0b2f0d9f2db4"
+      ]
+    },
+    {
+      "id": "S5",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Complejo OPS",
+      "functional": "Veo el centro comercial OPS y sus siete torres de 20 pisos, en su sitio y con su fachada.",
+      "test": "npx playwright test tests/e2e/ops-complex.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "76f07b32564947b416cacfd8b56e9a48ef90907e",
+        "7876c98ec319df9bb627ebefb4930464970d79f6",
+        "0eb50e4efcfe18dbfc9f31d697bfab740323127c"
+      ]
+    },
+    {
+      "id": "S6",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Hitos",
+      "functional": "Reconozco los once hitos de la avenida en su sitio, incluidas las dos redomas.",
+      "test": "npx playwright test tests/e2e/landmarks.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "08e73235bdfe3dde86a95d64f232e2c60a4840a5",
+        "8514a05fca5a582766bceec83cdf0da076c91623",
+        "3fda5976a8e052a13a620327ea6e1d26f547f363"
+      ]
+    },
+    {
+      "id": "S7",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Demás edificios",
+      "functional": "Cada edificio del mapa junto a la avenida está en su sitio, con sus pisos y su fachada.",
+      "test": "npx playwright test tests/e2e/buildings.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "b8351eed0288f8c9824f665cad52178a474a07c6",
+        "99e2e68547344b0416233260b99044a252ead7c4",
+        "901b6888062c565628ee446fdc7db7e54ee63519"
+      ]
+    },
+    {
+      "id": "S8",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Ambiente",
+      "functional": "Veo árboles, palmas, postes en Y, cables, murales, brocales amarillos, sombras y cielo.",
+      "test": "npx playwright test tests/e2e/environment.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "5a125751b14ce6029251f7fad6f2091868d4ca7f",
+        "f589e9893c30a47dc82a138f59ddae8fe591e835",
+        "6c7046ce2409bdc37e258f1432144f6f15a627dc"
+      ]
+    },
+    {
+      "id": "S9",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Tráfico",
+      "functional": "Otros carros, autobuses y motos circulan, frenan detrás de mí y no se atraviesan.",
+      "test": "npx playwright test tests/e2e/traffic.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "8fa46de4baa92cd35df35b6f96d84362e05f9556",
+        "e8f38038c2e09c4775343498781816ec48837ba1",
+        "ea80a2011f7a9477150c510a800cae0711e5e616",
+        "4de154d168144ac932524387e0d3d572ce53b395"
+      ]
+    },
+    {
+      "id": "S10",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Peatones",
+      "functional": "Hay gente caminando por las aceras y nadie camina por la calzada.",
+      "test": "npx playwright test tests/e2e/pedestrians.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "fd11fd9fb42d6e9a21403d4f59e7a80be20e2a9b",
+        "2cfabc16d59010991b1bf923c91c700a19f5f645",
+        "276b9837ef83edc0ea52563d690c087522b62269"
+      ]
+    },
+    {
+      "id": "S11",
+      "type": "slice",
+      "parent": "F1",
+      "title": "Correcciones de la revisión",
+      "functional": "La cabina se ve como un carro por dentro, el tráfico no se congela en los arranques y nada crece ni camina donde no debe.",
+      "test": "npx playwright test tests/e2e/review-fixes.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "71d429e06c92b9380ab80ea38b4310fd58465d5c",
+        "845076b44810fe119af36953d8b5e5d35d25357d",
+        "167eae72bcc1de6eee98937f95f98fd30b919a4f"
+      ]
+    },
+    {
+      "id": "F2",
+      "type": "feature",
+      "parent": "I1",
+      "title": "Calidad de consola",
+      "acceptance": "Recorro el tramo con un carro que acelera, se inclina y suena, y la avenida, los carros y los edificios se ven con materiales, luz y detalle de un juego de PlayStation 4.",
+      "test": "npx playwright test tests/e2e/console-quality.spec.ts",
+      "capabilities": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "spec": "work/specs/f2.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "1f4b5004553993130b6ad7790f23dccaea65459b"
+      ]
+    },
+    {
+      "id": "S12",
+      "type": "slice",
+      "parent": "F2",
+      "title": "Manejo y suspensión",
+      "functional": "El carro acelera con fuerza, cambia de velocidad, se hunde al frenar, se inclina en las curvas y absorbe el brocal.",
+      "test": "npx playwright test tests/e2e/handling.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "74f3696461e59f5472818035dfb9e01226035d71",
+        "7002e4fa33dafc622a208f14bb22fe66e18fc806",
+        "f09fda37a933e6ff61b39780861f4ce8117ac952",
+        "937a21151ab3fb2f111b084ef1aef63099dda27b"
+      ]
+    },
+    {
+      "id": "S13",
+      "type": "slice",
+      "parent": "F2",
+      "title": "Sonido",
+      "functional": "Oigo el motor según las revoluciones, los cauchos, el viento, los choques, el tráfico y el ambiente; la tecla M los silencia.",
+      "test": "npx playwright test tests/e2e/sound.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "28092d1ffd91f319845592f98bf99263718746e3",
+        "a34282c8de158d45febb88115281a9030b01001b",
+        "7c0a2aaa5cb896fb5e9163519e8e3e7c65c3cb86"
+      ]
+    },
+    {
+      "id": "S14",
+      "type": "slice",
+      "parent": "F2",
+      "title": "Carros actuales",
+      "functional": "Mi carro y los demás tienen formas actuales, vidrios, luces, rines y pintura que refleja la calle.",
+      "test": "npx playwright test tests/e2e/vehicles.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "1f01307cfec91dd98c6498800ea749bc9602ffc9",
+        "15e1970754fa521011b4503c781fbef42af2509b",
+        "4371ef54f8bcf36c7c8e804b7d9da9842bad2e83"
+      ]
+    },
+    {
+      "id": "S15",
+      "type": "slice",
+      "parent": "F2",
+      "title": "Luz de consola",
+      "functional": "El sol, las sombras, los reflejos y el cielo dan volumen y contacto a toda la escena.",
+      "test": "npx playwright test tests/e2e/lighting.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "a72083d8fb733654e553ea76e34ad150035a5493",
+        "93ce415361123ab72db050d39497f4aae317e89d",
+        "265b265cfb3c74ec8cfe463f6e82ed20919f3b34"
+      ]
+    },
+    {
+      "id": "S16",
+      "type": "slice",
+      "parent": "F2",
+      "title": "Materiales de la calle",
+      "functional": "El asfalto, las aceras, el concreto y la grama muestran grano, desgaste y relieve de cerca y de lejos.",
+      "test": "npx playwright test tests/e2e/street-materials.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "76a05199762ad4683f08982fc38cf5331996df7c",
+        "85d225e5e51be24a2a9058d023ff334bad811c83",
+        "ec3e51960b265a0a60e82f9819488f9b4249dd01"
+      ]
+    },
+    {
+      "id": "S17",
+      "type": "slice",
+      "parent": "F2",
+      "title": "Fachadas fieles",
+      "functional": "Cada edificio conocido muestra los materiales, vidrios, manchas y detalles de sus fotos.",
+      "test": "npx playwright test tests/e2e/facades.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "4fefe5165a0700b8bc5e1564208330ec4240b1a4",
+        "96f97f81af8917b67edd4c328c090f7d0483d71f",
+        "da72d58c40e6817796656c07153c93a189f6b478"
+      ]
+    },
+    {
+      "id": "S18",
+      "type": "slice",
+      "parent": "F2",
+      "title": "Correcciones de la segunda revisión",
+      "functional": "El carro arranca siempre en la calzada, la cámara nunca se voltea, los frenos encienden solo al frenar y las piezas dibujadas de cerca no tienen defectos.",
+      "test": "npx playwright test tests/e2e/second-review.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "256d28222acb86e43bbad62d67a502ced13a296c",
+        "b0534106072a7ac1f58c6137d017f11cfdc18e69",
+        "b2565aa48550b235f5d516757a194ec115021ff1"
+      ]
+    },
+    {
+      "id": "F3",
+      "type": "feature",
+      "parent": "I1",
+      "title": "Deportivo, OPS fiel y Los Castores",
+      "acceptance": "Manejo un deportivo detallado con los cauchos a la vista, reconozco OPS como en las fotos y entro manejando a Los Castores y vuelvo a la avenida.",
+      "test": "npx playwright test tests/e2e/new-zone.spec.ts",
+      "capabilities": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "spec": "work/specs/f3.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "f88807543078af3addf0d29209436e7dfaf396d2"
+      ]
+    },
+    {
+      "id": "S19",
+      "type": "slice",
+      "parent": "F3",
+      "title": "Deportivo detallado",
+      "functional": "Manejo un deportivo bajo y ancho, con cauchos, rines, faros y cabina con volumen, que giran y se inclinan.",
+      "test": "npx playwright test tests/e2e/sports-car.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "7a9fa8466f909a09f234a1b015772627899f757a",
+        "47392d5b71c81d47370814fa447c1b408da26f19",
+        "25e75cb96233d99cc36392039ba7e20a3aa51730",
+        "45fd60371664f7a3dce54ed342c1275556dbde68",
+        "727d47e695c60404a610dcc883f9c87fcfe2c228"
+      ]
+    },
+    {
+      "id": "S20",
+      "type": "slice",
+      "parent": "F3",
+      "title": "OPS como en las fotos",
+      "functional": "Las torres, el centro comercial y el cerro de OPS tienen las formas, los colores y los detalles de las fotos.",
+      "test": "npx playwright test tests/e2e/ops-photos.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "9efa4abd8aac19ffc06273012df96fa3dbebd422",
+        "1f966b6db3250f8538c97a5a383643c952f00528",
+        "7ae03567ed720bd5cbc58d4296aa38a5be6a3e70"
+      ]
+    },
+    {
+      "id": "S21",
+      "type": "slice",
+      "parent": "F3",
+      "title": "Los Castores abierto",
+      "functional": "Entro desde la avenida a la avenida principal de Los Castores y a La Fraternidad, y regreso.",
+      "test": "npx playwright test tests/e2e/castores.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "7a80fe1acee371b5ef934b2677ff8cb709c8970d",
+        "4cd1f381e4f7d4ccf05c539ecb6fbfff3046e77b",
+        "6ba3b65ad221f3dd257e52919069d260d994bcf9",
+        "1a3b4e1b4690eed05e68c4fa9c4a70bcfc025d29"
+      ]
+    },
+    {
+      "id": "S22",
+      "type": "slice",
+      "parent": "F3",
+      "title": "Correcciones de la tercera revisión",
+      "functional": "El carro no se mete en brocales ni columnas, el tablero marca la velocidad, los cruces no tienen huecos y puedo reintentar si algo no carga.",
+      "test": "npx playwright test tests/e2e/third-review.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "0245236187dc41e40e317c204bfe84a9ce631056",
+        "99f1932387e8d5734107318609b02cf59976ab10",
+        "a2d28b0af6bdc84d92e80b574ce05daad7dfe51c"
+      ]
+    },
+    {
+      "id": "S23",
+      "type": "slice",
+      "parent": "F3",
+      "title": "Puerto propio",
+      "functional": "Abro la dirección que da el comando de arranque y sale el juego, aunque otro programa use el puerto 5173.",
+      "test": "npx playwright test tests/e2e/port.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-22",
+      "evidence": [
+        "71918dd38d21d091a580b251eddcd2f757babd1f",
+        "131403a4082e22296eb3633403c79a1e0ef4d389",
+        "f3c6d8eca1640b32dfc94bc01192835722057f55"
+      ]
+    },
+    {
+      "id": "F4",
+      "type": "feature",
+      "parent": "I1",
+      "title": "Detrás de El Picacho",
+      "acceptance": "Subo manejando desde la avenida hasta el colegio de Las Marianitas, y también llego por detrás de El Picacho, frente a Trébol Country, hasta la entrada cerrada de la Panamericana.",
+      "test": "npx playwright test tests/e2e/picacho.spec.ts",
+      "capabilities": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "spec": "work/specs/f4.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-23",
+      "evidence": [
+        "c01bfa3530953fba2a25dc76a81f0afacdb1daaf"
+      ]
+    },
+    {
+      "id": "S24",
+      "type": "slice",
+      "parent": "F4",
+      "title": "Terreno y subida a Las Marianitas",
+      "functional": "Subo por la calle Venezuela desde la avenida hasta el colegio, con sus curvas y su pendiente, y bajo por el otro lado.",
+      "test": "npx playwright test tests/e2e/climb.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-23",
+      "evidence": [
+        "fdecbae18f7a2ec53e4894433c400550e3ad5113",
+        "e0c2c5eb31751f9e67e647866743c10fa14e60fa",
+        "ca6b2aaabf11111f366aad3274cf13d122d50e4b"
+      ]
+    },
+    {
+      "id": "S25",
+      "type": "slice",
+      "parent": "F4",
+      "title": "Detrás de El Picacho hasta la Panamericana",
+      "functional": "Recorro la avenida Venezuela frente a Trébol Country y encuentro la Panamericana cerrada con un bloqueo.",
+      "test": "npx playwright test tests/e2e/behind-picacho.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-23",
+      "evidence": [
+        "b645d053569749c9f4d95ba3fcd93737e1452299",
+        "f5f1a0a9c3eafa9a038a5c722e2a692fb8f15b3a",
+        "50a142baaeed04495c1c01b8b52113b956c2e5af"
+      ]
+    },
+    {
+      "id": "S26",
+      "type": "slice",
+      "parent": "F4",
+      "title": "Edificios de la zona",
+      "functional": "Reconozco Trébol Country, Trébol Hill, el colegio y las casas de la subida, asentados en el cerro.",
+      "test": "npx playwright test tests/e2e/picacho-buildings.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-23",
+      "evidence": [
+        "6daadd12e99df861fd27f26d0e76c465321ea3ba",
+        "950cb59e2b3bb43065800c9c4cba280bd8b696f9",
+        "688c7704d7ff1cf243e943bfbbebafb362f42773"
+      ]
+    },
+    {
+      "id": "S27",
+      "type": "slice",
+      "parent": "F4",
+      "title": "Vida en la subida",
+      "functional": "Veo gente, plantas, postes y carros estacionados en las calles nuevas, y el juego sigue fluido.",
+      "test": "npx playwright test tests/e2e/picacho-life.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-23",
+      "evidence": [
+        "16131aaa1bf8adaebe317551d36af54a114e563f",
+        "355396bc36040e0771fb0d2d4c6e2aa99e19852d",
+        "456b7142fd25e1513ee5080f7f5c50bea0664e79"
+      ]
+    },
+    {
+      "id": "S28",
+      "type": "slice",
+      "parent": "F4",
+      "title": "Correcciones de la cuarta revisión",
+      "functional": "En la entrada de la Panamericana el carro no salta, ningún edificio nuevo tapa una calle, y el mapa y los letreros muestran la zona nueva sin parpadear.",
+      "test": "npx playwright test tests/e2e/fourth-review.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-23",
+      "evidence": [
+        "595c7ff8015c25f5126322767f631414949c21ab",
+        "a46afca920909cab6195d3cdc4de496ff4229602",
+        "f69b2078aad8e24115905519121a0766ab30a52d"
+      ]
+    },
+    {
+      "id": "F5",
+      "type": "feature",
+      "parent": "I1",
+      "title": "El pueblo y la subida por La Suiza",
+      "acceptance": "Salgo de la redoma de Rosalito, cruzo el pueblo, subo por La Suiza hasta el colegio de Las Marianitas sin encontrar cerrado el camino, y cada edificio que veo existe en el satélite.",
+      "test": "npx playwright test tests/e2e/town.spec.ts",
+      "capabilities": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "spec": "work/specs/f5.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "b6ff7493f0544465c259c1b43daa8f66dd42f948"
+      ]
+    },
+    {
+      "id": "S29",
+      "type": "slice",
+      "parent": "F5",
+      "title": "Quitar lo imaginado",
+      "functional": "Cada edificio puesto a ojo se cambió por un techo real, las 7 torres de OPS tienen su forma de dos cuerpos, y la entrada de Los Castores va pegada a la avenida, sin acera inventada.",
+      "test": "npx playwright test tests/e2e/satellite-built.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "f75fe54ea3f82f2af5d01c24caee46c9f05688a2",
+        "c5f8ad6bedcc40e06b525d7c1a2ff7d77e30a4a9",
+        "b66d10e0d6efe74513ca0cb5f86596154df7717c",
+        "7b7374623ba8c8cb34b9d966efa8ac47e6727ef7"
+      ]
+    },
+    {
+      "id": "S30",
+      "type": "slice",
+      "parent": "F5",
+      "title": "Agregar lo que falta en lo ya hecho",
+      "functional": "Veo La Poma Rosa, las torres de Residencia San Antonio, Mont Blanc y las demás casas y edificios reales que hoy faltan.",
+      "test": "npx playwright test tests/e2e/satellite-missing.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "9871cc3c13be07cf069f332f714182f9fd1f5c7c",
+        "1f0badfc3c132013bce276344fa074582feb4017",
+        "ba99ec0a6e25b9a28be332e41ae9a2b4777ad8ab"
+      ]
+    },
+    {
+      "id": "S31",
+      "type": "slice",
+      "parent": "F5",
+      "title": "Calle del pueblo hasta el colegio",
+      "functional": "Manejo desde la redoma de Rosalito por la calle Bolívar, cruzo el pueblo, subo por El Faro y llego al colegio por el tramo que estaba cerrado.",
+      "test": "npx playwright test tests/e2e/town-road.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "155d56874b191598ee6c6bc44c131a60b6dcf803",
+        "833e0868428b9db5469a48055413bb1cf1446664",
+        "5b00ce695fa2961911694a8743b867d5c10af417"
+      ]
+    },
+    {
+      "id": "S32",
+      "type": "slice",
+      "parent": "F5",
+      "title": "Edificios del pueblo",
+      "functional": "Reconozco la Plaza Bolívar, la iglesia San Antonio de Padua y los edificios del pueblo, con su forma, tamaño y color de techo.",
+      "test": "npx playwright test tests/e2e/town-buildings.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "eea4c24a619692e4065da165c4d9170d083bf27d",
+        "44141ad49a7114219eba36ad2c08097dbe97a914",
+        "865f18eada84d12d3312d3353af492a484abfb0b"
+      ]
+    },
+    {
+      "id": "S33",
+      "type": "slice",
+      "parent": "F5",
+      "title": "Edificios de la subida por La Suiza",
+      "functional": "Reconozco las casas y edificios de la subida por La Suiza y El Faro, asentados en el cerro y cada uno sobre su techo real.",
+      "test": "npx playwright test tests/e2e/suiza-buildings.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "372fd57eb43b380dff9c0ff509318a2c2d930535",
+        "54ad97d874862f46bf6cfb1215300b53bace8922",
+        "5efca7ccd3842c1555d131287b74bb417a788ba0"
+      ]
+    },
+    {
+      "id": "S34",
+      "type": "slice",
+      "parent": "F5",
+      "title": "Vida en el pueblo",
+      "functional": "Veo gente, carros en marcha y estacionados, postes y plantas en el pueblo y la subida, y el juego sigue fluido.",
+      "test": "npx playwright test tests/e2e/town-life.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "4e1f1435d1c186246b5905bef5ec76210286dfc3",
+        "7b74fbfc0c4f44bee0a846e5cd27f5c1ffebbc73",
+        "067bfc09e274c2a4b14f8c3c18fd8f641917b0f3"
+      ]
+    },
+    {
+      "id": "S35",
+      "type": "slice",
+      "parent": "F5",
+      "title": "Correcciones de la quinta revisión",
+      "functional": "Ningún edificio está metido dentro de otro, las casas del cerro tocan el suelo, la gente pisa la acera y el pueblo va tan fluido como la avenida.",
+      "test": "npx playwright test tests/e2e/fifth-review.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "ed1a2e252bec40019273da9f7760ce2361f752de",
+        "90c7199139b4acc84ba4a045618e624f53d81087",
+        "d7ae4389e0a5479796967fd00edeaeb2408d4492"
+      ]
+    },
+    {
+      "id": "S36",
+      "type": "slice",
+      "parent": "F5",
+      "title": "Techo de la iglesia",
+      "functional": "Vista desde cualquier lado, la iglesia tiene su techo completo sobre la nave, sin salirse hacia el jardín ni la calle.",
+      "test": "npx playwright test tests/e2e/church-roof.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "df3c21da3f920bc4b51f9178f21dcde0a3c6c145",
+        "a9c922b7cbf06acaefe5dca849b99e84b02d0cde",
+        "437d17966bbc1ffdacc8e30c18049c22fc632f79"
+      ]
+    },
+    {
+      "id": "B1",
+      "type": "bug",
+      "parent": "S35",
+      "title": "Tres detalles que quedaron de la etapa 5",
+      "test": "npx playwright test tests/e2e/leftovers.spec.ts",
+      "spec": "work/specs/b1.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "94ec21ff4654a300ba2da148d1e01c273cc04e82",
+        "0eb55ba7d9029afe3d9b81990b82671422cd6f98"
+      ]
+    },
+    {
+      "id": "B2",
+      "type": "bug",
+      "parent": "S35",
+      "title": "Losa y grama sobre la calle junto al colegio",
+      "test": "npx playwright test tests/e2e/school-corner.spec.ts",
+      "spec": "work/specs/b2.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-24",
+      "evidence": [
+        "9b67ba13066edd889567ed655ac8b4c14cb1d6f7",
+        "99aa0f73ff919536c2966dfa1d539eae87cdd976",
+        "6c7b8225e9327d893a873946b367a20b73b2a287"
+      ]
+    },
+    {
+      "id": "F6",
+      "type": "feature",
+      "parent": "I1",
+      "title": "Imagen y manejo de juego moderno",
+      "acceptance": "De día y de noche, la calle se ve con luz, texturas y ambiente de juego moderno, y el carro acelera, agarra, derrapa y frena como un deportivo.",
+      "test": "npx playwright test tests/e2e/modern-game.spec.ts",
+      "capabilities": [
+        "C1",
+        "C4"
+      ],
+      "spec": "work/specs/f6.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "f40e68b3ee8945f9126f869e737e3d943cd99f1f"
+      ]
+    },
+    {
+      "id": "S37",
+      "type": "slice",
+      "parent": "F6",
+      "title": "Manejo de deportivo",
+      "functional": "El carro acelera fuerte, gira suave con el teclado, agarra en la curva, derrapa con control y acepta cambios manuales y mando.",
+      "test": "npx playwright test tests/e2e/sports-handling.spec.ts",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "0776528c80ec893d5a9ad8bd701d56882e41cc54",
+        "eecf96cca13d428202beaddf9e65ab9e27bc2f74",
+        "f5e5b5a2d93e5fcb879a419b7174fc9708979180"
+      ]
+    },
+    {
+      "id": "S39",
+      "type": "slice",
+      "parent": "F6",
+      "title": "Luz del día, atardecer y noche",
+      "functional": "La tecla N cambia la hora; de noche alumbran los faros, los postes, las ventanas y los letreros.",
+      "test": "npx playwright test tests/e2e/day-and-night.spec.ts",
+      "priority": 2,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "e26555fa3fb92cdbc7300241612424bee1e68362",
+        "71658eb7791a20202022efd28786a71968a4cd01",
+        "1c35434f0af92fe9418ab7a285417775d8e2a2c9"
+      ]
+    },
+    {
+      "id": "S38",
+      "type": "slice",
+      "parent": "F6",
+      "title": "Humo, marcas y cámara",
+      "functional": "Al derrapar salen humo y marcas en el asfalto, y la cámara transmite velocidad.",
+      "test": "npx playwright test tests/e2e/skid-effects.spec.ts",
+      "priority": 3,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "9c56fb1e78b0c6dbcd4e15750e7e42dbece41b35",
+        "b66a87d5880e9912357a60d1e1922cb4066c3776",
+        "83810eb16cbbe81d54f39fa6a65cfffe63a22ace"
+      ]
+    },
+    {
+      "id": "S40",
+      "type": "slice",
+      "parent": "F6",
+      "title": "Superficies escaneadas",
+      "functional": "Asfalto, acera, paredes, techos y tierra se ven como material real de cerca y de lejos.",
+      "test": "npx playwright test tests/e2e/scanned-surfaces.spec.ts",
+      "priority": 4,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "5b3eaf5321f6f4d088e05e3decaa8349d6a7bf6c",
+        "aec203f88060d53c8d9fd227a0270dc09c64be68",
+        "a675e0eb63cb52e558dc2e8396d58a830878d978"
+      ]
+    },
+    {
+      "id": "S41",
+      "type": "slice",
+      "parent": "F6",
+      "title": "Vegetación",
+      "functional": "Árboles, matas y grama tienen hojas y volumen creíbles.",
+      "test": "npx playwright test tests/e2e/vegetation.spec.ts",
+      "priority": 5,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "6d071cb81ea1e3d5650f33a94079a93b7c87a245",
+        "e16195d83ac8f259c504b47edcacb224ed0ffece",
+        "9dcfcc054f0ae09640d4b020b0378120ccc529eb"
+      ]
+    },
+    {
+      "id": "S44",
+      "type": "slice",
+      "parent": "F6",
+      "title": "Carro asentado y calle con más detalle",
+      "functional": "Mi carro pisa la vía con su sombra debajo, no parece flotar, y el asfalto, las aceras y los árboles se ven con el contraste y el detalle de la imagen de ejemplo.",
+      "test": "npx playwright test tests/e2e/grounded-car.spec.ts",
+      "priority": 6,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "b7d171b41a5d292ecc7730992af081cf9c4e579e",
+        "dc72e414e01e81395f79b717a4038edc114a0a48",
+        "66c893aabedcaac848397e172d6f620394cdf607"
+      ]
+    },
+    {
+      "id": "B3",
+      "type": "bug",
+      "parent": "S44",
+      "title": "Mi carro pierde su sombra al acelerar",
+      "test": "npx playwright test tests/e2e/moving-shade.spec.ts",
+      "spec": "work/specs/b3.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "d3202669d30fa6c02f2020d7f5b42127405e0573",
+        "376957c8ccd0eda3540988726d976cde5ba69024",
+        "211c52052fa283189a1dbe0cfbbeae22ead48945"
+      ]
+    },
+    {
+      "id": "F7",
+      "type": "feature",
+      "parent": "I1",
+      "title": "La Gonzalera, La Morita y Las Polonias",
+      "acceptance": "Desde la avenida manejo hasta el final de La Morita y hasta el centro comercial Las Polonias, y vuelvo, entre los edificios que se ven en el satélite.",
+      "test": "npx playwright test tests/e2e/south-zone.spec.ts",
+      "capabilities": [
+        "C2",
+        "C3"
+      ],
+      "spec": "work/specs/f7.md",
+      "priority": 7,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "1d6c7c1687d6315c01f93307993790bdfb8c02e0"
+      ]
+    },
+    {
+      "id": "S42",
+      "type": "slice",
+      "parent": "F7",
+      "title": "Vías de La Gonzalera, La Morita y Las Polonias",
+      "functional": "Debajo del elevado doblo a la derecha y subo hasta La Morita o Las Polonias; las demás calles tienen bloqueo.",
+      "test": "npx playwright test tests/e2e/south-road.spec.ts",
+      "priority": 8,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "8bcf54d22be5e93ea7afb9bf03b40deaa30ad698",
+        "70d9c16324e299bbd81b82d2ce8e246be22dc938",
+        "ab8d3a2285833732f9055c19167a33d0ecc23b7d"
+      ]
+    },
+    {
+      "id": "S43",
+      "type": "slice",
+      "parent": "F7",
+      "title": "Edificios y vida de la zona nueva",
+      "functional": "Reconozco la iglesia, los centros comerciales, las torres y el colegio, y hay gente, postes y matas.",
+      "test": "npx playwright test tests/e2e/south-buildings.spec.ts",
+      "priority": 9,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "d9f6efe22461bea55f837aea289c67b722f15ff7",
+        "86827dadbe368640597b360e4c10b359c0057f0b",
+        "af74490baac26e458550e1a3a21615191abc3f1a"
+      ]
+    }
+  ]
+}

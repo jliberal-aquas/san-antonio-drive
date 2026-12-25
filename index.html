@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-VE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Maneja por la avenida Perimetral de San Antonio de los Altos."
+    />
+    <link rel="icon" href="data:," />
+    <title>San Antonio Drive</title>
+  </head>
+  <body data-state="loading">
+    <canvas id="scene"></canvas>
+    <div class="hud">
+      <div class="place">
+        <p data-hud="street"></p>
+        <p class="altitude"><span data-hud="altitude"></span> m sobre el nivel del mar</p>
+      </div>
+      <canvas id="map" width="380" height="380" aria-label="Mapa de la zona"></canvas>
+      <div class="gauge">
+        <p class="gear">
+          <span data-hud="gear">1</span><span data-hud="gearbox" hidden>MANUAL</span>
+        </p>
+        <p class="pace"><span data-hud="speed">0</span><span>km/h</span></p>
+        <p class="revs"><span data-hud="revs"></span></p>
+      </div>
+    </div>
+    <main class="menu">
+      <h1>San Antonio Drive</h1>
+      <p>Maneja por la Perimetral, desde la Redoma de San Antonio hasta la Redoma de Rosalito.</p>
+      <button id="drive" type="button" disabled>Manejar</button>
+      <ul class="keys">
+        <li><kbd>↑ ↓ ← →</kbd>Manejar</li>
+        <li><kbd>Espacio</kbd>Freno de mano</li>
+        <li><kbd>Q E</kbd>Bajar y subir cambios</li>
+        <li><kbd>T</kbd>Caja automática o manual</li>
+        <li><kbd>N</kbd>Día, atardecer y noche</li>
+        <li><kbd>C</kbd>Cambiar cámara</li>
+        <li><kbd>H</kbd>Corneta</li>
+        <li><kbd>M</kbd>Silenciar</li>
+        <li><kbd>R</kbd>Volver al inicio</li>
+        <li><kbd>Esc</kbd>Pausa</li>
+      </ul>
+      <p class="credits">
+        Mapa: ©
+        <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>,
+        licencia ODbL. Relieve: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and ©
+        Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and
+        ESA; all rights reserved. Las alturas del elevado y de los edificios son estimadas. Carro:
+        <cite>Car Concept</cite>, de Eric Chadwick (Darmstadt Graphics Group), licencia
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, modificado: sin
+        logotipos y con alerón, difusor y escapes.
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

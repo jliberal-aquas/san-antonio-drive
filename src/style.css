@@ -1,0 +1,206 @@
+:root {
+  --ink: #15191c;
+  --paper: #f6f2e8;
+  --kerb: #ffc22e;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--paper);
+  background: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  text-shadow: 0 1px 3px #0009;
+}
+[data-state='driving'] .hud {
+  opacity: 1;
+}
+.hud p {
+  margin: 0;
+}
+.place {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+}
+.place [data-hud='street'] {
+  font-size: 22px;
+  font-weight: 600;
+}
+.place .altitude {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.gauge {
+  position: absolute;
+  right: 32px;
+  bottom: 26px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.gauge [data-hud='speed'] {
+  font-size: 76px;
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.gauge .pace span:last-child {
+  display: block;
+  font-size: 15px;
+}
+.gauge .gear {
+  float: left;
+  margin: 26px 18px 0 0;
+  min-width: 34px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--kerb);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: none;
+}
+.gauge [data-hud='gearbox'] {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.gauge [data-hud='gearbox'][hidden] {
+  display: none;
+}
+.gauge .revs {
+  clear: both;
+  width: 190px;
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #15191cb8;
+}
+.revs span {
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  transform-origin: left;
+}
+.revs .high {
+  background: #e5383b;
+}
+#map {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: #15191cb8;
+  box-shadow: 0 0 0 3px var(--kerb);
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(24px, 6vw, 88px) clamp(28px, 7vh, 72px);
+  background: linear-gradient(to top, #15191cf0 0%, #15191c99 38%, #15191c00 72%);
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+[data-state='driving'] .menu {
+  opacity: 0;
+  visibility: hidden;
+}
+.menu h1 {
+  margin: 0;
+  font-size: clamp(44px, 7.4vw, 104px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.menu > p {
+  margin: 14px 0 26px;
+  max-width: 56ch;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.menu button {
+  align-self: flex-start;
+  border: 0;
+  border-radius: 6px;
+  padding: 15px 34px;
+  background: var(--kerb);
+  color: var(--ink);
+  font: 700 19px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.menu button:hover:enabled {
+  background: #ffd566;
+}
+.menu button:disabled {
+  background: #b8b2a2;
+  cursor: progress;
+}
+.menu button:disabled::after {
+  content: ' (cargando…)';
+  font-weight: 500;
+}
+.menu button:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+kbd {
+  font: 600 13px/1 inherit;
+  font-family: inherit;
+  padding: 3px 7px;
+  margin-right: 6px;
+  border-radius: 4px;
+  background: #f6f2e826;
+}
+.credits {
+  margin-top: 26px;
+  max-width: 110ch;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #d9d5ca;
+}
+.credits a {
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud,
+  .menu {
+    transition: none;
+  }
+}

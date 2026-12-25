@@ -1,0 +1,11 @@
+.tmp/
+dist/
+node_modules/
+public/
+data/
+docs/
+*.md
+backlog.json
+archive/
+package-lock.json
+tools/verify

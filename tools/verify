@@ -1,0 +1,1363 @@
+#!/usr/bin/env python3
+"""Deterministic gate for this repo. Run from the root: tools/verify [subcommand]."""
+
+import copy
+import datetime
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+CODES = {
+    "V01": "backlog and archive shape",
+    "V02": "one slice or bug in progress",
+    "V03": "items sorted",
+    "V04": "commit evidence for done work",
+    "V05": "memory matches work in progress",
+    "V06": "specs present with their headings",
+    "V07": "capability pages and relative links",
+    "V08": "file names",
+    "V09": "no secrets tracked",
+    "V10": "hooks installed",
+    "V11": "AGENTS.md size and marker",
+    "V12": "working tree equals index",
+    "V13": "history format and path classes",
+    "M01": "init is the first commit",
+    "M02": "refine",
+    "M03": "test goes in red",
+    "M04": "feat or fix goes in green",
+    "M05": "close conditions",
+    "M06": "check keeps the gate",
+    "M07": "docs",
+    "M08": "only close changes done work",
+    "M09": "only one item state changes",
+}
+
+HOOKS = {
+    ".githooks/pre-commit": "#!/bin/sh\nexec tools/verify\n",
+    ".githooks/commit-msg": '#!/bin/sh\nexec tools/verify commit-msg "$1"\n',
+}
+STATES = ["pending", "in_progress", "standby", "done", "cancelled"]
+OPEN_STATES = {"pending", "in_progress", "standby"}
+PREFIX = {"feature": "F", "slice": "S", "bug": "B", "tbd": "T"}
+FIELDS = {
+    "feature": ["parent", "title", "acceptance", "test", "capabilities", "spec"],
+    "slice": ["parent", "title", "functional", "test"],
+    "bug": ["parent", "title", "test", "spec"],
+    "tbd": ["spec"],
+}
+SPEC_HEADINGS = {
+    "feature": ["Pedido crudo", "Escenario", "Aceptación", "Slices", "Fuera de alcance"],
+    "bug": ["Pedido crudo", "Esperado", "Observado"],
+    "tbd": ["Pedido crudo"],
+}
+DOC_HEADINGS = [
+    "Resumen",
+    "Ejemplo de punta a punta",
+    "Cómo encaja",
+    "Cómo se prueba",
+    "Qué no cubre",
+]
+IGNORES = [".tmp/", ".env*", "*.pem", "*.key"]
+ALLOWED = {
+    "init": {"instruments", "rules", "plan", "tests", "docs", "product"},
+    "refine": {"plan"},
+    "test": {"tests", "plan"},
+    "feat": {"product", "docs", "plan"},
+    "fix": {"product", "docs", "plan"},
+    "close": {"plan"},
+    "check": {"instruments", "rules"},
+    "docs": {"docs"},
+}
+RULE_OF = {
+    "init": "M01",
+    "refine": "M02",
+    "test": "M03",
+    "feat": "M04",
+    "fix": "M04",
+    "close": "M05",
+    "check": "M06",
+    "docs": "M07",
+}
+SUBJECT = re.compile(
+    r"^(?:(init|refine|check|docs)|(test|feat|fix|close)\(([FSB][1-9]\d*)\)): [ -~]*[!-~]$"
+)
+MARKER = "constitution: aquas-light"
+# Cases and tests are independent; the cap keeps the computer usable.
+WORKERS = max(2, min(6, (os.cpu_count() or 4) // 2))
+
+
+class Problem(Exception):
+    """A broken rule: code, file and what to fix."""
+
+    def __init__(self, code, path, fix):
+        super().__init__(f"{code} {path}: {fix}")
+        self.code = code
+
+
+def clean_env():
+    return {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+
+def run_git(args, cwd=None, env=None, check=True, data=None):
+    result = subprocess.run(
+        ["git", "-c", "core.quotePath=false", *args],
+        cwd=cwd,
+        env=env,
+        input=data,
+        capture_output=True,
+        check=False,
+    )
+    if check and result.returncode:
+        raise RuntimeError(f"git {' '.join(args)}: {result.stderr.decode('utf-8', 'replace')}")
+    return result
+
+
+def git(*args, check=True):
+    return run_git(args, check=check).stdout.decode("utf-8", "replace")
+
+
+def lines(text):
+    return [line for line in text.splitlines() if line]
+
+
+def read(path):
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+
+
+def dump(value):
+    return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
+
+
+def write(path, text):
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8", newline="\n")
+
+
+def find_shell():
+    """Use the sh that ships with git, so tests behave the same from any terminal."""
+    if os.name != "nt":
+        return "/bin/sh"
+    for parent in Path(git("--exec-path").strip()).parents:
+        for candidate in (parent / "bin/sh.exe", parent / "usr/bin/sh.exe"):
+            if candidate.exists():
+                return str(candidate)
+    raise RuntimeError("sh from Git for Windows was not found")
+
+
+def run_command(command):
+    """Return (passed, tail of the output)."""
+    result = subprocess.run(
+        [find_shell(), "-c", command],
+        env=clean_env(),
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    output = result.stdout.decode("utf-8", "replace")
+    return result.returncode == 0, "\n".join(output.splitlines()[-30:])
+
+
+# --- repository state -------------------------------------------------------
+
+
+def has_head():
+    return run_git(["rev-parse", "-q", "--verify", "HEAD"], check=False).returncode == 0
+
+
+def load_worktree():
+    """Return (backlog, {archive path: archive}). Raises V01 on unreadable JSON."""
+    texts = {"backlog.json": read("backlog.json")}
+    for path in sorted(Path("archive").glob("*.json")):
+        texts[path.as_posix()] = read(path)
+    return parse_state(texts)
+
+
+def load_head():
+    if not has_head():
+        return {"product": {}, "commands": {}, "items": []}, {}
+    texts = {"backlog.json": git("show", "HEAD:backlog.json")}
+    for path in lines(git("ls-tree", "-r", "--name-only", "HEAD", "archive/")):
+        if path.endswith(".json"):
+            texts[path] = git("show", f"HEAD:{path}")
+    return parse_state(texts)
+
+
+def parse_state(texts):
+    parsed = {}
+    for path, text in texts.items():
+        if text is None:
+            raise Problem("V01", path, "the file is missing")
+        try:
+            parsed[path] = json.loads(text)
+        except ValueError as error:
+            raise Problem("V01", path, f"invalid JSON: {error}") from error
+        if not isinstance(parsed[path], dict) or not isinstance(parsed[path].get("items"), list):
+            raise Problem("V01", path, "it needs an object with an 'items' list")
+        if not all(isinstance(item, dict) for item in parsed[path]["items"]):
+            raise Problem("V01", path, "every item must be an object")
+    backlog = parsed.pop("backlog.json")
+    return backlog, parsed
+
+
+def archived_items(archives):
+    return [item for archive in archives.values() for item in archive["items"]]
+
+
+def all_items(state):
+    return state[0]["items"] + archived_items(state[1])
+
+
+def by_id(items):
+    return {item.get("id"): item for item in items}
+
+
+def number(identifier):
+    digits = re.sub(r"\D", "", str(identifier))
+    return int(digits) if digits else 0
+
+
+def sort_key(item):
+    rank = {"bug": 0, "tbd": 1}.get(item.get("type"), 2)
+    kind = 0 if item.get("type") == "feature" else 1
+    return rank, item.get("priority"), kind, number(item.get("id"))
+
+
+def descendants(items, identifier):
+    found = []
+    for item in items:
+        if item.get("parent") == identifier:
+            found.append(item)
+            found.extend(descendants(items, item["id"]))
+    return found
+
+
+def glob_regex(pattern):
+    out = ""
+    for part in re.split(r"(\*\*/|\*\*|\*|\?)", pattern):
+        out += {"**/": "(?:.*/)?", "**": ".*", "*": "[^/]*", "?": "[^/]"}.get(
+            part, re.escape(part)
+        )
+    return re.compile(out)
+
+
+def path_class(path, test_paths):
+    if path in ("tools/verify", ".gitignore") or path.startswith(".githooks/"):
+        return "instruments"
+    if path == "AGENTS.md":
+        return "rules"
+    if path in ("backlog.json", "work/memory.md") or path.startswith(("work/specs/", "archive/")):
+        return "plan"
+    if any(glob_regex(pattern).fullmatch(path) for pattern in test_paths):
+        return "tests"
+    if path == "README.md" or path.startswith("docs/"):
+        return "docs"
+    return "product"
+
+
+def class_errors(kind, files, test_paths):
+    bad = []
+    for path in files:
+        if kind == "check" and path == "backlog.json":
+            continue
+        if path_class(path, test_paths) not in ALLOWED[kind]:
+            bad.append(path)
+    return bad
+
+
+def history():
+    """Every commit, oldest first: hash, subject, kind, id, parents, files."""
+    if not has_head():
+        return []
+    raw = git(
+        "log", "--reverse", "--topo-order", "--no-renames", "--name-only",
+        "--format=%x01%H%x02%P%x02%s",
+    )
+    commits = []
+    for block in raw.split("\x01")[1:]:
+        head, *files = block.splitlines()
+        sha, parents, subject = head.split("\x02")
+        match = SUBJECT.match(subject)
+        commits.append({
+            "sha": sha,
+            "subject": subject,
+            "kind": (match[1] or match[2]) if match else None,
+            "id": match[3] if match else None,
+            "parents": parents.split(),
+            "files": [name for name in files if name],
+        })
+    return commits
+
+
+def positions(log, identifier, *kinds):
+    return [i for i, c in enumerate(log) if c["id"] == identifier and c["kind"] in kinds]
+
+
+def test_paths_by_commit(log):
+    """The test_paths in force at each commit, so a later change does not rewrite history."""
+    if not log:
+        return []
+    data = "".join(f"{c['sha']}:backlog.json\n" for c in log).encode()
+    raw = run_git(["cat-file", "--batch"], data=data).stdout
+    result, offset = [], 0
+    for _ in log:
+        end = raw.index(b"\n", offset)
+        header = raw[offset:end].split()
+        offset = end + 1
+        paths = []
+        if header[-1] != b"missing":
+            size = int(header[-1])
+            try:
+                paths = json.loads(raw[offset:offset + size])["product"]["test_paths"]
+            except (ValueError, KeyError, TypeError):
+                paths = []
+            offset += size + 1
+        result.append(paths)
+    return result
+
+
+# --- static checks ----------------------------------------------------------
+
+
+def is_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def is_text_list(value):
+    return isinstance(value, list) and all(is_text(entry) for entry in value)
+
+
+def item_shape(item, archived):
+    kind = item.get("type")
+    if kind not in PREFIX:
+        return "unknown type"
+    if not re.fullmatch(PREFIX[kind] + r"[1-9]\d*", str(item.get("id"))):
+        return f"the id must look like {PREFIX[kind]}1"
+    required = {"id", "type", "priority", "state", *FIELDS[kind]}
+    if item.get("state") == "cancelled":
+        required.add("reason")
+    if archived:
+        required |= {"closed_at", "evidence"}
+    if set(item) != required:
+        missing, extra = sorted(required - set(item)), sorted(set(item) - required)
+        return f"missing fields {missing}, unexpected fields {extra}"
+    if item["state"] not in STATES:
+        return f"state must be one of {STATES}"
+    if archived and item["state"] not in ("done", "cancelled"):
+        return "archived work must be done or cancelled"
+    if type(item["priority"]) is not int:
+        return "priority must be an integer"
+    for name in required - {"priority", "capabilities", "evidence"}:
+        if not is_text(item[name]):
+            return f"'{name}' must be a non-empty text"
+    for name in required & {"capabilities", "evidence"}:
+        if not is_text_list(item[name]):
+            return f"'{name}' must be a list of texts"
+    if archived and not is_date(item["closed_at"]):
+        return "closed_at must be a date like 2026-01-31"
+    return None
+
+
+def is_date(value):
+    try:
+        return datetime.date.fromisoformat(value).isoformat() == value
+    except (ValueError, TypeError):
+        return False
+
+
+def check_v01(ctx):
+    backlog = ctx["backlog"]
+    top = {"product", "commands", "initiatives", "capabilities", "items"}
+    if set(backlog) != top:
+        yield "backlog.json", f"the top level needs exactly {sorted(top)}"
+        return
+    product = backlog["product"]
+    if (
+        not isinstance(product, dict)
+        or set(product) != {"name", "kind", "language", "test_paths"}
+        or not is_text(product["name"])
+        or product["kind"] not in ("app", "book", "other")
+        or not isinstance(product["language"], str)
+        or not is_text_list(product["test_paths"])
+    ):
+        yield "backlog.json", "'product' needs name, kind, language and test_paths"
+    commands = backlog["commands"]
+    if (
+        not isinstance(commands, dict)
+        or set(commands) != {"lint"}
+        or not isinstance(commands["lint"], str)
+    ):
+        yield "backlog.json", "'commands' needs exactly 'lint', a text"
+    for group, prefix, fields in (
+        ("initiatives", "I", {"id", "title"}),
+        ("capabilities", "C", {"id", "name", "doc"}),
+    ):
+        entries = backlog[group]
+        if not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
+            yield "backlog.json", f"'{group}' must be a list of objects"
+            return
+        for entry in entries:
+            if (
+                set(entry) != fields
+                or not all(is_text(value) for value in entry.values())
+                or not re.fullmatch(prefix + r"[1-9]\d*", entry["id"])
+            ):
+                yield "backlog.json", f"bad entry in '{group}': it needs {sorted(fields)}"
+                return
+        ids = [entry["id"] for entry in entries]
+        if len(ids) != len(set(ids)):
+            yield "backlog.json", f"repeated id in '{group}'"
+    initiatives = {entry["id"] for entry in backlog["initiatives"]}
+    capabilities = {entry["id"] for entry in backlog["capabilities"]}
+    for path, archive in ctx["archives"].items():
+        if set(archive) != {"initiative", "items"} or archive["initiative"] not in initiatives:
+            yield path, "it needs an existing 'initiative' and 'items'"
+    everything = [("backlog.json", item, False) for item in backlog["items"]]
+    for path, archive in ctx["archives"].items():
+        everything += [(path, item, True) for item in archive["items"]]
+    kinds, seen = {i: "initiative" for i in initiatives}, set()
+    for path, item, archived in everything:
+        error = item_shape(item, archived)
+        if error:
+            yield path, f"{item.get('id')}: {error}"
+        if item.get("id") in seen:
+            yield path, f"{item.get('id')}: ids are never reused"
+        seen.add(item.get("id"))
+        kinds[item.get("id")] = item.get("type")
+    parents = {"feature": {"initiative"}, "slice": {"feature"}, "bug": {"feature", "slice", "bug"}}
+    for path, item, _ in everything:
+        kind = item.get("type")
+        if "parent" in item and kind in parents and (
+            kinds.get(item["parent"]) not in parents[kind] or item["parent"] == item["id"]
+        ):
+            yield path, f"{item.get('id')}: parent {item['parent']} is missing or of the wrong type"
+        if kind == "feature" and is_text_list(item.get("capabilities")):
+            for name in set(item["capabilities"]) - capabilities:
+                yield path, f"{item.get('id')}: capability {name} does not exist"
+
+
+def in_progress(backlog):
+    return [
+        item for item in backlog["items"]
+        if item.get("type") in ("slice", "bug") and item.get("state") == "in_progress"
+    ]
+
+
+def check_v02(ctx):
+    active = in_progress(ctx["backlog"])
+    if len(active) > 1:
+        yield "backlog.json", f"leave only one in progress, not {[i['id'] for i in active]}"
+
+
+def check_v03(ctx):
+    items = ctx["backlog"]["items"]
+    try:
+        ordered = sorted(items, key=sort_key)
+    except TypeError:
+        return
+    if ordered != items:
+        yield "backlog.json", "run tools/verify sort"
+
+
+def check_v04(ctx):
+    log = ctx["log"]
+    work = [("backlog.json", item) for item in ctx["backlog"]["items"]]
+    for path, archive in ctx["archives"].items():
+        work += [(path, item) for item in archive["items"]]
+    for path, item in work:
+        if item.get("type") in ("slice", "bug") and item.get("state") == "done":
+            if not has_pair(log, item):
+                yield path, f"{item['id']} is done without a test commit before its feat or fix"
+    if has_head():
+        for item in archived_items(load_head()[1]):
+            if item["type"] == "feature":
+                for kind in ("test", "close"):
+                    if not positions(log, item["id"], kind):
+                        yield "archive/", f"{item['id']} has no {kind}({item['id']}) commit"
+    for path, archive in ctx["archives"].items():
+        for item in archive["items"]:
+            own = {c["sha"]: c["kind"] for c in log if c["id"] == item.get("id")}
+            needed = {sha for sha, kind in own.items() if kind != "close"}
+            evidence = set(item.get("evidence") or [])
+            if not needed <= evidence <= set(own):
+                yield path, f"{item.get('id')}: evidence must list its own commits before closing"
+
+
+def has_pair(log, item):
+    tests = positions(log, item["id"], "test")
+    builds = positions(log, item["id"], "fix" if item["type"] == "bug" else "feat")
+    return bool(tests and builds and tests[0] < builds[-1])
+
+
+def check_v05(ctx):
+    memory = read("work/memory.md")
+    if memory is None:
+        yield "work/memory.md", "the file is missing"
+        return
+    active = in_progress(ctx["backlog"])
+    if not active:
+        if memory.strip():
+            yield "work/memory.md", "empty it: nothing is in progress"
+        return
+    first = memory.splitlines()[0] if memory else ""
+    for item in active:
+        if not re.search(rf"\b{item['id']}\b", first):
+            yield "work/memory.md", f"the first line must name {item['id']}"
+
+
+def headings(text):
+    return re.findall(r"^## (.+?)\s*$", text, re.MULTILINE)
+
+
+def check_v06(ctx):
+    for item in ctx["backlog"]["items"]:
+        wanted = SPEC_HEADINGS.get(item.get("type"))
+        if not wanted or not is_text(item.get("spec")):
+            continue
+        text = read(item["spec"])
+        if text is None:
+            yield item["spec"], f"write the spec of {item['id']}"
+            continue
+        missing = [title for title in wanted if title not in headings(text)]
+        if missing:
+            yield item["spec"], f"add the headings {missing}"
+
+
+def relative_links(path):
+    text = re.sub(r"^```.*?^```", "", read(path) or "", flags=re.MULTILINE | re.DOTALL)
+    for target in re.findall(r"\]\(<?([^)>\s]+)>?[^)]*\)", text):
+        if not re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:|#|/", target):
+            local = target.split("#")[0]
+            yield target, os.path.normpath(os.path.join(os.path.dirname(path), local))
+
+
+def check_v07(ctx):
+    if ctx["backlog"].get("product", {}).get("kind") == "book":
+        return
+    docs = {c.get("id"): c.get("doc") for c in ctx["backlog"].get("capabilities", [])}
+    linked = {target for _, target in relative_links("README.md")}
+    used = {
+        name for item in archived_items(ctx["archives"])
+        for name in item.get("capabilities", [])
+    }
+    for name in sorted(used):
+        page = docs.get(name)
+        if not page:
+            continue
+        text = read(page)
+        if text is None:
+            yield page, f"write the page of capability {name}"
+            continue
+        if [title for title in headings(text) if title in DOC_HEADINGS] != DOC_HEADINGS:
+            yield page, f"it needs these headings in order: {DOC_HEADINGS}"
+        if os.path.normpath(page) not in linked:
+            yield "README.md", f"link {page}"
+    for path in ctx["tracked"]:
+        if path == "README.md" or (path.startswith("docs/") and path.endswith(".md")):
+            for target, local in relative_links(path):
+                if not os.path.exists(local):
+                    yield path, f"the link {target} does not resolve"
+
+
+def check_v08(ctx):
+    for path in ctx["tracked"]:
+        if path in ("README.md", "AGENTS.md"):
+            continue
+        if not all(re.fullmatch(r"[a-z0-9._-]+", part) for part in path.split("/")):
+            yield path, "use lowercase ASCII, digits, '-', '_' or '.'"
+    for item in ctx["backlog"]["items"]:
+        if "spec" in item and item["spec"] != f"work/specs/{str(item.get('id')).lower()}.md":
+            yield "backlog.json", f"{item.get('id')}: the spec path must use the lowercase id"
+    for path, archive in ctx["archives"].items():
+        if path != f"archive/{str(archive.get('initiative')).lower()}.json":
+            yield path, "name it after its initiative, in lowercase"
+
+
+def check_v09(ctx):
+    for path in ctx["tracked"]:
+        name = path.rsplit("/", 1)[-1].lower()
+        if name.startswith(".env") or name.endswith((".pem", ".key")):
+            yield path, "stop tracking it: it may hold a secret"
+    missing = [rule for rule in IGNORES if rule not in (read(".gitignore") or "").splitlines()]
+    if missing:
+        yield ".gitignore", f"add {missing}"
+
+
+def check_v10(ctx):
+    if git("config", "--get", "core.hooksPath", check=False).strip() != ".githooks":
+        yield ".git/config", "run: git config core.hooksPath .githooks"
+    for path, content in HOOKS.items():
+        if read(path) != content:
+            yield path, "restore the exact hook content"
+        mode = git("ls-files", "-s", "--", path)[:6]
+        if mode != "100755" or not os.access(path, os.X_OK):
+            yield path, f"run: git update-index --chmod=+x {path}"
+
+
+def check_v11(ctx):
+    text = (read("AGENTS.md") or "").splitlines()
+    if MARKER not in text:
+        yield "AGENTS.md", f"add the line '{MARKER}'"
+    if len(text) >= 150:
+        yield "AGENTS.md", "keep it under 150 lines"
+
+
+def check_v12(ctx):
+    for line in lines(git("status", "--porcelain", "--untracked-files=all", "--no-renames")):
+        if line[1] != " ":
+            yield line[3:], "stage it, ignore it or remove it"
+
+
+def check_v13(ctx):
+    for index, (commit, paths) in enumerate(zip(ctx["log"], test_paths_by_commit(ctx["log"]))):
+        name = commit["sha"][:9]
+        if commit["kind"] is None or len(commit["parents"]) > 1:
+            yield name, f"commit out of format: {commit['subject']}"
+            continue
+        if (commit["kind"] == "init") != (index == 0):
+            yield name, "only the first commit is init"
+        bad = class_errors(commit["kind"], commit["files"], paths)
+        if bad:
+            yield name, f"a {commit['kind']} commit cannot touch {bad}"
+
+
+STATIC = {
+    "V01": check_v01, "V02": check_v02, "V03": check_v03, "V04": check_v04,
+    "V05": check_v05, "V06": check_v06, "V07": check_v07, "V08": check_v08,
+    "V09": check_v09, "V10": check_v10, "V11": check_v11, "V12": check_v12,
+    "V13": check_v13,
+}
+
+
+def static_problems():
+    try:
+        backlog, archives = load_worktree()
+    except Problem as problem:
+        return [problem]
+    ctx = {
+        "backlog": backlog,
+        "archives": archives,
+        "tracked": lines(git("ls-files")),
+        "log": history(),
+    }
+    problems = []
+    for code, check in STATIC.items():
+        problems += [Problem(code, path, fix) for path, fix in check(ctx)]
+        if code == "V01" and problems:
+            break
+    return problems
+
+
+# --- regression -------------------------------------------------------------
+
+
+def regression_error():
+    """None when lint and every done test pass; otherwise what failed."""
+    state = load_worktree()
+    commands = {}
+    if state[0]["commands"]["lint"]:
+        commands[state[0]["commands"]["lint"]] = "lint"
+    for item in all_items(state):
+        if item["state"] == "done":
+            commands.setdefault(item["test"], item["id"])
+    with ThreadPoolExecutor(min(3, WORKERS)) as pool:
+        results = list(pool.map(run_command, commands))
+    failed = [
+        f"{owner} failed: {command}\n{output}"
+        for (command, owner), (passed, output) in zip(commands.items(), results)
+        if not passed
+    ]
+    return "\n".join(failed) or None
+
+
+# --- closing ----------------------------------------------------------------
+
+
+def closed_state(state, identifier, date, log):
+    """Pure result of closing an item: (backlog, archives, specs to delete)."""
+    backlog, archives = copy.deepcopy(state)
+    items = backlog["items"]
+    item = by_id(items)[identifier]
+    item["state"] = "done"
+    moved, target = [], None
+    if item["type"] == "feature":
+        moved = [item, *descendants(items, identifier)]
+        target = item["parent"]
+    elif item["type"] == "bug":
+        for archive in archives.values():
+            if item["parent"] in by_id(archive["items"]):
+                moved, target = [item], archive["initiative"]
+    if moved:
+        path = f"archive/{target.lower()}.json"
+        archive = archives.setdefault(path, {"initiative": target, "items": []})
+        for entry in moved:
+            entry["closed_at"] = date
+            entry["evidence"] = [c["sha"] for c in log if c["id"] == entry["id"]]
+            archive["items"].append(entry)
+        ids = {entry["id"] for entry in moved}
+        backlog["items"] = [entry for entry in items if entry["id"] not in ids]
+    return backlog, archives, [entry["spec"] for entry in moved if "spec" in entry]
+
+
+def close_error(state, identifier, log):
+    """What blocks closing, without running tests."""
+    item = by_id(state[0]["items"]).get(identifier)
+    if item is None:
+        return f"{identifier} is not in the backlog"
+    if item["type"] in ("slice", "bug"):
+        if item["state"] != "in_progress":
+            return f"{identifier} is not in progress"
+        if not has_pair(log, item):
+            return f"{identifier} needs a test commit and then a feat or fix commit"
+        return None
+    if item["type"] != "feature":
+        return f"{identifier} cannot be closed: refine it first"
+    if item["state"] not in OPEN_STATES:
+        return f"{identifier} is not open"
+    children = descendants(state[0]["items"], identifier)
+    pending = [c["id"] for c in children if c["state"] not in ("done", "cancelled")]
+    if pending or not children:
+        return f"{identifier} still has open work: {pending or 'it has no slices'}"
+    tests = positions(log, identifier, "test")
+    if not tests:
+        return f"{identifier} has no test({identifier}) commit"
+    review = Path(".tmp/review") / identifier
+    if not review.is_dir() or not any(path.is_file() for path in review.rglob("*")):
+        return f"put the artifact to review in {review.as_posix()}/"
+    if state[0]["product"]["kind"] == "app":
+        docs = {c["id"]: c["doc"] for c in state[0]["capabilities"]}
+        for name in item["capabilities"]:
+            if not git("diff", "--name-only", log[tests[0]]["sha"], "HEAD", "--", docs[name]):
+                return f"update {docs[name]}: it has not changed since test({identifier})"
+    return None
+
+
+# --- commit rules -----------------------------------------------------------
+
+
+def staged_files():
+    if has_head():
+        return lines(git("diff", "--cached", "--name-only", "--no-renames", "HEAD"))
+    return lines(git("ls-files"))
+
+
+def only_one_state_changed(old, new):
+    stripped_old, stripped_new = copy.deepcopy(old), copy.deepcopy(new)
+    if len(stripped_old["items"]) != len(stripped_new["items"]):
+        return False
+    changed = 0
+    for before, after in zip(stripped_old["items"], stripped_new["items"]):
+        states = before.pop("state", None), after.pop("state", None)
+        if states[0] != states[1]:
+            changed += 1
+            if not set(states) <= OPEN_STATES:
+                return False
+    return changed <= 1 and stripped_old == stripped_new
+
+
+def done_ids(state):
+    return {item["id"] for item in all_items(state) if item.get("state") == "done"}
+
+
+def commit_rules(message_file):
+    text = Path(message_file).read_text(encoding="utf-8")
+    subject = next(
+        (line for line in text.splitlines() if line.strip() and not line.startswith("#")), ""
+    ).rstrip()
+    match = SUBJECT.match(subject)
+    if not match:
+        raise Problem("V13", "message", "write '<type>(<id>): <ASCII subject>'")
+    kind, identifier = match[1] or match[2], match[3]
+    if (kind == "init") == has_head():
+        raise Problem("M01", "message", "init is the first commit, and only the first")
+    if kind == "check" and os.environ.get("VERIFY_JUDGE") != "head":
+        judge_with_head(message_file)
+        return
+    code = RULE_OF[kind]
+    old, new, files, log = load_head(), load_worktree(), staged_files(), history()
+    bad = class_errors(kind, files, new[0]["product"]["test_paths"])
+    if bad:
+        raise Problem(code, ", ".join(bad), f"a {kind} commit cannot touch these files")
+    if kind == "refine":
+        rule_refine(old, new, log)
+    if kind != "close":
+        touched = [f for f in files if re.fullmatch(r"archive/.*\.json", f)]
+        if touched or done_ids(old) != done_ids(new):
+            raise Problem("M08", "backlog.json", "only tools/verify close changes finished work")
+    if kind in ("test", "feat", "fix", "docs") and not only_one_state_changed(old[0], new[0]):
+        raise Problem("M09", "backlog.json", "only the open state of one item may change here")
+    if kind == "test":
+        rule_test(new, identifier, files)
+    elif kind in ("feat", "fix"):
+        rule_build(kind, new, identifier, files, log)
+    elif kind == "close":
+        rule_close(old, new, identifier, files, log)
+    elif kind == "check":
+        rule_check(old, new)
+
+
+def rule_refine(old, new, log):
+    current = by_id(all_items(new))
+    for item in all_items(old):
+        if positions(log, item["id"], "test"):
+            if current.get(item["id"], {}).get("test") != item["test"]:
+                raise Problem(
+                    "M02", "backlog.json", f"{item['id']} already has its test: do not change it"
+                )
+
+
+def rule_test(state, identifier, files):
+    item = by_id(state[0]["items"]).get(identifier)
+    if item is None:
+        raise Problem("M03", "backlog.json", f"{identifier} is not in the backlog")
+    paths = state[0]["product"]["test_paths"]
+    if not any(path_class(name, paths) == "tests" for name in files):
+        raise Problem("M03", "tests", "change at least one test file")
+    if run_command(item["test"])[0]:
+        raise Problem("M03", item["test"], "the test must fail before the work exists")
+
+
+def rule_build(kind, state, identifier, files, log):
+    item = by_id(state[0]["items"]).get(identifier)
+    if item is None or (kind == "fix") != (item["type"] == "bug"):
+        raise Problem("M04", "backlog.json", f"{kind}({identifier}) needs an open item of its type")
+    if not positions(log, identifier, "test"):
+        raise Problem("M04", "history", f"commit test({identifier}) first")
+    paths = state[0]["product"]["test_paths"]
+    if not any(path_class(name, paths) == "product" for name in files):
+        raise Problem("M04", "product", "change at least one product file")
+    passed, output = run_command(item["test"])
+    if not passed:
+        raise Problem("M04", item["test"], f"the test must pass\n{output}")
+    error = regression_error()
+    if error:
+        raise Problem("M04", "regression", error)
+
+
+def rule_close(old, new, identifier, files, log):
+    error = close_error(old, identifier, log)
+    if error:
+        raise Problem("M05", "backlog.json", error)
+    before = by_id(archived_items(old[1]))
+    dates = {i.get("closed_at") for i in archived_items(new[1]) if i.get("id") not in before}
+    date = dates.pop() if dates else datetime.date.today().isoformat()
+    if dates or not is_date(date):
+        raise Problem("M05", "archive/", "closed_at must be one valid date")
+    backlog, archives, specs = closed_state(old, identifier, date, log)
+    if (backlog, archives) != new or (read("work/memory.md") or "").strip():
+        raise Problem("M05", "backlog.json", f"run tools/verify close {identifier}")
+    changed = {path for path in archives if archives[path] != old[1].get(path)}
+    if any(os.path.exists(spec) for spec in specs) or not set(files) <= {
+        "backlog.json", "work/memory.md", *changed, *specs
+    }:
+        raise Problem("M05", "work/", f"run tools/verify close {identifier}")
+    passed, output = run_command(by_id(all_items(new))[identifier]["test"])
+    if not passed:
+        raise Problem("M05", identifier, f"its test must pass\n{output}")
+    error = regression_error()
+    if error:
+        raise Problem("M05", "regression", error)
+
+
+def judge_with_head(message_file):
+    """A new gate is judged by the gate already in HEAD, never by itself."""
+    write(".tmp/verify-head", git("show", "HEAD:tools/verify"))
+    result = subprocess.run(
+        [sys.executable, ".tmp/verify-head", "commit-msg", message_file],
+        env={**os.environ, "VERIFY_JUDGE": "head"},
+        check=False,
+    )
+    if result.returncode:
+        sys.exit(result.returncode)
+
+
+def quoted_codes(source):
+    return set(re.findall(r'"([VM]\d\d)":', source))
+
+
+def rule_check(old, new):
+    before, after = copy.deepcopy(old[0]), copy.deepcopy(new[0])
+    for backlog in (before, after):
+        backlog["commands"] = None
+        backlog["product"]["test_paths"] = None
+    if before != after:
+        raise Problem("M06", "backlog.json", "only commands and test_paths may change here")
+    lost = quoted_codes(git("show", "HEAD:tools/verify")) - quoted_codes(read("tools/verify") or "")
+    if lost:
+        raise Problem("M06", "tools/verify", f"these checks disappeared: {sorted(lost)}")
+    env = {k: v for k, v in clean_env().items() if k != "VERIFY_JUDGE"}
+    if subprocess.run([sys.executable, "tools/verify", "self"], env=env, check=False).returncode:
+        raise Problem("M06", "tools/verify", "tools/verify self must pass")
+    error = regression_error()
+    if error:
+        raise Problem("M06", "regression", error)
+
+
+# --- commands ---------------------------------------------------------------
+
+
+def command_static():
+    problems = static_problems()
+    for problem in problems:
+        print(problem)
+    if not problems:
+        print(f"{len(STATIC)} static checks passed")
+    return 1 if problems else 0
+
+
+def command_regression():
+    error = regression_error()
+    print(error or "regression passed")
+    return 1 if error else 0
+
+
+def command_commit_msg(message_file):
+    try:
+        commit_rules(message_file)
+    except Problem as problem:
+        print(problem)
+        return 1
+    return 0
+
+
+def command_sort():
+    backlog, _ = load_worktree()
+    backlog["items"].sort(key=sort_key)
+    write("backlog.json", dump(backlog))
+    return 0
+
+
+def command_start(identifier):
+    backlog, _ = load_worktree()
+    item = by_id(backlog["items"]).get(identifier)
+    if item is None or item["type"] not in ("slice", "bug"):
+        print(f"{identifier} is not a slice or bug of the backlog")
+        return 1
+    if in_progress(backlog):
+        print(f"{in_progress(backlog)[0]['id']} is already in progress")
+        return 1
+    if item["state"] not in ("pending", "standby"):
+        print(f"{identifier} is {item['state']}")
+        return 1
+    item["state"] = "in_progress"
+    write("backlog.json", dump(backlog))
+    write("work/memory.md", f"{identifier}: {item['title']}\n")
+    return 0
+
+
+def command_close(identifier):
+    if git("status", "--porcelain").strip():
+        print("the working tree must be clean")
+        return 1
+    if git("config", "--get", "core.hooksPath", check=False).strip() != ".githooks":
+        print("run: git config core.hooksPath .githooks")
+        return 1
+    state, log = load_worktree(), history()
+    error = close_error(state, identifier, log)
+    if error:
+        print(Problem("M05", "backlog.json", error))
+        return 1
+    today = datetime.date.today().isoformat()
+    backlog, archives, specs = closed_state(state, identifier, today, log)
+    write("backlog.json", dump(backlog))
+    for path, archive in archives.items():
+        if archive != state[1].get(path):
+            write(path, dump(archive))
+    for spec in specs:
+        Path(spec).unlink(missing_ok=True)
+    write("work/memory.md", "")
+    git("add", "-A")
+    message = ["-m", f"close({identifier}): record verified work"]
+    if os.environ.get("VERIFY_TRAILER"):
+        message += ["-m", os.environ["VERIFY_TRAILER"]]
+    result = run_git(["commit", *message], check=False)
+    print((result.stdout + result.stderr).decode("utf-8", "replace").strip())
+    if result.returncode:
+        # The tree was clean before this command, so this only undoes its own changes.
+        git("reset", "--hard", "HEAD")
+        return 1
+    return 0
+
+
+# --- self-test --------------------------------------------------------------
+
+
+class Sandbox:
+    """A small valid repo in .tmp/self where violations are planted."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+
+    def git(self, *args, check=True):
+        return run_git(args, cwd=self.root, env=clean_env(), check=check)
+
+    def write(self, path, text):
+        write(self.root / path, text)
+
+    def edit(self, path, old, new):
+        text = (self.root / path).read_text(encoding="utf-8")
+        if old not in text:
+            raise RuntimeError(f"fixture drift in {path}: {old}")
+        self.write(path, text.replace(old, new))
+
+    def item(self, identifier, **fields):
+        backlog = json.loads((self.root / "backlog.json").read_text(encoding="utf-8"))
+        by_id(backlog["items"])[identifier].update(fields)
+        self.write("backlog.json", dump(backlog))
+
+    def stage(self):
+        self.git("add", "-A")
+
+    def commit(self, message):
+        """Commit with the hooks off."""
+        self.stage()
+        self.git("-c", "core.hooksPath=.tmp/none", "commit", "-q", "-m", message)
+
+    def hooked(self, message):
+        """Commit with the hooks on."""
+        self.stage()
+        self.must(self.git("commit", "-q", "-m", message, check=False), message)
+
+    def verify(self, *args):
+        return subprocess.run(
+            [sys.executable, "tools/verify", *args],
+            cwd=self.root,
+            env={k: v for k, v in clean_env().items() if not k.startswith("VERIFY_")},
+            capture_output=True,
+            check=False,
+        )
+
+    def must(self, result, step):
+        if result.returncode:
+            output = (result.stdout + result.stderr).decode("utf-8", "replace")
+            raise RuntimeError(f"'{step}' should have passed:\n{output}")
+
+    def judge(self, message):
+        self.stage()
+        self.write(".tmp/message", message + "\n")
+        return self.verify("commit-msg", ".tmp/message")
+
+
+def remove_tree(path):
+    if not path.exists():
+        return
+    for base, _, files in os.walk(path):
+        for name in files:
+            os.chmod(os.path.join(base, name), stat.S_IRUSR | stat.S_IWUSR)
+    shutil.rmtree(path)
+
+
+def spec_text(kind):
+    return "\n\n".join(f"## {title}\n\ntext" for title in SPEC_HEADINGS[kind]) + "\n"
+
+
+def bug(identifier, parent):
+    return {
+        "id": identifier, "type": "bug", "parent": parent, "title": "bug",
+        "test": f"test -f src/{identifier.lower()}.txt",
+        "spec": f"work/specs/{identifier.lower()}.md", "priority": 1, "state": "pending",
+    }
+
+
+def build_base(root):
+    box = Sandbox(root)
+    root.mkdir(parents=True)
+    box.git("init", "-q", "--template=")
+    for key, value in (
+        ("user.name", "self"), ("user.email", "self@localhost"),
+        ("core.hooksPath", ".githooks"), ("core.autocrlf", "false"),
+        ("commit.gpgSign", "false"),
+    ):
+        box.git("config", key, value)
+    box.write("tools/verify", Path(__file__).read_text(encoding="utf-8"))
+    for path, content in HOOKS.items():
+        box.write(path, content)
+    for path in ("tools/verify", *HOOKS):
+        os.chmod(root / path, 0o755)
+    box.write(".gitignore", "\n".join(IGNORES) + "\n")
+    box.write("AGENTS.md", MARKER + "\n")
+    box.write("README.md", "# Self\n")
+    box.write("work/memory.md", "")
+    backlog = {
+        "product": {"name": "self", "kind": "app", "language": "", "test_paths": ["tests/**"]},
+        "commands": {"lint": ""}, "initiatives": [], "capabilities": [], "items": [],
+    }
+    box.write("backlog.json", dump(backlog))
+    box.stage()
+    box.git("update-index", "--chmod=+x", "tools/verify", *HOOKS)
+    box.commit("init: constitute repository")
+    backlog["initiatives"] = [{"id": "I1", "title": "first"}]
+    backlog["capabilities"] = [{"id": "C1", "name": "one", "doc": "docs/c1.md"}]
+    slice_one = {
+        "id": "S1", "type": "slice", "parent": "F1", "title": "one", "functional": "it works",
+        "test": "test -f src/s1.txt", "priority": 1, "state": "pending",
+    }
+    slice_two = {
+        **slice_one, "id": "S2", "title": "two",
+        "test": "cat src/s2.txt tests/s2.txt 2>/dev/null | grep -q green",
+    }
+    backlog["items"] = [
+        bug("B1", "S1"),
+        {
+            "id": "F1", "type": "feature", "parent": "I1", "title": "feature",
+            "acceptance": "it works", "test": "test -f src/s1.txt && test -f src/s2.txt",
+            "capabilities": ["C1"], "spec": "work/specs/f1.md", "priority": 1, "state": "pending",
+        },
+        slice_one,
+        slice_two,
+    ]
+    box.write("backlog.json", dump(backlog))
+    box.write("work/specs/f1.md", spec_text("feature"))
+    box.write("work/specs/b1.md", spec_text("bug"))
+    box.commit("refine: plan the feature")
+    box.write("tests/f1.txt", "red\n")
+    box.commit("test(F1): expect the whole feature")
+    box.item("S1", state="in_progress")
+    box.write("work/memory.md", "S1\n")
+    box.write("tests/s1.txt", "red\n")
+    box.commit("test(S1): expect one")
+    box.write("src/s1.txt", "green\n")
+    box.commit("feat(S1): add one")
+    box.item("S1", state="done")
+    box.write("work/memory.md", "")
+    box.commit("close(S1): record verified work")
+    return box
+
+
+def plant_v01(box):
+    box.edit("backlog.json", '"functional": "it works",', "")
+    box.stage()
+
+
+def plant_v02(box):
+    box.item("S2", state="in_progress")
+    box.item("B1", state="in_progress")
+    box.write("work/memory.md", "S2 B1\n")
+    box.stage()
+
+
+def plant_v03(box):
+    backlog = json.loads((box.root / "backlog.json").read_text(encoding="utf-8"))
+    backlog["items"].reverse()
+    box.write("backlog.json", dump(backlog))
+    box.stage()
+
+
+def plant_v04(box):
+    box.item("S2", state="done")
+    box.stage()
+
+
+def plant_v05(box):
+    box.write("work/memory.md", "leftover\n")
+    box.stage()
+
+
+def plant_v06(box):
+    box.edit("work/specs/f1.md", "## Aceptación", "## Otra cosa")
+    box.stage()
+
+
+def plant_v07(box):
+    box.write("README.md", "[gone](docs/gone.md)\n")
+    box.stage()
+
+
+def plant_v08(box):
+    box.write("src/Bad Name.txt", "x\n")
+    box.stage()
+
+
+def plant_v09(box):
+    box.write("src/sample.key", "not a real key\n")
+    box.git("add", "-f", "src/sample.key")
+
+
+def plant_v10(box):
+    box.write(".githooks/pre-commit", "#!/bin/sh\nexit 0\n")
+    box.stage()
+
+
+def plant_v11(box):
+    box.write("AGENTS.md", "nothing\n")
+    box.stage()
+
+
+def plant_v12(box):
+    box.write("src/forgotten.txt", "x\n")
+
+
+def plant_v13(box):
+    box.write("src/extra.txt", "x\n")
+    box.commit("chore: out of format")
+
+
+def plant_m01(box):
+    return "init: again"
+
+
+def plant_m02(box):
+    box.item("S1", test="true")
+    return "refine: move the goal"
+
+
+def plant_m03(box):
+    box.write("tests/s2.txt", "green\n")
+    return "test(S2): already green"
+
+
+def plant_m04(box):
+    box.write("src/s2.txt", "green\n")
+    return "feat(S2): skip the test"
+
+
+def plant_m05(box):
+    box.item("S2", state="done")
+    return "close(S2): by hand"
+
+
+def plant_m06(box):
+    box.edit("tools/verify", '"V07":', '"V99":')
+    return "check: drop a check"
+
+
+def plant_m07(box):
+    box.write("src/extra.txt", "x\n")
+    return "docs: touch the product"
+
+
+def plant_m08(box):
+    box.item("S2", state="done")
+    return "refine: declare it done"
+
+
+def plant_m09(box):
+    box.write("tests/s2.txt", "red\n")
+    box.item("S2", title="renamed")
+    return "test(S2): change the plan too"
+
+
+PLANTS = {
+    "V01": plant_v01, "V02": plant_v02, "V03": plant_v03, "V04": plant_v04,
+    "V05": plant_v05, "V06": plant_v06, "V07": plant_v07, "V08": plant_v08,
+    "V09": plant_v09, "V10": plant_v10, "V11": plant_v11, "V12": plant_v12,
+    "V13": plant_v13, "M01": plant_m01, "M02": plant_m02, "M03": plant_m03,
+    "M04": plant_m04, "M05": plant_m05, "M06": plant_m06, "M07": plant_m07,
+    "M08": plant_m08, "M09": plant_m09,
+}
+
+
+def cycle(box, identifier, kind):
+    """One item from start to close, with the hooks on."""
+    name = identifier.lower()
+    box.must(box.verify("start", identifier), f"start {identifier}")
+    box.write(f"tests/{name}.txt", "red\n")
+    box.hooked(f"test({identifier}): expect {name}")
+    box.write(f"src/{name}.txt", "green\n")
+    if identifier == "S2":
+        box.write("docs/c1.md", "\n\n".join(f"## {t}\n\ntext" for t in DOC_HEADINGS) + "\n")
+        box.write("README.md", "# Self\n\n[one](docs/c1.md)\n")
+    box.hooked(f"{kind}({identifier}): add {name}")
+    box.must(box.verify("close", identifier), f"close {identifier}")
+
+
+def full_flow(box):
+    """The valid path must stay open: slice, bug, feature and a bug after archiving."""
+    cycle(box, "B1", "fix")
+    cycle(box, "S2", "feat")
+    box.write(".tmp/review/F1/output.txt", "artifact\n")
+    box.must(box.verify("close", "F1"), "close F1")
+    backlog = json.loads((box.root / "backlog.json").read_text(encoding="utf-8"))
+    backlog["items"].append(bug("B2", "S1"))
+    box.write("backlog.json", dump(backlog))
+    box.write("work/specs/b2.md", spec_text("bug"))
+    box.hooked("refine: note a bug in archived work")
+    cycle(box, "B2", "fix")
+    archive = json.loads((box.root / "archive/i1.json").read_text(encoding="utf-8"))
+    if {item["id"] for item in archive["items"]} != {"F1", "S1", "S2", "B1", "B2"}:
+        raise RuntimeError("the archive must hold the feature and all its work")
+    box.must(box.verify(), "static checks after the full flow")
+    box.must(box.verify("regression"), "regression after the full flow")
+
+
+def run_plant(top, code):
+    """None when the planted violation is rejected with exactly its own code."""
+    if code not in PLANTS:
+        return f"{code}: no planted case"
+    root = top / code.lower()
+    shutil.copytree(top / "base", root)
+    box = Sandbox(root)
+    message = PLANTS[code](box)
+    result = box.judge(message) if message else box.verify()
+    output = (result.stdout + result.stderr).decode("utf-8", "replace")
+    found = set(re.findall(r"^([VM]\d\d) ", output, re.MULTILINE))
+    if result.returncode == 0 or found != {code}:
+        return f"{code}: rejected with {sorted(found) or 'nothing'}\n{output}"
+    return None
+
+
+def run_flow(top):
+    shutil.copytree(top / "base", top / "flow")
+    try:
+        full_flow(Sandbox(top / "flow"))
+    except RuntimeError as error:
+        return f"valid flow: {error}"
+    return None
+
+
+def command_self():
+    top = Path(".tmp/self").resolve()
+    remove_tree(top)
+    base = build_base(top / "base")
+    base.must(base.verify(), "the valid repo")
+    with ThreadPoolExecutor(WORKERS) as pool:
+        flow = pool.submit(run_flow, top)
+        plants = [pool.submit(run_plant, top, code) for code in CODES]
+        failures = [job.result() for job in [flow, *plants] if job.result()]
+    if failures:
+        print("\n".join(failures))
+        return 1
+    remove_tree(top)
+    print("valid repo and valid flow accepted")
+    print(f"{len(CODES)} checks, {len(PLANTS)} self-tests, all rejected as expected")
+    return 0
+
+
+COMMANDS = {
+    "regression": (command_regression, 0),
+    "self": (command_self, 0),
+    "commit-msg": (command_commit_msg, 1),
+    "sort": (command_sort, 0),
+    "start": (command_start, 1),
+    "close": (command_close, 1),
+}
+
+
+def main(arguments):
+    sys.stdout.reconfigure(encoding="utf-8")
+    os.chdir(git("rev-parse", "--show-toplevel").strip())
+    if not arguments:
+        return command_static()
+    command, count = COMMANDS.get(arguments[0], (None, 0))
+    if command is None or len(arguments) != count + 1:
+        print("usage: tools/verify [regression | self | commit-msg <file> | sort | start <id> | close <id>]")
+        return 2
+    try:
+        return command(*arguments[1:])
+    except Problem as problem:
+        print(problem)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

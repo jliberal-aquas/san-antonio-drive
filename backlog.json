@@ -1,0 +1,98 @@
+{
+  "product": {
+    "name": "San Antonio Drive",
+    "kind": "app",
+    "language": "typescript",
+    "test_paths": [
+      "tests/**",
+      "tools/checks/**"
+    ]
+  },
+  "commands": {
+    "lint": "npx eslint . && npx prettier --check --log-level warn . && npx tsc --noEmit && python3 -c \"import ast; ast.parse(open('tools/verify', encoding='utf-8').read())\""
+  },
+  "initiatives": [
+    {
+      "id": "I1",
+      "title": "Manejar la Perimetral de San Antonio de los Altos"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "C1",
+      "name": "Manejo",
+      "doc": "docs/driving.md"
+    },
+    {
+      "id": "C2",
+      "name": "Sitio recreado",
+      "doc": "docs/site.md"
+    },
+    {
+      "id": "C3",
+      "name": "Vida en la calle",
+      "doc": "docs/street-life.md"
+    },
+    {
+      "id": "C4",
+      "name": "Imagen y sonido",
+      "doc": "docs/look-and-sound.md"
+    }
+  ],
+  "items": [
+    {
+      "id": "F8",
+      "type": "feature",
+      "parent": "I1",
+      "title": "Fachadas y vitrinas",
+      "acceptance": "Por la avenida, cada vitrina muestra lo que dice su letrero, de día y de noche, y las paredes muestran su material.",
+      "test": "npx playwright test tests/e2e/street-fronts.spec.ts",
+      "capabilities": [
+        "C4"
+      ],
+      "spec": "work/specs/f8.md",
+      "priority": 8,
+      "state": "pending"
+    },
+    {
+      "id": "S45",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Vitrinas y letreros",
+      "functional": "Detrás del vidrio veo lo que dice el letrero; de noche los locales abiertos alumbran y las santamarías no; los letreros de OPS se leen completos.",
+      "test": "npx playwright test tests/e2e/shop-windows.spec.ts",
+      "priority": 10,
+      "state": "done"
+    },
+    {
+      "id": "S46",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Paredes e isla central",
+      "functional": "De cerca las paredes muestran su friso, su desgaste y las marcas del concreto, y no sale grama del concreto de la isla central.",
+      "test": "npx playwright test tests/e2e/walls-and-median.spec.ts",
+      "priority": 11,
+      "state": "done"
+    },
+    {
+      "id": "S47",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Cada letrero con su local",
+      "functional": "Debajo de cada letrero hay un local que vende eso, y de noche ningún local abierto junto a la avenida queda oscuro.",
+      "test": "npx playwright test tests/e2e/shop-signs.spec.ts",
+      "priority": 12,
+      "state": "done"
+    },
+    {
+      "id": "S48",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Vitrinas a la vista",
+      "functional": "Ni el terreno, ni un muro, ni una columna tapa la vitrina o el letrero de un local.",
+      "test": "npx playwright test tests/e2e/shop-signs.spec.ts",
+      "priority": 13,
+      "state": "done"
+    }
+  ]
+}

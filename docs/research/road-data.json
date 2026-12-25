@@ -1,0 +1,2996 @@
+{
+ "schema": "san-antonio-drive/road-data/1",
+ "retrieved": "2026-12-22",
+ "crs": "WGS84 lat,lon; polylines in OSM node order = direction of travel",
+ "length_method": "planar, 110600 m/deg lat and 109520 m/deg lon; sub-1% error",
+ "sources": {
+  "osm": {
+   "title": "OpenStreetMap API 0.6 map call",
+   "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-66.9705,10.3690,-66.9500,10.3795",
+   "licence": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "attribution_url": "https://www.openstreetmap.org/copyright"
+  },
+  "cop_glo30": {
+   "title": "Copernicus DEM GLO-30, tile N10 W067, bilinear at 1 arc-second",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N10_00_W067_00_DEM/Copernicus_DSM_COG_10_N10_00_W067_00_DEM.tif",
+   "vertical_datum": "EGM2008",
+   "type": "DSM",
+   "abs_vertical_accuracy": "<4 m LE90",
+   "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  },
+  "srtm": {
+   "title": "SRTM 30 m via Open Topo Data, dataset srtm30m",
+   "url": "https://api.opentopodata.org/v1/srtm30m",
+   "vertical_datum": "EGM1996",
+   "abs_vertical_accuracy": "16 m LE90 (mission spec)"
+  }
+ },
+ "routes": {
+  "eastbound_via_overpass": {
+   "source": "osm",
+   "status": "measured",
+   "way_ids": [
+    204842441,
+    411452431,
+    276432810,
+    411452429,
+    375239458
+   ],
+   "length_m": 1520.0,
+   "polyline": [
+    [
+     10.374531,
+     -66.9669077
+    ],
+    [
+     10.3745044,
+     -66.9666146
+    ],
+    [
+     10.3742418,
+     -66.9652272
+    ],
+    [
+     10.3741807,
+     -66.964884
+    ],
+    [
+     10.374107,
+     -66.9643857
+    ],
+    [
+     10.3740981,
+     -66.964045
+    ],
+    [
+     10.3741007,
+     -66.9638023
+    ],
+    [
+     10.3742162,
+     -66.9626905
+    ],
+    [
+     10.3742696,
+     -66.9623241
+    ],
+    [
+     10.3744695,
+     -66.9606534
+    ],
+    [
+     10.374595,
+     -66.9596539
+    ],
+    [
+     10.3746168,
+     -66.9595133
+    ],
+    [
+     10.3746768,
+     -66.9590714
+    ],
+    [
+     10.3747343,
+     -66.9586481
+    ],
+    [
+     10.3749008,
+     -66.9578259
+    ],
+    [
+     10.3749543,
+     -66.9576153
+    ],
+    [
+     10.3750121,
+     -66.9574682
+    ],
+    [
+     10.3751284,
+     -66.9572167
+    ],
+    [
+     10.3752576,
+     -66.9569735
+    ],
+    [
+     10.3753272,
+     -66.9568202
+    ],
+    [
+     10.3753922,
+     -66.956571
+    ],
+    [
+     10.3754186,
+     -66.9564034
+    ],
+    [
+     10.3755043,
+     -66.9561473
+    ],
+    [
+     10.3757339,
+     -66.955757
+    ],
+    [
+     10.3757853,
+     -66.9556309
+    ],
+    [
+     10.375797,
+     -66.95554
+    ],
+    [
+     10.3758064,
+     -66.9554673
+    ],
+    [
+     10.3758051,
+     -66.9553372
+    ],
+    [
+     10.3757602,
+     -66.9551951
+    ],
+    [
+     10.3755056,
+     -66.9548115
+    ],
+    [
+     10.3749648,
+     -66.9541235
+    ],
+    [
+     10.3745648,
+     -66.953854
+    ],
+    [
+     10.3745362,
+     -66.9538178
+    ]
+   ]
+  },
+  "eastbound_at_grade": {
+   "source": "osm",
+   "status": "measured",
+   "way_ids": [
+    204842441,
+    411452424,
+    1054393825,
+    375239458
+   ],
+   "length_m": 1520.6,
+   "polyline": [
+    [
+     10.374531,
+     -66.9669077
+    ],
+    [
+     10.3745044,
+     -66.9666146
+    ],
+    [
+     10.3742418,
+     -66.9652272
+    ],
+    [
+     10.3741807,
+     -66.964884
+    ],
+    [
+     10.374107,
+     -66.9643857
+    ],
+    [
+     10.3740981,
+     -66.964045
+    ],
+    [
+     10.3741007,
+     -66.9638023
+    ],
+    [
+     10.3742162,
+     -66.9626905
+    ],
+    [
+     10.374265,
+     -66.9621447
+    ],
+    [
+     10.3742953,
+     -66.9618497
+    ],
+    [
+     10.3743202,
+     -66.9616542
+    ],
+    [
+     10.3743273,
+     -66.9615936
+    ],
+    [
+     10.3743582,
+     -66.9613293
+    ],
+    [
+     10.3744022,
+     -66.9609491
+    ],
+    [
+     10.374406,
+     -66.960918
+    ],
+    [
+     10.3744236,
+     -66.9607717
+    ],
+    [
+     10.3744371,
+     -66.9606594
+    ],
+    [
+     10.3744399,
+     -66.9606361
+    ],
+    [
+     10.3744459,
+     -66.960592
+    ],
+    [
+     10.3745088,
+     -66.9600314
+    ],
+    [
+     10.3745757,
+     -66.9596024
+    ],
+    [
+     10.3746168,
+     -66.9595133
+    ],
+    [
+     10.3746768,
+     -66.9590714
+    ],
+    [
+     10.3747343,
+     -66.9586481
+    ],
+    [
+     10.3749008,
+     -66.9578259
+    ],
+    [
+     10.3749543,
+     -66.9576153
+    ],
+    [
+     10.3750121,
+     -66.9574682
+    ],
+    [
+     10.3751284,
+     -66.9572167
+    ],
+    [
+     10.3752576,
+     -66.9569735
+    ],
+    [
+     10.3753272,
+     -66.9568202
+    ],
+    [
+     10.3753922,
+     -66.956571
+    ],
+    [
+     10.3754186,
+     -66.9564034
+    ],
+    [
+     10.3755043,
+     -66.9561473
+    ],
+    [
+     10.3757339,
+     -66.955757
+    ],
+    [
+     10.3757853,
+     -66.9556309
+    ],
+    [
+     10.375797,
+     -66.95554
+    ],
+    [
+     10.3758064,
+     -66.9554673
+    ],
+    [
+     10.3758051,
+     -66.9553372
+    ],
+    [
+     10.3757602,
+     -66.9551951
+    ],
+    [
+     10.3755056,
+     -66.9548115
+    ],
+    [
+     10.3749648,
+     -66.9541235
+    ],
+    [
+     10.3745648,
+     -66.953854
+    ],
+    [
+     10.3745362,
+     -66.9538178
+    ]
+   ]
+  },
+  "westbound_via_overpass": {
+   "source": "osm",
+   "status": "measured",
+   "way_ids": [
+    204842440,
+    411452428,
+    276432809,
+    411452427,
+    375239449
+   ],
+   "length_m": 1518.5,
+   "polyline": [
+    [
+     10.3746545,
+     -66.9537283
+    ],
+    [
+     10.3750954,
+     -66.9541651
+    ],
+    [
+     10.3754674,
+     -66.9546533
+    ],
+    [
+     10.375565,
+     -66.9547699
+    ],
+    [
+     10.3757378,
+     -66.9550475
+    ],
+    [
+     10.3758407,
+     -66.9552232
+    ],
+    [
+     10.3758658,
+     -66.9553252
+    ],
+    [
+     10.3758645,
+     -66.9554123
+    ],
+    [
+     10.3758447,
+     -66.9556403
+    ],
+    [
+     10.3758341,
+     -66.9556966
+    ],
+    [
+     10.3757853,
+     -66.9557744
+    ],
+    [
+     10.3757114,
+     -66.9559206
+    ],
+    [
+     10.375565,
+     -66.956166
+    ],
+    [
+     10.3754866,
+     -66.9564153
+    ],
+    [
+     10.3754734,
+     -66.9564961
+    ],
+    [
+     10.3754584,
+     -66.956588
+    ],
+    [
+     10.3753882,
+     -66.9568728
+    ],
+    [
+     10.375327,
+     -66.9570295
+    ],
+    [
+     10.3751999,
+     -66.957262
+    ],
+    [
+     10.3750858,
+     -66.9575195
+    ],
+    [
+     10.3750461,
+     -66.9576428
+    ],
+    [
+     10.3749017,
+     -66.9582625
+    ],
+    [
+     10.3748129,
+     -66.9586435
+    ],
+    [
+     10.3746738,
+     -66.9595201
+    ],
+    [
+     10.3746574,
+     -66.9596677
+    ],
+    [
+     10.3745466,
+     -66.9605582
+    ],
+    [
+     10.3745216,
+     -66.9607567
+    ],
+    [
+     10.374453,
+     -66.9613199
+    ],
+    [
+     10.3744041,
+     -66.9617544
+    ],
+    [
+     10.3743303,
+     -66.9623321
+    ],
+    [
+     10.3742893,
+     -66.9627035
+    ],
+    [
+     10.3742743,
+     -66.9628635
+    ],
+    [
+     10.37423,
+     -66.9632377
+    ],
+    [
+     10.374197,
+     -66.9636427
+    ],
+    [
+     10.3741812,
+     -66.9638198
+    ],
+    [
+     10.3741891,
+     -66.9639901
+    ],
+    [
+     10.374197,
+     -66.9642301
+    ],
+    [
+     10.3742102,
+     -66.9644742
+    ],
+    [
+     10.3744255,
+     -66.9658988
+    ],
+    [
+     10.3744911,
+     -66.9660247
+    ],
+    [
+     10.3745971,
+     -66.9665154
+    ],
+    [
+     10.3746647,
+     -66.9666655
+    ],
+    [
+     10.3747744,
+     -66.9668239
+    ]
+   ]
+  },
+  "westbound_at_grade": {
+   "source": "osm",
+   "status": "measured",
+   "way_ids": [
+    204842440,
+    411452425,
+    1054393826,
+    375239449
+   ],
+   "length_m": 1518.8,
+   "polyline": [
+    [
+     10.3746545,
+     -66.9537283
+    ],
+    [
+     10.3750954,
+     -66.9541651
+    ],
+    [
+     10.3754674,
+     -66.9546533
+    ],
+    [
+     10.375565,
+     -66.9547699
+    ],
+    [
+     10.3757378,
+     -66.9550475
+    ],
+    [
+     10.3758407,
+     -66.9552232
+    ],
+    [
+     10.3758658,
+     -66.9553252
+    ],
+    [
+     10.3758645,
+     -66.9554123
+    ],
+    [
+     10.3758447,
+     -66.9556403
+    ],
+    [
+     10.3758341,
+     -66.9556966
+    ],
+    [
+     10.3757853,
+     -66.9557744
+    ],
+    [
+     10.3757114,
+     -66.9559206
+    ],
+    [
+     10.375565,
+     -66.956166
+    ],
+    [
+     10.3754866,
+     -66.9564153
+    ],
+    [
+     10.3754734,
+     -66.9564961
+    ],
+    [
+     10.3754584,
+     -66.956588
+    ],
+    [
+     10.3753882,
+     -66.9568728
+    ],
+    [
+     10.375327,
+     -66.9570295
+    ],
+    [
+     10.3751999,
+     -66.957262
+    ],
+    [
+     10.3750858,
+     -66.9575195
+    ],
+    [
+     10.3750461,
+     -66.9576428
+    ],
+    [
+     10.3749017,
+     -66.9582625
+    ],
+    [
+     10.3748129,
+     -66.9586435
+    ],
+    [
+     10.3746738,
+     -66.9595201
+    ],
+    [
+     10.3746693,
+     -66.9597822
+    ],
+    [
+     10.3746661,
+     -66.9598579
+    ],
+    [
+     10.374549,
+     -66.9608242
+    ],
+    [
+     10.374544,
+     -66.9608774
+    ],
+    [
+     10.3744577,
+     -66.9615894
+    ],
+    [
+     10.3744384,
+     -66.9617491
+    ],
+    [
+     10.3743567,
+     -66.9623673
+    ],
+    [
+     10.3743237,
+     -66.9625135
+    ],
+    [
+     10.3742893,
+     -66.9627035
+    ],
+    [
+     10.3742743,
+     -66.9628635
+    ],
+    [
+     10.37423,
+     -66.9632377
+    ],
+    [
+     10.374197,
+     -66.9636427
+    ],
+    [
+     10.3741812,
+     -66.9638198
+    ],
+    [
+     10.3741891,
+     -66.9639901
+    ],
+    [
+     10.374197,
+     -66.9642301
+    ],
+    [
+     10.3742102,
+     -66.9644742
+    ],
+    [
+     10.3744255,
+     -66.9658988
+    ],
+    [
+     10.3744911,
+     -66.9660247
+    ],
+    [
+     10.3745971,
+     -66.9665154
+    ],
+    [
+     10.3746647,
+     -66.9666655
+    ],
+    [
+     10.3747744,
+     -66.9668239
+    ]
+   ]
+  }
+ },
+ "ways": {
+  "204842439": {
+   "source": "osm",
+   "length_m": 131.9,
+   "tags": {
+    "name": "Redoma de San Antonio de los Altos",
+    "highway": "tertiary",
+    "junction": "roundabout",
+    "lanes": "3",
+    "maxspeed": "20",
+    "ref": "R-45"
+   },
+   "geometry": [
+    [
+     10.374582,
+     -66.967154
+    ],
+    [
+     10.3745348,
+     -66.9671005
+    ],
+    [
+     10.3745102,
+     -66.9670331
+    ],
+    [
+     10.3745102,
+     -66.9669686
+    ],
+    [
+     10.374531,
+     -66.9669077
+    ],
+    [
+     10.374565,
+     -66.9668622
+    ],
+    [
+     10.3746107,
+     -66.9668288
+    ],
+    [
+     10.3746639,
+     -66.9668105
+    ],
+    [
+     10.3747202,
+     -66.9668088
+    ],
+    [
+     10.3747744,
+     -66.9668239
+    ],
+    [
+     10.3748,
+     -66.9668379
+    ],
+    [
+     10.3748232,
+     -66.9668557
+    ],
+    [
+     10.3748435,
+     -66.9668768
+    ],
+    [
+     10.3748794,
+     -66.9669444
+    ],
+    [
+     10.3748866,
+     -66.9670209
+    ],
+    [
+     10.3748639,
+     -66.9670942
+    ],
+    [
+     10.3748154,
+     -66.9671523
+    ],
+    [
+     10.3747486,
+     -66.9671868
+    ],
+    [
+     10.3746968,
+     -66.9671939
+    ],
+    [
+     10.3746451,
+     -66.9671864
+    ],
+    [
+     10.374582,
+     -66.967154
+    ]
+   ]
+  },
+  "204842441": {
+   "source": "osm",
+   "length_m": 466.6,
+   "tags": {
+    "name": "Avenida Francisco Salias",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "maxspeed": "40",
+    "surface": "asphalt",
+    "ref": "R-45",
+    "lanes": "3"
+   },
+   "geometry": [
+    [
+     10.374531,
+     -66.9669077
+    ],
+    [
+     10.3745044,
+     -66.9666146
+    ],
+    [
+     10.3742418,
+     -66.9652272
+    ],
+    [
+     10.3741807,
+     -66.964884
+    ],
+    [
+     10.374107,
+     -66.9643857
+    ],
+    [
+     10.3740981,
+     -66.964045
+    ],
+    [
+     10.3741007,
+     -66.9638023
+    ],
+    [
+     10.3742162,
+     -66.9626905
+    ]
+   ]
+  },
+  "411452424": {
+   "source": "osm",
+   "length_m": 211.4,
+   "tags": {
+    "name": null,
+    "highway": "tertiary",
+    "oneway": "yes",
+    "maxspeed": "40",
+    "surface": "asphalt",
+    "ref": "R-45",
+    "lanes": "2"
+   },
+   "geometry": [
+    [
+     10.3742162,
+     -66.9626905
+    ],
+    [
+     10.374265,
+     -66.9621447
+    ],
+    [
+     10.3742953,
+     -66.9618497
+    ],
+    [
+     10.3743202,
+     -66.9616542
+    ],
+    [
+     10.3743273,
+     -66.9615936
+    ],
+    [
+     10.3743582,
+     -66.9613293
+    ],
+    [
+     10.3744022,
+     -66.9609491
+    ],
+    [
+     10.374406,
+     -66.960918
+    ],
+    [
+     10.3744236,
+     -66.9607717
+    ]
+   ]
+  },
+  "1054393825": {
+   "source": "osm",
+   "length_m": 140.0,
+   "tags": {
+    "name": null,
+    "highway": "tertiary",
+    "oneway": "yes",
+    "maxspeed": "40",
+    "surface": "asphalt",
+    "ref": "R-45",
+    "lanes": "2"
+   },
+   "geometry": [
+    [
+     10.3744236,
+     -66.9607717
+    ],
+    [
+     10.3744371,
+     -66.9606594
+    ],
+    [
+     10.3744399,
+     -66.9606361
+    ],
+    [
+     10.3744459,
+     -66.960592
+    ],
+    [
+     10.3745088,
+     -66.9600314
+    ],
+    [
+     10.3745757,
+     -66.9596024
+    ],
+    [
+     10.3746168,
+     -66.9595133
+    ]
+   ]
+  },
+  "411452431": {
+   "source": "osm",
+   "length_m": 40.6,
+   "tags": {
+    "name": "Elevado San Antonio",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "layer": "1",
+    "ref": "R-45"
+   },
+   "geometry": [
+    [
+     10.3742162,
+     -66.9626905
+    ],
+    [
+     10.3742696,
+     -66.9623241
+    ]
+   ]
+  },
+  "276432810": {
+   "source": "osm",
+   "length_m": 294.6,
+   "tags": {
+    "name": "Elevado San Antonio",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "layer": "1",
+    "ref": "R-45",
+    "bridge": "yes",
+    "lanes": "1"
+   },
+   "geometry": [
+    [
+     10.3742696,
+     -66.9623241
+    ],
+    [
+     10.3744695,
+     -66.9606534
+    ],
+    [
+     10.374595,
+     -66.9596539
+    ]
+   ]
+  },
+  "411452429": {
+   "source": "osm",
+   "length_m": 15.6,
+   "tags": {
+    "name": "Elevado San Antonio",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "layer": "1",
+    "ref": "R-45"
+   },
+   "geometry": [
+    [
+     10.374595,
+     -66.9596539
+    ],
+    [
+     10.3746168,
+     -66.9595133
+    ]
+   ]
+  },
+  "375239458": {
+   "source": "osm",
+   "length_m": 702.6,
+   "tags": {
+    "name": "Avenida Francisco Salias",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "maxspeed": "40",
+    "surface": "asphalt",
+    "ref": "R-45",
+    "lanes": "2"
+   },
+   "geometry": [
+    [
+     10.3746168,
+     -66.9595133
+    ],
+    [
+     10.3746768,
+     -66.9590714
+    ],
+    [
+     10.3747343,
+     -66.9586481
+    ],
+    [
+     10.3749008,
+     -66.9578259
+    ],
+    [
+     10.3749543,
+     -66.9576153
+    ],
+    [
+     10.3750121,
+     -66.9574682
+    ],
+    [
+     10.3751284,
+     -66.9572167
+    ],
+    [
+     10.3752576,
+     -66.9569735
+    ],
+    [
+     10.3753272,
+     -66.9568202
+    ],
+    [
+     10.3753922,
+     -66.956571
+    ],
+    [
+     10.3754186,
+     -66.9564034
+    ],
+    [
+     10.3755043,
+     -66.9561473
+    ],
+    [
+     10.3757339,
+     -66.955757
+    ],
+    [
+     10.3757853,
+     -66.9556309
+    ],
+    [
+     10.375797,
+     -66.95554
+    ],
+    [
+     10.3758064,
+     -66.9554673
+    ],
+    [
+     10.3758051,
+     -66.9553372
+    ],
+    [
+     10.3757602,
+     -66.9551951
+    ],
+    [
+     10.3755056,
+     -66.9548115
+    ],
+    [
+     10.3749648,
+     -66.9541235
+    ],
+    [
+     10.3745648,
+     -66.953854
+    ],
+    [
+     10.3745362,
+     -66.9538178
+    ]
+   ]
+  },
+  "411452434": {
+   "source": "osm",
+   "length_m": 19.8,
+   "tags": {
+    "name": "Redoma Rosalito",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "ref": "R-45"
+   },
+   "geometry": [
+    [
+     10.3745362,
+     -66.9538178
+    ],
+    [
+     10.3745123,
+     -66.9537843
+    ],
+    [
+     10.3744965,
+     -66.9537414
+    ],
+    [
+     10.3745006,
+     -66.9536958
+    ],
+    [
+     10.3745287,
+     -66.9536577
+    ]
+   ]
+  },
+  "411452433": {
+   "source": "osm",
+   "length_m": 16.6,
+   "tags": {
+    "name": "Redoma Rosalito",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "ref": "R-45"
+   },
+   "geometry": [
+    [
+     10.3745287,
+     -66.9536577
+    ],
+    [
+     10.3745903,
+     -66.953669
+    ],
+    [
+     10.3746257,
+     -66.9536931
+    ],
+    [
+     10.3746545,
+     -66.9537283
+    ]
+   ]
+  },
+  "276432962": {
+   "source": "osm",
+   "length_m": 24.1,
+   "tags": {
+    "name": null,
+    "highway": "tertiary",
+    "oneway": "yes",
+    "ref": "R-45"
+   },
+   "geometry": [
+    [
+     10.3746545,
+     -66.9537283
+    ],
+    [
+     10.3746635,
+     -66.9537522
+    ],
+    [
+     10.3746642,
+     -66.9537778
+    ],
+    [
+     10.3746571,
+     -66.9538007
+    ],
+    [
+     10.3746433,
+     -66.9538201
+    ],
+    [
+     10.3746242,
+     -66.9538342
+    ],
+    [
+     10.3746018,
+     -66.9538414
+    ],
+    [
+     10.3745783,
+     -66.9538412
+    ],
+    [
+     10.374556,
+     -66.9538335
+    ],
+    [
+     10.3745383,
+     -66.9538193
+    ],
+    [
+     10.3745362,
+     -66.9538178
+    ]
+   ]
+  },
+  "204842440": {
+   "source": "osm",
+   "length_m": 705.0,
+   "tags": {
+    "name": "Avenida Francisco Salias",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "maxspeed": "40",
+    "surface": "asphalt",
+    "ref": "R-45",
+    "lanes": "2"
+   },
+   "geometry": [
+    [
+     10.3746545,
+     -66.9537283
+    ],
+    [
+     10.3750954,
+     -66.9541651
+    ],
+    [
+     10.3754674,
+     -66.9546533
+    ],
+    [
+     10.375565,
+     -66.9547699
+    ],
+    [
+     10.3757378,
+     -66.9550475
+    ],
+    [
+     10.3758407,
+     -66.9552232
+    ],
+    [
+     10.3758658,
+     -66.9553252
+    ],
+    [
+     10.3758645,
+     -66.9554123
+    ],
+    [
+     10.3758447,
+     -66.9556403
+    ],
+    [
+     10.3758341,
+     -66.9556966
+    ],
+    [
+     10.3757853,
+     -66.9557744
+    ],
+    [
+     10.3757114,
+     -66.9559206
+    ],
+    [
+     10.375565,
+     -66.956166
+    ],
+    [
+     10.3754866,
+     -66.9564153
+    ],
+    [
+     10.3754734,
+     -66.9564961
+    ],
+    [
+     10.3754584,
+     -66.956588
+    ],
+    [
+     10.3753882,
+     -66.9568728
+    ],
+    [
+     10.375327,
+     -66.9570295
+    ],
+    [
+     10.3751999,
+     -66.957262
+    ],
+    [
+     10.3750858,
+     -66.9575195
+    ],
+    [
+     10.3750461,
+     -66.9576428
+    ],
+    [
+     10.3749017,
+     -66.9582625
+    ],
+    [
+     10.3748129,
+     -66.9586435
+    ],
+    [
+     10.3746738,
+     -66.9595201
+    ]
+   ]
+  },
+  "411452425": {
+   "source": "osm",
+   "length_m": 143.6,
+   "tags": {
+    "name": null,
+    "highway": "tertiary",
+    "oneway": "yes",
+    "maxspeed": "40",
+    "surface": "asphalt",
+    "ref": "R-45",
+    "lanes": "2"
+   },
+   "geometry": [
+    [
+     10.3746738,
+     -66.9595201
+    ],
+    [
+     10.3746693,
+     -66.9597822
+    ],
+    [
+     10.3746661,
+     -66.9598579
+    ],
+    [
+     10.374549,
+     -66.9608242
+    ]
+   ]
+  },
+  "1054393826": {
+   "source": "osm",
+   "length_m": 207.9,
+   "tags": {
+    "name": null,
+    "highway": "tertiary",
+    "oneway": "yes",
+    "maxspeed": "40",
+    "surface": "asphalt",
+    "ref": "R-45",
+    "lanes": "2"
+   },
+   "geometry": [
+    [
+     10.374549,
+     -66.9608242
+    ],
+    [
+     10.374544,
+     -66.9608774
+    ],
+    [
+     10.3744577,
+     -66.9615894
+    ],
+    [
+     10.3744384,
+     -66.9617491
+    ],
+    [
+     10.3743567,
+     -66.9623673
+    ],
+    [
+     10.3743237,
+     -66.9625135
+    ],
+    [
+     10.3742893,
+     -66.9627035
+    ]
+   ]
+  },
+  "411452428": {
+   "source": "osm",
+   "length_m": 16.3,
+   "tags": {
+    "name": "Elevado San Antonio",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "layer": "1",
+    "ref": "R-45"
+   },
+   "geometry": [
+    [
+     10.3746738,
+     -66.9595201
+    ],
+    [
+     10.3746574,
+     -66.9596677
+    ]
+   ]
+  },
+  "276432809": {
+   "source": "osm",
+   "length_m": 294.0,
+   "tags": {
+    "name": "Elevado San Antonio",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "layer": "1",
+    "ref": "R-45",
+    "bridge": "yes"
+   },
+   "geometry": [
+    [
+     10.3746574,
+     -66.9596677
+    ],
+    [
+     10.3745466,
+     -66.9605582
+    ],
+    [
+     10.3745216,
+     -66.9607567
+    ],
+    [
+     10.374453,
+     -66.9613199
+    ],
+    [
+     10.3744041,
+     -66.9617544
+    ],
+    [
+     10.3743303,
+     -66.9623321
+    ]
+   ]
+  },
+  "411452427": {
+   "source": "osm",
+   "length_m": 40.9,
+   "tags": {
+    "name": "Elevado San Antonio",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "layer": "1",
+    "ref": "R-45"
+   },
+   "geometry": [
+    [
+     10.3743303,
+     -66.9623321
+    ],
+    [
+     10.3742893,
+     -66.9627035
+    ]
+   ]
+  },
+  "375239449": {
+   "source": "osm",
+   "length_m": 462.2,
+   "tags": {
+    "name": "Avenida Francisco Salias",
+    "highway": "tertiary",
+    "oneway": "yes",
+    "maxspeed": "40",
+    "surface": "asphalt",
+    "ref": "R-45",
+    "lanes": "3"
+   },
+   "geometry": [
+    [
+     10.3742893,
+     -66.9627035
+    ],
+    [
+     10.3742743,
+     -66.9628635
+    ],
+    [
+     10.37423,
+     -66.9632377
+    ],
+    [
+     10.374197,
+     -66.9636427
+    ],
+    [
+     10.3741812,
+     -66.9638198
+    ],
+    [
+     10.3741891,
+     -66.9639901
+    ],
+    [
+     10.374197,
+     -66.9642301
+    ],
+    [
+     10.3742102,
+     -66.9644742
+    ],
+    [
+     10.3744255,
+     -66.9658988
+    ],
+    [
+     10.3744911,
+     -66.9660247
+    ],
+    [
+     10.3745971,
+     -66.9665154
+    ],
+    [
+     10.3746647,
+     -66.9666655
+    ],
+    [
+     10.3747744,
+     -66.9668239
+    ]
+   ]
+  }
+ },
+ "roundabouts": {
+  "san_antonio": {
+   "way_ids": [
+    204842439
+   ],
+   "centre": [
+    10.3747,
+    -66.966982
+   ],
+   "circumference_m": 131.9,
+   "source": "osm"
+  },
+  "rosalito": {
+   "way_ids": [
+    411452434,
+    411452433,
+    276432962
+   ],
+   "centre": [
+    10.374583,
+    -66.953749
+   ],
+   "circumference_m": 60.5,
+   "source": "osm",
+   "note": "way 411452433 alone is only one arc of the ring; centre approximate"
+  }
+ },
+ "overpass": {
+  "name": "Elevado San Antonio",
+  "source": "osm",
+  "decks": [
+   {
+    "direction": "eastbound",
+    "bridge_way": 276432810,
+    "approach_ways_layer1": [
+     411452431,
+     411452429
+    ],
+    "start": [
+     10.3742696,
+     -66.9623241
+    ],
+    "end": [
+     10.374595,
+     -66.9596539
+    ],
+    "bridge_length_m": 294.6,
+    "length_with_approaches_m": 350.8,
+    "lanes_tag": "1"
+   },
+   {
+    "direction": "westbound",
+    "bridge_way": 276432809,
+    "approach_ways_layer1": [
+     411452428,
+     411452427
+    ],
+    "start": [
+     10.3746574,
+     -66.9596677
+    ],
+    "end": [
+     10.3743303,
+     -66.9623321
+    ],
+    "bridge_length_m": 294.0,
+    "length_with_approaches_m": 351.2,
+    "lanes_tag": null
+   }
+  ],
+  "crosses": [
+   {
+    "way": 411452426,
+    "name": "Carretera Carrizal - San Diego",
+    "at_eastbound": [
+     10.374454,
+     -66.960784
+    ],
+    "at_westbound": [
+     10.374515,
+     -66.96081
+    ]
+   },
+   {
+    "way": 411452445,
+    "name": "Carretera Carrizal - San Diego",
+    "at_eastbound": [
+     10.374439,
+     -66.960908
+    ],
+    "at_westbound": [
+     10.374506,
+     -66.960889
+    ]
+   },
+   {
+    "way": 429958871,
+    "name": "Retorno",
+    "at_eastbound": [
+     10.374364,
+     -66.961538
+    ],
+    "at_westbound": [
+     10.374428,
+     -66.961541
+    ]
+   }
+  ],
+  "crossing_coordinate_method": "computed intersection of OSM centrelines",
+  "deck_height_m": null,
+  "clearance_m": null,
+  "deck_width_m": null,
+  "status_height": "not found",
+  "game_placeholder": {
+   "deck_above_ground_at_crossing_m": 6.0,
+   "status": "estimated",
+   "basis": "author's assumption: about 4.5 m clearance plus about 1.5 m structure; no source for this bridge; replace after photo or site measurement"
+  },
+  "maxheight_tag_note": "Crossing road ways 411452426 and 411452445 carry maxheight=3.90, but the same value is on long stretches of other local roads, so it is not evidence of this bridge's clearance"
+ },
+ "side_street_joins": [
+  {
+   "node": 2148164269,
+   "lat": 10.3745102,
+   "lon": -66.9670331,
+   "station_m": 0,
+   "carriageway": null,
+   "joining_way_ids": [
+    204842442
+   ],
+   "highway": "tertiary",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 8386429345,
+   "lat": 10.3748435,
+   "lon": -66.9668768,
+   "station_m": 0,
+   "carriageway": null,
+   "joining_way_ids": [
+    276516574
+   ],
+   "highway": "primary_link",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2148164226,
+   "lat": 10.3748639,
+   "lon": -66.9670942,
+   "station_m": 0,
+   "carriageway": null,
+   "joining_way_ids": [
+    411414334
+   ],
+   "highway": "tertiary",
+   "name": "Carretera Panamericana",
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 8386429343,
+   "lat": 10.3747486,
+   "lon": -66.9671868,
+   "station_m": 0,
+   "carriageway": null,
+   "joining_way_ids": [
+    204843865
+   ],
+   "highway": "tertiary",
+   "name": "Carretera Panamericana",
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2148164198,
+   "lat": 10.3746451,
+   "lon": -66.9671864,
+   "station_m": 0,
+   "carriageway": null,
+   "joining_way_ids": [
+    1365289077
+   ],
+   "highway": "tertiary",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3858999714,
+   "lat": 10.3744255,
+   "lon": -66.9658988,
+   "station_m": 111,
+   "carriageway": "north",
+   "joining_way_ids": [
+    382677846
+   ],
+   "highway": "service",
+   "name": "Estacionamiento",
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3786248167,
+   "lat": 10.3742418,
+   "lon": -66.9652272,
+   "station_m": 187,
+   "carriageway": "south",
+   "joining_way_ids": [
+    375239448
+   ],
+   "highway": "residential",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3786248189,
+   "lat": 10.3741812,
+   "lon": -66.9638198,
+   "station_m": 342,
+   "carriageway": "north",
+   "joining_way_ids": [
+    760217176
+   ],
+   "highway": "residential",
+   "name": "Avenida Principal de Los Castores",
+   "joining_way_endpoint_here": "end",
+   "internal_link": true,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2148164183,
+   "lat": 10.3741007,
+   "lon": -66.9638023,
+   "station_m": 344,
+   "carriageway": "south",
+   "joining_way_ids": [
+    306180126,
+    760217176
+   ],
+   "highway": "residential",
+   "name": "Avenida Principal de Los Castores",
+   "joining_way_endpoint_here": "both",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2148179456,
+   "lat": 10.3742743,
+   "lon": -66.9628635,
+   "station_m": 448,
+   "carriageway": "north",
+   "joining_way_ids": [
+    1231045676
+   ],
+   "highway": "residential",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3858999734,
+   "lat": 10.3743237,
+   "lon": -66.9625135,
+   "station_m": 487,
+   "carriageway": "north",
+   "joining_way_ids": [
+    382677854
+   ],
+   "highway": "service",
+   "name": "Acceso Estacionamiento",
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3110265813,
+   "lat": 10.374265,
+   "lon": -66.9621447,
+   "station_m": 527,
+   "carriageway": "south",
+   "joining_way_ids": [
+    306181089
+   ],
+   "highway": "service",
+   "name": "Acceso Norte a Zona Comercial Los Castores",
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 1217115744,
+   "lat": 10.3743202,
+   "lon": -66.9616542,
+   "station_m": 581,
+   "carriageway": "south",
+   "joining_way_ids": [
+    105690016
+   ],
+   "highway": "service",
+   "name": "Salida Norte Zona Comercial Los Castores",
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 4291630015,
+   "lat": 10.3743273,
+   "lon": -66.9615936,
+   "station_m": 587,
+   "carriageway": "south",
+   "joining_way_ids": [
+    429958871
+   ],
+   "highway": "tertiary_link",
+   "name": "Retorno",
+   "joining_way_endpoint_here": "start",
+   "internal_link": true,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 4291630014,
+   "lat": 10.3744577,
+   "lon": -66.9615894,
+   "station_m": 590,
+   "carriageway": "north",
+   "joining_way_ids": [
+    429958871
+   ],
+   "highway": "tertiary_link",
+   "name": "Retorno",
+   "joining_way_endpoint_here": "end",
+   "internal_link": true,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3373280385,
+   "lat": 10.3743582,
+   "lon": -66.9613293,
+   "station_m": 617,
+   "carriageway": "south",
+   "joining_way_ids": [
+    330364026
+   ],
+   "highway": "tertiary_link",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": true,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 4131184688,
+   "lat": 10.374406,
+   "lon": -66.960918,
+   "station_m": 662,
+   "carriageway": "south",
+   "joining_way_ids": [
+    411452445
+   ],
+   "highway": "tertiary",
+   "name": "Carretera Carrizal - San Diego",
+   "joining_way_endpoint_here": "mid",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2148164258,
+   "lat": 10.374544,
+   "lon": -66.9608774,
+   "station_m": 668,
+   "carriageway": "north",
+   "joining_way_ids": [
+    411452445
+   ],
+   "highway": "tertiary",
+   "name": "Carretera Carrizal - San Diego",
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3486622562,
+   "lat": 10.374549,
+   "lon": -66.9608242,
+   "station_m": 674,
+   "carriageway": "north",
+   "joining_way_ids": [
+    341476705,
+    382677854,
+    411452426
+   ],
+   "highway": "tertiary/living_street/service",
+   "name": "Carretera Carrizal - San Diego; Acceso Estacionamiento",
+   "joining_way_endpoint_here": "both",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 4131187389,
+   "lat": 10.3744236,
+   "lon": -66.9607717,
+   "station_m": 678,
+   "carriageway": "south",
+   "joining_way_ids": [
+    411452426
+   ],
+   "highway": "tertiary",
+   "name": "Carretera Carrizal - San Diego",
+   "joining_way_endpoint_here": "mid",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 4131187390,
+   "lat": 10.3744371,
+   "lon": -66.9606594,
+   "station_m": 690,
+   "carriageway": "south",
+   "joining_way_ids": [
+    411452437
+   ],
+   "highway": "tertiary_link",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": true,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2918100649,
+   "lat": 10.3745088,
+   "lon": -66.9600314,
+   "station_m": 760,
+   "carriageway": "south",
+   "joining_way_ids": [
+    288249671
+   ],
+   "highway": "residential",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 5115015185,
+   "lat": 10.3746693,
+   "lon": -66.9597822,
+   "station_m": 789,
+   "carriageway": "north",
+   "joining_way_ids": [
+    525874548
+   ],
+   "highway": "service",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 5115474136,
+   "lat": 10.3746768,
+   "lon": -66.9590714,
+   "station_m": 867,
+   "carriageway": "south",
+   "joining_way_ids": [
+    525928371
+   ],
+   "highway": "service",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 5115474124,
+   "lat": 10.3749017,
+   "lon": -66.9582625,
+   "station_m": 959,
+   "carriageway": "north",
+   "joining_way_ids": [
+    525928369
+   ],
+   "highway": "service",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 5115337269,
+   "lat": 10.3749008,
+   "lon": -66.9578259,
+   "station_m": 1006,
+   "carriageway": "south",
+   "joining_way_ids": [
+    525910978
+   ],
+   "highway": "living_street",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2148164267,
+   "lat": 10.3749543,
+   "lon": -66.9576153,
+   "station_m": 1029,
+   "carriageway": "south",
+   "joining_way_ids": [
+    1110899899
+   ],
+   "highway": "residential",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": true,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2148164165,
+   "lat": 10.3750461,
+   "lon": -66.9576428,
+   "station_m": 1030,
+   "carriageway": "north",
+   "joining_way_ids": [
+    104627932,
+    1110899899
+   ],
+   "highway": "residential",
+   "name": "Calle Venezuela",
+   "joining_way_endpoint_here": "both",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2918100659,
+   "lat": 10.3750858,
+   "lon": -66.9575195,
+   "station_m": 1044,
+   "carriageway": "north",
+   "joining_way_ids": [
+    1110899900
+   ],
+   "highway": "residential",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": true,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 1212692414,
+   "lat": 10.3750121,
+   "lon": -66.9574682,
+   "station_m": 1047,
+   "carriageway": "south",
+   "joining_way_ids": [
+    520636312,
+    1110899900
+   ],
+   "highway": "residential",
+   "name": "Calle Principal La Anunciación",
+   "joining_way_endpoint_here": "both",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2918100660,
+   "lat": 10.3751284,
+   "lon": -66.9572167,
+   "station_m": 1077,
+   "carriageway": "south",
+   "joining_way_ids": [
+    288249668
+   ],
+   "highway": "residential",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 9133172958,
+   "lat": 10.3754734,
+   "lon": -66.9564961,
+   "station_m": 1164,
+   "carriageway": "north",
+   "joining_way_ids": [
+    988098687
+   ],
+   "highway": "service",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 4658649312,
+   "lat": 10.3754866,
+   "lon": -66.9564153,
+   "station_m": 1174,
+   "carriageway": "north",
+   "joining_way_ids": [
+    988098688
+   ],
+   "highway": "service",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 2810280555,
+   "lat": 10.3758341,
+   "lon": -66.9556966,
+   "station_m": 1262,
+   "carriageway": "north",
+   "joining_way_ids": [
+    105233179
+   ],
+   "highway": "residential",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 1212798608,
+   "lat": 10.375565,
+   "lon": -66.9547699,
+   "station_m": 1366,
+   "carriageway": "north",
+   "joining_way_ids": [
+    105242315
+   ],
+   "highway": "residential",
+   "name": "Calle Casimiro Monroy",
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 1217115696,
+   "lat": 10.3745648,
+   "lon": -66.953854,
+   "station_m": 1515,
+   "carriageway": null,
+   "joining_way_ids": [
+    105690024
+   ],
+   "highway": "residential",
+   "name": null,
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3373276728,
+   "lat": 10.3745287,
+   "lon": -66.9536577,
+   "station_m": 1521,
+   "carriageway": null,
+   "joining_way_ids": [
+    963050305
+   ],
+   "highway": "tertiary",
+   "name": "Calle Bolívar",
+   "joining_way_endpoint_here": "start",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  },
+  {
+   "node": 3373280919,
+   "lat": 10.3745006,
+   "lon": -66.9536958,
+   "station_m": 1521,
+   "carriageway": null,
+   "joining_way_ids": [
+    276433000
+   ],
+   "highway": "service",
+   "name": null,
+   "joining_way_endpoint_here": "end",
+   "internal_link": false,
+   "source": "osm",
+   "status": "measured"
+  }
+ ],
+ "traffic_signals": [
+  {
+   "node": 2148164183,
+   "lat": 10.3741007,
+   "lon": -66.9638023,
+   "carriageway": "south",
+   "source": "osm"
+  },
+  {
+   "node": 3786248189,
+   "lat": 10.3741812,
+   "lon": -66.9638198,
+   "carriageway": "north",
+   "source": "osm"
+  }
+ ],
+ "crossings": [
+  {
+   "node": 2148175868,
+   "lat": 10.3748098,
+   "lon": -66.9672609,
+   "source": "osm",
+   "note": "on Panamericana slip, about 10 m from San Antonio ring, not on the avenue"
+  },
+  {
+   "node": 4130879837,
+   "lat": 10.374876,
+   "lon": -66.9672154,
+   "source": "osm",
+   "note": "same"
+  }
+ ],
+ "traffic_calming": {
+  "items": [],
+  "status": "not found",
+  "note": "none mapped in OSM within 80 m; absence of tag does not prove absence on site"
+ },
+ "road_width": {
+  "value_m": null,
+  "status": "not found",
+  "note": "no width tag on any avenue or overpass way"
+ },
+ "buildings": {
+  "source": "osm",
+  "within_80m": 52,
+  "with_height": 0,
+  "with_building_levels": 23,
+  "without_either": 29,
+  "method": "ways tagged building whose outline comes within 80 m of any carriageway, overpass or San Antonio ring centreline",
+  "status": "measured"
+ },
+ "elevation_samples": [
+  {
+   "label": "eastbound_at_grade_0m",
+   "station_m": 0,
+   "lat": 10.374531,
+   "lon": -66.966908,
+   "copernicus_glo30_m": 1387.3,
+   "copernicus_3x3_min_m": 1384.2,
+   "copernicus_3x3_max_m": 1394.0,
+   "srtm30m_m": 1389.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_50m",
+   "station_m": 50,
+   "lat": 10.374474,
+   "lon": -66.966455,
+   "copernicus_glo30_m": 1385.7,
+   "copernicus_3x3_min_m": 1384.4,
+   "copernicus_3x3_max_m": 1391.6,
+   "srtm30m_m": 1390.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_100m",
+   "station_m": 100,
+   "lat": 10.374389,
+   "lon": -66.966007,
+   "copernicus_glo30_m": 1385.1,
+   "copernicus_3x3_min_m": 1383.3,
+   "copernicus_3x3_max_m": 1389.8,
+   "srtm30m_m": 1390.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_150m",
+   "station_m": 150,
+   "lat": 10.374304,
+   "lon": -66.965558,
+   "copernicus_glo30_m": 1384.9,
+   "copernicus_3x3_min_m": 1383.2,
+   "copernicus_3x3_max_m": 1389.2,
+   "srtm30m_m": 1389.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_200m",
+   "station_m": 200,
+   "lat": 10.374221,
+   "lon": -66.96511,
+   "copernicus_glo30_m": 1383.3,
+   "copernicus_3x3_min_m": 1380.3,
+   "copernicus_3x3_max_m": 1387.4,
+   "srtm30m_m": 1386.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_250m",
+   "station_m": 250,
+   "lat": 10.374147,
+   "lon": -66.964659,
+   "copernicus_glo30_m": 1382.1,
+   "copernicus_3x3_min_m": 1379.3,
+   "copernicus_3x3_max_m": 1387.4,
+   "srtm30m_m": 1384.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_300m",
+   "station_m": 300,
+   "lat": 10.374102,
+   "lon": -66.964206,
+   "copernicus_glo30_m": 1379.0,
+   "copernicus_3x3_min_m": 1375.5,
+   "copernicus_3x3_max_m": 1384.9,
+   "srtm30m_m": 1387.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_350m",
+   "station_m": 350,
+   "lat": 10.374106,
+   "lon": -66.96375,
+   "copernicus_glo30_m": 1375.1,
+   "copernicus_3x3_min_m": 1373.8,
+   "copernicus_3x3_max_m": 1382.4,
+   "srtm30m_m": 1384.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_400m",
+   "station_m": 400,
+   "lat": 10.374153,
+   "lon": -66.963296,
+   "copernicus_glo30_m": 1371.8,
+   "copernicus_3x3_min_m": 1371.5,
+   "copernicus_3x3_max_m": 1376.5,
+   "srtm30m_m": 1381.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_450m",
+   "station_m": 450,
+   "lat": 10.3742,
+   "lon": -66.962842,
+   "copernicus_glo30_m": 1371.2,
+   "copernicus_3x3_min_m": 1368.5,
+   "copernicus_3x3_max_m": 1375.3,
+   "srtm30m_m": 1379.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_500m",
+   "station_m": 500,
+   "lat": 10.374243,
+   "lon": -66.962387,
+   "copernicus_glo30_m": 1369.6,
+   "copernicus_3x3_min_m": 1368.0,
+   "copernicus_3x3_max_m": 1371.8,
+   "srtm30m_m": 1375.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_550m",
+   "station_m": 550,
+   "lat": 10.374287,
+   "lon": -66.961933,
+   "copernicus_glo30_m": 1369.4,
+   "copernicus_3x3_min_m": 1368.0,
+   "copernicus_3x3_max_m": 1372.1,
+   "srtm30m_m": 1372.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_600m",
+   "station_m": 600,
+   "lat": 10.374341,
+   "lon": -66.961479,
+   "copernicus_glo30_m": 1370.3,
+   "copernicus_3x3_min_m": 1369.3,
+   "copernicus_3x3_max_m": 1376.1,
+   "srtm30m_m": 1376.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_650m",
+   "station_m": 650,
+   "lat": 10.374393,
+   "lon": -66.961026,
+   "copernicus_glo30_m": 1371.8,
+   "copernicus_3x3_min_m": 1369.9,
+   "copernicus_3x3_max_m": 1376.0,
+   "srtm30m_m": 1376.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_700m",
+   "station_m": 700,
+   "lat": 10.374448,
+   "lon": -66.960573,
+   "copernicus_glo30_m": 1372.5,
+   "copernicus_3x3_min_m": 1370.0,
+   "copernicus_3x3_max_m": 1376.5,
+   "srtm30m_m": 1375.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_750m",
+   "station_m": 750,
+   "lat": 10.374499,
+   "lon": -66.960119,
+   "copernicus_glo30_m": 1372.6,
+   "copernicus_3x3_min_m": 1370.0,
+   "copernicus_3x3_max_m": 1380.3,
+   "srtm30m_m": 1380.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_800m",
+   "station_m": 800,
+   "lat": 10.374566,
+   "lon": -66.959668,
+   "copernicus_glo30_m": 1374.4,
+   "copernicus_3x3_min_m": 1371.1,
+   "copernicus_3x3_max_m": 1385.9,
+   "srtm30m_m": 1381.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_850m",
+   "station_m": 850,
+   "lat": 10.374656,
+   "lon": -66.959224,
+   "copernicus_glo30_m": 1374.0,
+   "copernicus_3x3_min_m": 1369.3,
+   "copernicus_3x3_max_m": 1382.3,
+   "srtm30m_m": 1380.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_900m",
+   "station_m": 900,
+   "lat": 10.374718,
+   "lon": -66.958772,
+   "copernicus_glo30_m": 1374.4,
+   "copernicus_3x3_min_m": 1371.0,
+   "copernicus_3x3_max_m": 1386.4,
+   "srtm30m_m": 1388.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_950m",
+   "station_m": 950,
+   "lat": 10.3748,
+   "lon": -66.958323,
+   "copernicus_glo30_m": 1375.2,
+   "copernicus_3x3_min_m": 1371.3,
+   "copernicus_3x3_max_m": 1390.3,
+   "srtm30m_m": 1392.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1000m",
+   "station_m": 1000,
+   "lat": 10.374891,
+   "lon": -66.957876,
+   "copernicus_glo30_m": 1376.9,
+   "copernicus_3x3_min_m": 1373.6,
+   "copernicus_3x3_max_m": 1382.6,
+   "srtm30m_m": 1387.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1050m",
+   "station_m": 1050,
+   "lat": 10.375025,
+   "lon": -66.957441,
+   "copernicus_glo30_m": 1377.5,
+   "copernicus_3x3_min_m": 1374.5,
+   "copernicus_3x3_max_m": 1382.6,
+   "srtm30m_m": 1384.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1100m",
+   "station_m": 1100,
+   "lat": 10.375226,
+   "lon": -66.957033,
+   "copernicus_glo30_m": 1380.8,
+   "copernicus_3x3_min_m": 1372.5,
+   "copernicus_3x3_max_m": 1395.6,
+   "srtm30m_m": 1393.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1150m",
+   "station_m": 1150,
+   "lat": 10.375383,
+   "lon": -66.956607,
+   "copernicus_glo30_m": 1384.6,
+   "copernicus_3x3_min_m": 1376.2,
+   "copernicus_3x3_max_m": 1397.9,
+   "srtm30m_m": 1393.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1200m",
+   "station_m": 1200,
+   "lat": 10.375498,
+   "lon": -66.956167,
+   "copernicus_glo30_m": 1386.9,
+   "copernicus_3x3_min_m": 1382.5,
+   "copernicus_3x3_max_m": 1397.9,
+   "srtm30m_m": 1399.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1250m",
+   "station_m": 1250,
+   "lat": 10.375725,
+   "lon": -66.955772,
+   "copernicus_glo30_m": 1384.4,
+   "copernicus_3x3_min_m": 1381.8,
+   "copernicus_3x3_max_m": 1391.0,
+   "srtm30m_m": 1396.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1300m",
+   "station_m": 1300,
+   "lat": 10.375803,
+   "lon": -66.95533,
+   "copernicus_glo30_m": 1383.9,
+   "copernicus_3x3_min_m": 1381.4,
+   "copernicus_3x3_max_m": 1390.4,
+   "srtm30m_m": 1393.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1350m",
+   "station_m": 1350,
+   "lat": 10.375587,
+   "lon": -66.954934,
+   "copernicus_glo30_m": 1387.5,
+   "copernicus_3x3_min_m": 1382.1,
+   "copernicus_3x3_max_m": 1403.6,
+   "srtm30m_m": 1406.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1400m",
+   "station_m": 1400,
+   "lat": 10.375315,
+   "lon": -66.954569,
+   "copernicus_glo30_m": 1391.4,
+   "copernicus_3x3_min_m": 1381.8,
+   "copernicus_3x3_max_m": 1408.0,
+   "srtm30m_m": 1408.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1450m",
+   "station_m": 1450,
+   "lat": 10.375034,
+   "lon": -66.954212,
+   "copernicus_glo30_m": 1393.9,
+   "copernicus_3x3_min_m": 1382.4,
+   "copernicus_3x3_max_m": 1405.3,
+   "srtm30m_m": 1401.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1500m",
+   "station_m": 1500,
+   "lat": 10.374681,
+   "lon": -66.953933,
+   "copernicus_glo30_m": 1395.7,
+   "copernicus_3x3_min_m": 1383.3,
+   "copernicus_3x3_max_m": 1402.5,
+   "srtm30m_m": 1397.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "eastbound_at_grade_1521m",
+   "station_m": 1521,
+   "lat": 10.374536,
+   "lon": -66.953818,
+   "copernicus_glo30_m": 1390.9,
+   "copernicus_3x3_min_m": 1386.7,
+   "copernicus_3x3_max_m": 1408.1,
+   "srtm30m_m": 1396.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "centre_redoma_san_antonio",
+   "station_m": null,
+   "lat": 10.3747,
+   "lon": -66.966982,
+   "copernicus_glo30_m": 1385.4,
+   "copernicus_3x3_min_m": 1382.5,
+   "copernicus_3x3_max_m": 1388.4,
+   "srtm30m_m": 1390.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "centre_redoma_rosalito",
+   "station_m": null,
+   "lat": 10.374583,
+   "lon": -66.953749,
+   "copernicus_glo30_m": 1390.0,
+   "copernicus_3x3_min_m": 1385.6,
+   "copernicus_3x3_max_m": 1399.9,
+   "srtm30m_m": 1395.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "measured (surface model, not surveyed road level)"
+  },
+  {
+   "label": "overpass_EB_west_end",
+   "station_m": null,
+   "lat": 10.3742696,
+   "lon": -66.9623241,
+   "copernicus_glo30_m": 1369.6,
+   "copernicus_3x3_min_m": 1368.0,
+   "copernicus_3x3_max_m": 1371.8,
+   "srtm30m_m": 1374.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "surface model only; NOT a deck height"
+  },
+  {
+   "label": "overpass_EB_mid",
+   "station_m": null,
+   "lat": 10.37443,
+   "lon": -66.960987,
+   "copernicus_glo30_m": 1371.7,
+   "copernicus_3x3_min_m": 1369.9,
+   "copernicus_3x3_max_m": 1376.0,
+   "srtm30m_m": 1376.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "surface model only; NOT a deck height"
+  },
+  {
+   "label": "overpass_EB_east_end",
+   "station_m": null,
+   "lat": 10.374595,
+   "lon": -66.9596539,
+   "copernicus_glo30_m": 1373.9,
+   "copernicus_3x3_min_m": 1368.5,
+   "copernicus_3x3_max_m": 1377.4,
+   "srtm30m_m": 1380.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "surface model only; NOT a deck height"
+  },
+  {
+   "label": "overpass_WB_west_end",
+   "station_m": null,
+   "lat": 10.3743303,
+   "lon": -66.9623321,
+   "copernicus_glo30_m": 1370.1,
+   "copernicus_3x3_min_m": 1368.4,
+   "copernicus_3x3_max_m": 1375.5,
+   "srtm30m_m": 1373.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "surface model only; NOT a deck height"
+  },
+  {
+   "label": "overpass_WB_mid",
+   "station_m": null,
+   "lat": 10.374492,
+   "lon": -66.960999,
+   "copernicus_glo30_m": 1372.0,
+   "copernicus_3x3_min_m": 1369.9,
+   "copernicus_3x3_max_m": 1376.0,
+   "srtm30m_m": 1376.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "surface model only; NOT a deck height"
+  },
+  {
+   "label": "overpass_WB_east_end",
+   "station_m": null,
+   "lat": 10.3746574,
+   "lon": -66.9596677,
+   "copernicus_glo30_m": 1372.8,
+   "copernicus_3x3_min_m": 1368.5,
+   "copernicus_3x3_max_m": 1377.4,
+   "srtm30m_m": 1379.0,
+   "source": [
+    "cop_glo30",
+    "srtm"
+   ],
+   "status": "surface model only; NOT a deck height"
+  }
+ ],
+ "elevation_srtm_minus_copernicus_m": {
+  "mean": 7.59,
+  "sd": 4.46,
+  "min": 1.3,
+  "max": 18.5
+ }
+}
