@@ -34,13 +34,13 @@ flowchart LR
   S[Simulación] --> A[Mezcla de sonido] --> B[Cornetas]
 ```
 
-De noche alumbran los postes, los faros, las ventanas y los letreros. La luz de los postes se suma una sola vez en un mapa visto desde arriba; por eso cientos de postes cuestan lo mismo que uno. Los faros se calculan en cada cuadro: los tuyos y los de los carros más cercanos.
+De noche alumbran los postes, los faros, las ventanas y los letreros. La luz de los postes se suma una sola vez en un mapa visto desde arriba; por eso cientos de postes cuestan lo mismo que uno. Los faros se calculan en cada cuadro: los tuyos y los de los carros más cercanos. El haz es ancho: alumbra el asfalto desde el parachoques y hacia los dos lados.
 
 Los postes dobles de la avenida salen de fotos. Los faroles colgados de los postes de electricidad son un estimado: no hay fotos nocturnas de cada calle.
 
 Con la velocidad, la vista se abre y la calle se desenfoca. Tu carro queda nítido.
 
-El asfalto, el concreto, el friso, el ladrillo, las tejas, la lámina, la piedra, la corteza, la grama, la acera y las hojas son [superficies reales escaneadas](research/scans.md). Ninguna es de San Antonio: son parecidas. Las manchas grandes y la suciedad las agrega el juego, para que no se note la repetición.
+El asfalto, el concreto, el friso, el ladrillo, las tejas, la lámina, la piedra, la corteza, la grama, la acera y las hojas son [superficies reales escaneadas](research/scans.md). Ninguna es de San Antonio: son parecidas. Las manchas grandes y la suciedad las agrega el juego, para que no se note la repetición. De lejos, la grama y las montañas dejan de usar esas manchas de la foto, que se repetían en filas, y usan otras que no se repiten.
 
 Detrás de cada vitrina hay un local con fondo, pasillos y techo, que cambia de ángulo cuando pasas. No está construido: se calcula en cada punto del vidrio. Muestra lo que dice su letrero, y ningún letrero cuelga sobre un vidrio vacío. Cada letrero es de un [comercio hallado en Google Maps](research/shops.md) en ese edificio. En un centro comercial, el local que no se pudo comprobar tiene la santamaría abajo y no lleva letrero. En los demás edificios sin comercio conocido, la planta baja es pared. Donde el terreno taparía la vitrina no hay local, y los muros de la calle se interrumpen delante de los locales. En OPS algunos vidrios sin letrero son oscuros: no tienen local detrás. La mercancía es un dibujo del rubro, no la del local real.
 
@@ -62,6 +62,7 @@ Los colores de los edificios salen de fotos y videos que se miraron, sin copiarl
 | El cielo, los rincones y los reflejos dan volumen | `tests/e2e/lighting.spec.ts` | Compara con `?quality=low` |
 | Al derrapar quedan marcas negras y sale humo, que se va solo | `tests/e2e/skid-effects.spec.ts` | Dobla con `Espacio` a buena velocidad |
 | `N` trae el atardecer, la noche y otra vez el día; de noche alumbran faros, postes y ventanas | `tests/e2e/day-and-night.spec.ts` | Pulsa `N`, o abre `?hora=noche` o `?hora=atardecer` |
+| De noche tus faros alumbran el asfalto cercano y sus lados | `tests/e2e/headlights.spec.ts` | Abre `?start=marianitas&hora=noche` |
 | Detrás del vidrio está lo que dice el letrero; de noche los locales abiertos alumbran y las santamarías no | `tests/e2e/shop-windows.spec.ts` | Para frente a una vitrina y pulsa `N` |
 | Cada local abierto es un comercio de la lista, cerca de su punto en el mapa y con el letrero de su rubro; los 30 más cercanos a la avenida alumbran de noche; ni el terreno ni un muro tapan una vitrina | `tests/e2e/shop-signs.spec.ts` | Abre `?start=ops` y pulsa `N` |
 | El letrero de la tienda de celulares de OPS se lee completo desde la avenida | `tests/e2e/shop-windows.spec.ts` | Abre `?start=ops` |
@@ -71,6 +72,7 @@ Los colores de los edificios salen de fotos y videos que se miraron, sin copiarl
 | La sombra sigue debajo de tu carro cuando acelera, frena y dobla | `tests/e2e/moving-shade.spec.ts` | Acelera y mira tu carro desde atrás |
 | Detenido, tu carro se asienta en la vía con una sombra oscura debajo, el asfalto es oscuro con grietas y la placa se lee | `tests/e2e/grounded-car.spec.ts` | Mira tu carro desde atrás |
 | El asfalto, la acera y la grama tienen grano | `tests/e2e/street-materials.spec.ts` | Maneja despacio junto al brocal |
+| La grama lejana y las montañas no se repiten en filas | `tests/e2e/even-grass.spec.ts` | Abre `?start=marianitas` y mira las montañas |
 | Las luces de freno se apagan en reversa y el sonido descansa con la pestaña oculta | `tests/e2e/second-review.spec.ts` | Retrocede; cambia de pestaña |
 | Tres edificios y la escultura llevan los colores de sus fotos | `tests/e2e/facades.spec.ts` | Compara con las fuentes |
 

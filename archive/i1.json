@@ -999,6 +999,21 @@
         "7173cc2b639a1aa5a0b1c8f19a9cfd6b8ee6cbfe",
         "9b6a07d6ca0dc5ad0de1462fa1e08bf6fe7a8ca7"
       ]
+    },
+    {
+      "id": "B4",
+      "type": "bug",
+      "parent": "S39",
+      "title": "Faros que no alumbran el asfalto cercano y filas en la grama lejana",
+      "test": "npx playwright test tests/e2e/headlights.spec.ts tests/e2e/even-grass.spec.ts",
+      "spec": "work/specs/b4.md",
+      "priority": 1,
+      "state": "done",
+      "closed_at": "2026-12-26",
+      "evidence": [
+        "596b249ee12636e718fd41745cb4c97a977a76db",
+        "99d0312e4defc59d940c77d364aadc1aac56fb9b"
+      ]
     }
   ]
 }

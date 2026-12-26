@@ -37,13 +37,18 @@ vec3 lampLight(vec3 at, vec3 n) {
     float far = length(way);
     if (far > uBeamFrom[i].w) continue;
     way /= max(far, 0.01);
-    float spread = dot(way, uBeamWay[i].xyz);
-    float cone = smoothstep(uBeamWay[i].w, mix(uBeamWay[i].w, 1.0, 0.75), spread);
+    // Wide to the sides and strongest in the middle, down to the road at the bumper.
+    float side = dot(way.xz, uBeamWay[i].xz) / max(length(way.xz) * length(uBeamWay[i].xz), 0.01);
+    float cone = smoothstep(uBeamWay[i].w, mix(uBeamWay[i].w, 1.0, 0.75), side);
+    cone *= (0.5 + 0.5 * smoothstep(0.88, 0.995, side)) * smoothstep(-0.95, -0.45, way.y);
     // Dipped headlights: they hardly light above their own height.
     float dip = mix(0.1, 1.0, 1.0 - smoothstep(0.0, 0.045, way.y - uBeamWay[i].y));
     float face = max(dot(n, -way), 0.0) * 0.8 + 0.12;
     float fade = 1.0 - smoothstep(0.55, 1.0, far / uBeamFrom[i].w);
-    sum += min(uBeamTone[i] * cone * dip * face * fade / pow(far + 2.5, 1.35), vec3(0.9));
+    vec3 lit = uBeamTone[i] * cone * dip * face * fade / pow(far + 2.5, 1.35);
+    // The road takes more light than a wall before it looks burnt.
+    float most = mix(0.9, 3.0, smoothstep(0.5, 0.9, n.y));
+    sum += lit * most / (most + max(lit.r, max(lit.g, lit.b)));
   }
   return sum;
 }`;
@@ -158,7 +163,7 @@ export class Lamps {
       uBeamTone.value[used++].set(...tone);
     };
     const mine = { x: car.x, y: car.y, z: car.z, heading: car.heading, pitch: car.pitch };
-    for (const side of [-0.62, 0.62]) beam(mine, 1.9, side, [330, 340, 360], 95, 0.84);
+    for (const side of [-0.62, 0.62]) beam(mine, 1.9, side, [1100, 1060, 990], 95, 0.58);
     beam(mine, -1.95, 0, braking ? [40, 2, 1.2] : [6, 0.35, 0.25], 14, 0.2);
     const { near } = this;
     near.length = 0;
@@ -169,7 +174,7 @@ export class Lamps {
     near.sort((a, b) => a.gap - b.gap);
     for (const { index } of near.slice(0, BEAMS - used)) {
       const vehicle = traffic.vehicles[index];
-      beam(vehicle, vehicle.length / 2, 0, [300, 275, 225], 60, 0.84);
+      beam(vehicle, vehicle.length / 2, 0, [800, 730, 600], 60, 0.64);
     }
     for (; used < BEAMS; used++) uBeamFrom.value[used].w = 0;
   }

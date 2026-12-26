@@ -68,6 +68,27 @@ detail.xy = detail.xy * 2.0 - 1.0;
   sampledDiffuseColor = mix(sampledDiffuseColor, colorB, share);
   detail = mix(detail, detailB, share);
 #endif
+#ifdef GRASS
+  // From afar the copies of the scan would line up in rows: there only its mean colour stays,
+  // and clumps that never repeat, each size while it is larger than a pixel or two.
+  vec3 stepX = dFdx(vPlace), stepY = dFdy(vPlace);
+  float pixel = length(abs(stepX) + abs(stepY));
+  float afar = smoothstep(0.02, 0.06, sqrt(length(stepX) * length(stepY)));
+  // The blades of the scan without its clumps, which are what gives the copies away.
+  vec3 blurred = mix(textureLod(map, vMapUv, 7.0).rgb, textureLod(map, other, 7.0).rgb, share);
+  vec3 blades = clamp(sampledDiffuseColor.rgb / max(blurred, 0.004), 0.4, 1.9);
+  float close = smoothstep(0.16, 0.03, pixel);
+  blades = mix(vec3(1.0), blades, close);
+  sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, textureLod(map, vMapUv, 12.0).rgb * blades, afar);
+  detail.zw = mix(detail.zw, textureLod(normalMap, vMapUv, 12.0).zw, afar);
+  detail.xy *= 1.0 - afar * (1.0 - 0.3 * close);
+  float clumps = (blob(vPlace * 7.0) - 0.5) * 0.8 * smoothstep(0.1, 0.03, pixel)
+    + (blob(vPlace * 2.6 + 3.0) - 0.5) * smoothstep(0.3, 0.08, pixel)
+    + (blob(vPlace * 0.9) - 0.5) * smoothstep(0.8, 0.25, pixel)
+    + (blob(vPlace * 0.23 + 5.0) - 0.5) * smoothstep(3.5, 1.0, pixel)
+    + (blob(vPlace * 0.061 + 11.0) - 0.5) * 0.9 + (blob(vPlace * 0.013 + 17.0) - 0.5) * 0.7;
+  sampledDiffuseColor.rgb *= 1.0 + clumps * 0.7 * afar;
+#endif
 diffuseColor *= vec4(sampledDiffuseColor.rgb, 1.0);
 float stain = blob(vPlace * 0.09) * 0.5 + blob(vPlace * vec3(0.7, 0.22, 0.7)) * 0.32 + blob(vPlace * vec3(3.1, 0.9, 3.1)) * 0.18;
 diffuseColor.rgb *= 1.0 + uWeather * (stain - 0.53) * 1.5;
@@ -136,6 +157,7 @@ export function surface(texture: string, options: Options = {}): THREE.MeshStand
   // Only what has seen many years of rain loses its paint.
   const old = texture === 'plaster' && (options.weather ?? 0) > 0.4;
   if (loose) material.defines = { ...material.defines, LOOSE: '' };
+  if (texture === 'grass') material.defines = { ...material.defines, GRASS: '' };
   if (wall) material.defines = { ...material.defines, WALL: '' };
   if (formed) material.defines = { ...material.defines, FORMED: '' };
   else if (old) material.defines = { ...material.defines, PLASTER: '' };
@@ -164,7 +186,8 @@ export function surface(texture: string, options: Options = {}): THREE.MeshStand
         ${FRAGMENT_SWELL}`,
       );
   };
-  material.customProgramCacheKey = () => `surface ${loose} ${wall} ${formed} ${old}`;
+  material.customProgramCacheKey = () =>
+    `surface ${loose} ${texture === 'grass'} ${wall} ${formed} ${old}`;
   return material;
 }
 
