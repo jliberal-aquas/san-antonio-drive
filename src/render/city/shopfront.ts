@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { glow } from '../light/hour';
-import { paint, SIGNS, tradeOf } from './atlas';
+import { paint, TRADE_ROWS, TRADES } from './atlas';
 import { drawInterior } from './interiors';
 
 const COLUMNS = 4;
@@ -8,13 +8,13 @@ const [WIDTH, HEIGHT] = [768, 384];
 
 /** Every trade in one picture: the back walls, or what stands near the glass. */
 const sheet = (layer: 0 | 1) => {
-  const map = paint(WIDTH * COLUMNS, (HEIGHT * SIGNS) / COLUMNS, (pen) => {
-    for (let i = 0; i < SIGNS; i++) {
+  const map = paint(WIDTH * COLUMNS, HEIGHT * TRADE_ROWS, (pen) => {
+    TRADES.forEach((trade, i) => {
       pen.save();
       pen.translate((i % COLUMNS) * WIDTH, Math.floor(i / COLUMNS) * HEIGHT);
-      drawInterior(pen, tradeOf(i), layer, WIDTH, HEIGHT);
+      drawInterior(pen, trade, layer, WIDTH, HEIGHT);
       pen.restore();
-    }
+    });
   });
   map.colorSpace = THREE.SRGBColorSpace;
   return map;
@@ -58,8 +58,9 @@ const float DEEP = 3.4;
 const float NEAR = 0.75;
 vec4 goods(sampler2D sheet, vec2 at, vec2 dx, vec2 dy) {
   float trade = floor(vShop.x);
-  vec2 corner = vec2(mod(trade, 4.0), 3.0 - floor(trade / 4.0));
-  return textureGrad(sheet, (corner + clamp(at, 0.006, 0.994)) * 0.25, dx * 0.25, dy * 0.25);
+  const vec2 cell = vec2(0.25, 1.0 / ${TRADE_ROWS}.0);
+  vec2 corner = vec2(mod(trade, 4.0), ${TRADE_ROWS - 1}.0 - floor(trade / 4.0));
+  return textureGrad(sheet, (corner + clamp(at, 0.006, 0.994)) * cell, dx * cell, dy * cell);
 }
 float bar(float at, float line, float half_) { return step(abs(at - line), half_); }`;
 

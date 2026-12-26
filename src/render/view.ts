@@ -90,7 +90,9 @@ export class View {
     scene.add(city);
     scene.add(buildStreet(world, this.registry));
     if (high) {
-      const drives = this.registry.list('driveway').map(({ outline }) => outline!);
+      const drives = ['driveway', 'forecourt'].flatMap((kind) =>
+        this.registry.list(kind).map(({ outline }) => outline!),
+      );
       this.lawn = buildLawn(world, [...drives, ...ground.raised]);
       scene.add(this.lawn);
     }

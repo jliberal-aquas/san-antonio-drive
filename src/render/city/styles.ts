@@ -5,8 +5,6 @@ import { variation, type Base, type Look } from './facade';
 import type { Paint } from './wall';
 
 export type Style = {
-  /** Opens on a street of the town. */
-  shop?: boolean;
   look: Look;
   /** Storeys above the ground floor. */
   floors: number;
@@ -85,7 +83,7 @@ const castores = (floors: number): Style => ({
     parapet: ['plaster', 0xbdbab1],
   },
   floors,
-  base: 'shops',
+  base: 'plain',
   baseHeight: 3.6,
   front: '_wkwkw_L',
   side: '_wkw_',
@@ -163,9 +161,9 @@ const morita = (floors: number, wall: number) =>
   });
 /** Small malls beside the road: shops below, offices behind a gallery above. */
 const gallery = (wall: Paint, accent: Paint): Style => ({
-  look: { wall, accent, parapet: wall, windows: ['shop', 'dark', 'blinds'], floor: 3.4 },
+  look: { wall, accent, parapet: wall, windows: ['dark', 'pane', 'blinds'], floor: 3.4 },
   floors: 1,
-  base: 'shops',
+  base: 'plain',
   baseHeight: 3.8,
   front: 'L',
   side: '_w_',
@@ -204,7 +202,7 @@ const SEEN: Record<number, Style> = {
       band: 0x8d8780,
     },
     floors: 8,
-    base: 'shops',
+    base: 'plain',
     baseHeight: 5.5,
     front: 'w',
     side: '_',
@@ -258,11 +256,11 @@ const SEEN: Record<number, Style> = {
     look: {
       wall: ['brick', 0xd09078],
       accent: ['stone', 0xe0c9a2],
-      windows: ['shop', 'dark'],
+      windows: ['dark', 'grille'],
       floor: 3,
     },
     floors: 0,
-    base: 'shops',
+    base: 'plain',
     baseHeight: 4.2,
     front: '_',
     side: '_',
@@ -278,7 +276,7 @@ const SEEN: Record<number, Style> = {
       floor: 3,
     },
     floors: 1,
-    base: 'shops',
+    base: 'plain',
     baseHeight: 4,
     front: 'wwbw',
     side: 'w_',
@@ -293,7 +291,7 @@ const SEEN: Record<number, Style> = {
       floor: 3.2,
     },
     floors: 1,
-    base: 'shops',
+    base: 'plain',
     baseHeight: 3.9,
     front: 'Ww',
     side: 'w_',
@@ -388,7 +386,7 @@ const SEEN: Record<number, Style> = {
       floor: 3,
     },
     floors: 0,
-    base: 'shops',
+    base: 'plain',
     baseHeight: 3.3,
     front: '_',
     side: '_',
@@ -456,7 +454,7 @@ const SEEN: Record<number, Style> = {
       floor: 3,
     },
     floors: 0,
-    base: 'shops',
+    base: 'plain',
     baseHeight: 6,
     front: '_',
     side: '_',
@@ -466,9 +464,9 @@ const SEEN: Record<number, Style> = {
   },
   // Fruit shop: brick and clay tiles.
   6: {
-    look: { wall: ['brick', 0xc98d76], accent: ['brick', 0xc98d76], windows: ['shop'], floor: 3 },
+    look: { wall: ['brick', 0xc98d76], accent: ['brick', 0xc98d76], windows: ['dark'], floor: 3 },
     floors: 0,
-    base: 'shops',
+    base: 'plain',
     baseHeight: 3.4,
     front: '_',
     side: '_',
@@ -572,7 +570,7 @@ function roofed({ id, use, levels }: Building, color: RoofColor): Style {
       floor: wide ? 3.1 : 2.8,
     },
     floors: (levels ?? (use === 'house' || use === 'school' ? 2 : 1)) - 1,
-    base: use === 'shop' || use === 'shed' ? 'shops' : 'plain',
+    base: 'plain',
     baseHeight: use === 'shed' ? 5 : use === 'church' ? 6 : wide ? 3.6 : use === 'hut' ? 2.4 : 2.9,
     front: pick(['wbw', 'ww', 'w_w']),
     side: pick(['w_', '_n']),
@@ -582,16 +580,15 @@ function roofed({ id, use, levels }: Building, color: RoofColor): Style {
   };
 }
 
-/** In the centre of the town every ground floor is a shop, as in the photos of its square. */
+/** In the centre of the town the walls are painted in the colours of the photos of its square. */
 export function townStyle(building: Building): Style {
   const style = styleOf(building);
-  if (building.use === 'hut' || style.base === 'shops') return style;
+  if (building.use === 'hut') return style;
   const next = variation(building.id + 7);
   return {
     ...style,
     look: { ...style.look, wall: ['plaster', TOWN_WALLS[Math.floor(next() * TOWN_WALLS.length)]] },
-    shop: true,
-    base: 'shops',
+    base: 'plain',
     baseHeight: 3.5,
     front: next() < 0.5 ? 'wLw' : 'wbw',
   };
@@ -643,7 +640,7 @@ export function styleOf(building: Building): Style {
       floor: 3,
     },
     floors: Math.max(1, (building.levels ?? 2) - 1),
-    base: next() < 0.6 ? 'shops' : 'plain',
+    base: 'plain',
     baseHeight: 3.8,
     front: pick(['Ww', 'wkw', 'W_']),
     side: pick(['w_', 'w_n']),

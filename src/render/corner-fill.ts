@@ -5,7 +5,7 @@ const STEP = 0.5;
 /** The grid is worked in blocks of this many cells, only near the places where roads meet. */
 const BLOCK = 4;
 const SIZE = STEP * BLOCK;
-const TOP = KERB - 0.012;
+const TOP = KERB - 0.035;
 /** Depth of the painted edge, as on every other kerb. */
 const KERB_WIDTH = 0.22;
 /** Up to here from the asphalt, a strip between two roads is all kerb. */
@@ -20,7 +20,7 @@ type Place = {
   bare: boolean;
 };
 
-const pastEnd = ({ road, index, t }: RoadHit) =>
+export const pastEnd = ({ road, index, t }: RoadHit) =>
   !road.closed && ((index === 0 && t === 0) || (index === road.points.length - 2 && t === 1));
 
 function towards({ road, index, t }: RoadHit, x: number, z: number): readonly [number, number] {
@@ -33,16 +33,16 @@ function towards({ road, index, t }: RoadHit, x: number, z: number): readonly [n
 /** Where two roads are near: how far the asphalt is, and whether the place lies between them. */
 function meeting(network: RoadNetwork, x: number, z: number, reach: number): Place | null {
   const hits = network
-    .hits(x, z)
+    .streets(x, z)
     .filter(({ margin }) => margin <= reach)
     .sort((a, b) => a.margin - b.margin);
   // Between the carriageways of the avenue there is a median, with its own shape.
   if (hits.length < 2 || hits.every(({ road }) => road.kind === 'avenue')) return null;
-  const [a, b] = [towards(hits[0], x, z), towards(hits[1], x, z)];
+  const [a, ...others] = hits.map((hit) => towards(hit, x, z));
   return {
     margin: hits[0].margin,
     towards: a,
-    enclosed: a[0] * b[0] + a[1] * b[1] < -0.2,
+    enclosed: others.some((b) => a[0] * b[0] + a[1] * b[1] < -0.2),
     bare: hits[0].margin < 0 && hits.every((hit) => hit.margin >= 0 || pastEnd(hit)),
   };
 }
@@ -83,10 +83,10 @@ function flat(builder: MeshBuilder, piece: readonly Cut[]) {
   }
 }
 
-type Cut = Pick<Corner, 'at' | 'margin'>;
+export type Cut = Pick<Corner, 'at' | 'margin'>;
 
 /** The part of a piece at more than `limit` metres from the asphalt, or at less. */
-function beside(piece: readonly Cut[], limit: number, side: 1 | -1): Cut[] {
+export function beside(piece: readonly Cut[], limit: number, side: 1 | -1): Cut[] {
   return piece.flatMap((from, i) => {
     const to = piece[(i + 1) % piece.length];
     const [p, q] = [(from.margin - limit) * side, (to.margin - limit) * side];
@@ -115,9 +115,10 @@ export function fillCorners(
     const seen = known.get(key);
     if (seen !== undefined) return seen;
     const [x, z] = [column * STEP, row * STEP];
-    const place = meeting(network, x, z, SIDEWALK + 1.8);
+    // The middle of an island is filled too: grass there would lie in a hole.
+    const place = meeting(network, x, z, SIDEWALK + 4.3);
     let answer: Corner | null = null;
-    if (place) {
+    if (place && (place.enclosed || place.margin <= SIDEWALK + 1.8)) {
       const { margin, enclosed, bare } = place;
       const beyond = enclosed ? 0 : Math.max(0, margin - SIDEWALK);
       // The outer edge follows the pavement, and not the grid.

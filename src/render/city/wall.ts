@@ -1,6 +1,6 @@
 import type { Point } from '../../site/geometry';
 import type { Vec } from '../mesh-builder';
-import { chance, signCell, SIGNS, tradeOf, windowCell, type WindowKind } from './atlas';
+import { chance, signCell, tradeIndex, windowCell, type WindowKind } from './atlas';
 import type { Batch, Stuff } from './batch';
 import { shopData } from './shopfront';
 
@@ -137,10 +137,6 @@ export class Wall {
     d: number,
     tint = 0xffffff,
   ) {
-    if (kind === 'shop') {
-      const trade = Math.floor(chance(...this.point(u0, v0, d)) * SIGNS);
-      return this.pane(trade, false, u0, u1, v0, v1, d, [u0, u1]);
-    }
     const { u0: s0, u1: s1, v0: t0, v1: t1 } = windowCell(kind);
     this.windows++;
     this.builder(['window', tint]).quad(
@@ -188,10 +184,10 @@ export class Wall {
       );
   }
 
-  /** A shop in two halves: glass and perhaps a door, or its shutter down. */
+  /** A shop in two halves: glass and perhaps a door. Its shutter is down when nobody knows its trade. */
   shop(
-    trade: number,
-    state: 'window' | 'door' | 'closed',
+    trade: string | null,
+    state: 'window' | 'door',
     u0: number,
     u1: number,
     v0: number,
@@ -200,28 +196,32 @@ export class Wall {
     tint = 0xffffff,
   ) {
     const middle = (u0 + u1) / 2;
-    if (state === 'closed') {
+    if (trade === null) {
       this.window('shutter', u0, middle, v0, v1, d, tint);
       this.window('shutter', middle, u1, v0, v1, d, tint);
     } else {
-      this.pane(trade, false, u0, middle, v0, v1, d, [u0, u1]);
-      this.pane(trade, state === 'door', middle, u1, v0, v1, d, [u0, u1]);
+      const index = tradeIndex(trade);
+      this.pane(index, false, u0, middle, v0, v1, d, [u0, u1]);
+      this.pane(index, state === 'door', middle, u1, v0, v1, d, [u0, u1]);
     }
     const [x, y, z] = this.point(middle, v0, d);
     const { heading } = this;
-    this.batch.shops.push({ trade: tradeOf(trade), closed: state === 'closed', x, y, z, heading });
+    const [width, recess] = [u1 - u0, Math.max(0, -d)];
+    const closed = trade === null;
+    this.batch.shops.push({ trade: trade ?? '', closed, x, y, z, heading, width, recess });
   }
 
-  sign(index: number, u0: number, u1: number, v0: number, v1: number, d: number) {
-    const { u0: s0, u1: s1, v0: t0, v1: t1 } = signCell(index);
+  sign(trade: string, u0: number, u1: number, v0: number, v1: number, d: number) {
+    const { u0: s0, u1: s1, v0: t0, v1: t1 } = signCell(tradeIndex(trade));
     const [x, y, z] = this.point((u0 + u1) / 2, (v0 + v1) / 2, d);
     this.batch.boards.push({
-      trade: tradeOf(index),
+      trade,
       x,
       y,
       z,
       heading: this.heading,
       width: u1 - u0,
+      height: v1 - v0,
     });
     this.block(['metal', 0x2b2d30], u0, u1, v0, v1, d - 0.12, d - 0.01);
     this.builder(['sign', 0xffffff]).quad(

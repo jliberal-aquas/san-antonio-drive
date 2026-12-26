@@ -1,6 +1,6 @@
 import type { Building } from '../../site/buildings';
-import { nearest, type Point } from '../../site/geometry';
-import { SOUTH_STREETS, TOWN_CENTRE } from '../../site/roads';
+import { isFront } from '../../site/fronts';
+import { isCentre, shopsIn } from '../../site/shops';
 import type { World } from '../../site/world';
 import type { Registry } from '../registry';
 import type { Batch } from './batch';
@@ -10,25 +10,15 @@ import {
   facade,
   flatRoof,
   groundFloor,
-  inSight,
   pitchedRoof,
+  rowsOf,
   variation,
 } from './facade';
 import type { Style } from './styles';
+import { walkway } from './walkway';
 import { Wall } from './wall';
 
-const known = new WeakMap<World, (readonly Point[])[]>();
-
-/** The avenue and the streets of the town: buildings show their front to the nearest one. */
-export function streetsOf(world: World): readonly (readonly Point[])[] {
-  let lines = known.get(world);
-  if (!lines) {
-    const ids = new Set(['westbound', ...TOWN_CENTRE, ...SOUTH_STREETS]);
-    lines = world.network.roads.filter(({ id }) => ids.has(id)).map(({ points }) => points);
-    known.set(world, lines);
-  }
-  return lines;
-}
+const SHOP_HEIGHT = 3.6;
 
 /** Any building described by a style. Returns its height. */
 export function buildStyled(
@@ -40,39 +30,37 @@ export function buildStyled(
 ): number {
   const { outline, y, id } = building;
   const next = variation(id);
-  const streets = streetsOf(world);
   const foot = world.footing(outline, y);
   let windows = 0;
-  for (const [a, b] of edges(outline)) {
-    const wall = new Wall(batch, a, b, y);
-    const [mx, mz] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    const { near, points } = streets
-      .map((line) => ({ points: line, near: nearest(line, mx, mz) }))
-      .reduce((best, item) => (item.near.distance < best.near.distance ? item : best));
-    const [p, q] = [points[near.index], points[near.index + 1]];
-    const toward = Math.atan2(
-      p[1] + (q[1] - p[1]) * near.t - mz,
-      p[0] + (q[0] - p[0]) * near.t - mx,
-    );
-    const front = Math.cos(toward - wall.heading) > 0.6;
+  // A row of shops needs somebody known in the building, unless it is a shopping centre.
+  const trading = style.base !== 'parking' && (isCentre(id) || shopsIn(id).length > 0);
+  // Above the glass there has to be room for the board.
+  const baseHeight = trading ? Math.max(style.baseHeight, SHOP_HEIGHT) : style.baseHeight;
+  const walls = edges(outline).map(([a, b]) => new Wall(batch, a, b, y));
+  const fronts = walls.filter(({ a, b, heading }) => isFront(world.network, a, b, heading));
+  const rows = rowsOf(world, id, trading ? fronts.filter(({ length }) => length >= 3) : []);
+  for (const wall of walls) {
+    const front = fronts.includes(wall);
     const look = front || !style.sideWall ? style.look : { ...style.look, wall: style.sideWall };
     wall.face(['concrete', 0xaaa69b], 0, wall.length, -foot, 0);
-    const base = style.base === 'shops' && !front ? 'plain' : style.base;
-    groundFloor(wall, base, look, style.baseHeight, next, { seen: inSight(world, wall) });
+    const row = rows.get(wall);
+    const base = row?.some((trade) => trade !== undefined) ? 'shops' : style.base;
+    groundFloor(wall, base, look, baseHeight, next, { row });
+    if (row) walkway(world, wall, row);
     if (style.floors) {
       facade(
         wall,
         front ? style.front : style.side,
         look,
         style.floors,
-        style.baseHeight,
+        baseHeight,
         next,
         base === 'shops',
       );
     }
     windows += wall.windows;
   }
-  const top = style.baseHeight + style.floors * style.look.floor;
+  const top = baseHeight + style.floors * style.look.floor;
   let height = top;
   if (style.roof === 'flat') {
     flatRoof(batch, outline, y + top, style.look, next, {
@@ -88,8 +76,8 @@ export function buildStyled(
   }
   const [x, z] = centroid(outline);
   const kind = building.unmapped ? 'unmapped-building' : 'building';
-  const kinds = [kind, building.group, style.shop && 'town-shop'];
-  for (const each of kinds.filter((name) => name !== undefined && name !== false))
+  const kinds = [kind, building.group];
+  for (const each of kinds.filter((name) => name !== undefined))
     registry.add(each, (building.unmapped && building.name) || String(id), x, y, z, height, {
       floors: style.floors + 1,
       windows,

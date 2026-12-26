@@ -61,13 +61,16 @@ export type Shop = {
   y: number;
   z: number;
   heading: number;
+  /** Metres of glass or shutter, and how far it stands behind the face of the wall. */
+  width: number;
+  recess: number;
 };
 
 /** Static geometry gathered by material and by district, so that far districts can be skipped. */
 export class Batch {
   readonly shops: Shop[] = [];
   /** The boards with a name, to know that each one has its shop. */
-  readonly boards: (Omit<Shop, 'closed'> & { width: number })[] = [];
+  readonly boards: (Omit<Shop, 'closed' | 'recess'> & { height: number })[] = [];
   private readonly builders = new Map<string, { name: Stuff; builder: MeshBuilder }>();
 
   at(name: Stuff, x: number, z: number): MeshBuilder {

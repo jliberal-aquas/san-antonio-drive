@@ -1,26 +1,45 @@
 import { expect, test } from '@playwright/test';
 import { openGame } from '../support/drive';
 import { look, openInHighQuality, read } from '../support/picture';
+import raw from '../../data/shops.json' with { type: 'json' };
 
-test('under every sign there is a shop that sells what it says', async ({ page }) => {
+/** Read on Google Maps, with their marks: docs/research/shops.md. */
+const known = raw as { trade: string; x: number; z: number }[];
+
+test('every open shop is one that Google Maps shows there, under a sign with its trade', async ({
+  page,
+}) => {
   await openGame(page);
-  const { signs, alone } = await page.evaluate(() => {
+  const { shops, signs } = await page.evaluate(() => {
     const { objects } = window.drive!;
-    const shops = [...objects('shop'), ...objects('closed-shop')];
-    const signs = objects('shop-sign');
-    const alone = signs.filter(
-      (sign) =>
-        !shops.some(
-          (shop) =>
-            shop.name === sign.name &&
-            Math.hypot(shop.x - sign.x, shop.z - sign.z) < 4 &&
-            Math.abs(shop.y - sign.y) < 4,
-        ),
-    );
-    return { signs: signs.length, alone: alone.map(({ name, x, z }) => ({ name, x, z })) };
+    return { shops: objects('shop'), signs: objects('shop-sign') };
   });
-  expect(signs).toBeGreaterThan(500);
-  expect(alone).toEqual([]);
+  // Each one is taken once, by the mark of the map nearest to it.
+  const left = [...known];
+  const strangers = shops.filter(({ name, x, z }) => {
+    const gap = (item: { x: number; z: number }) => Math.hypot(item.x - x, item.z - z);
+    const [near] = left
+      .filter((item) => item.trade === name && gap(item) < 75)
+      .sort((a, b) => gap(a) - gap(b));
+    if (near) left.splice(left.indexOf(near), 1);
+    return !near;
+  });
+  expect(strangers.map(({ name, x, z }) => ({ name, x, z }))).toEqual([]);
+  expect(shops.length).toBeGreaterThan(known.length * 0.85);
+
+  expect(signs).toHaveLength(shops.length);
+  // A board under a low eave would be a thin line.
+  expect(Math.min(...signs.map(({ height }) => height))).toBeGreaterThan(0.55);
+  const alone = signs.filter(
+    (sign) =>
+      !shops.some(
+        (shop) =>
+          shop.name === sign.name &&
+          Math.hypot(shop.x - sign.x, shop.z - sign.z) < 4 &&
+          Math.abs(shop.y - sign.y) < 4,
+      ),
+  );
+  expect(alone.map(({ name, x, z }) => ({ name, x, z }))).toEqual([]);
 });
 
 test('at night every open shop along the avenue is lit', async ({ page }) => {
@@ -60,11 +79,11 @@ test('neither the ground nor a wall of the street covers the windows of a shop',
     const shops = [...objects('shop'), ...objects('closed-shop')];
     const covered = shops.filter(({ x, y, z, heading }) => {
       const [c, s] = [Math.cos(heading!), Math.sin(heading!)];
-      // Seen from seven metres, the ground on the way hides less than the lower half of the glass.
+      // Seen from seven metres, the ground on the way hides no more than the foot of the glass.
       const rise = (out: number) => ground(x + c * out, z + s * out) - y;
       const eye = Math.max(0, rise(7)) + 1.5;
       const buried = [1.5, 2.5, 3.5, 4.5, 5.5].some(
-        (out) => rise(out) > 1.3 + ((eye - 1.3) * out) / 7,
+        (out) => rise(out) > 0.5 + ((eye - 0.5) * out) / 7,
       );
       const walled = walls.some((wall) => {
         const [dx, dz] = [wall.x - x, wall.z - z];
@@ -76,7 +95,7 @@ test('neither the ground nor a wall of the street covers the windows of a shop',
     });
     return { shops: shops.length, covered: covered.map(({ name, x, z }) => ({ name, x, z })) };
   });
-  expect(shops).toBeGreaterThan(900);
+  expect(shops).toBeGreaterThan(200);
   expect(covered).toEqual([]);
 });
 

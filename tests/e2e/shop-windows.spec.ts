@@ -21,7 +21,7 @@ async function visit(page: Page, kind: string, name: string | null, away: number
 test('behind the glass each shop keeps what its sign says', async ({ page }) => {
   await openInHighQuality(page);
   const trades = await page.evaluate(() => window.drive!.objects('shop').map(({ name }) => name));
-  expect(new Set(trades).size).toBe(16);
+  expect(new Set(trades).size).toBeGreaterThan(25);
   // Hues in degrees: plants are green, bread is brown and tyres have no colour.
   for (const [trade, hue, least, most] of [
     ['VIVERO', [60, 150, 0.3], 0.08, 1],
@@ -47,7 +47,7 @@ test('at night an open shop is lit, and one with its shutter down is not', async
   expect(await level('closed-shop', null)).toBeLessThan(open * 0.35);
 });
 
-test('from the avenue I read the whole sign of the laundry of OPS', async ({ page }) => {
+test('from the avenue I read the whole sign of the telephone shop of OPS', async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 });
   await openInHighQuality(page, '&start=ops');
   // From where the avenue begins to see it, but nine metres away from it.
@@ -57,21 +57,22 @@ test('from the avenue I read the whole sign of the laundry of OPS', async ({ pag
     const gap = (item: { x: number; z: number }) => Math.hypot(item.x - from[0], item.z - from[2]);
     const sign = window
       .drive!.objects('shop-sign')
-      .filter(({ name }) => name === 'LAVANDERÍA')
+      .filter(({ name }) => name === 'CELULARES')
       .sort((a, b) => gap(a) - gap(b))[0];
     const to = [sign.x, sign.y, sign.z];
     return [to.map((value, i) => value + ((from[i] - value) * 9) / gap(sign)), to];
   });
   await look(page, eye, aim);
-  const blue = [190, 225, 0.4] as const;
+  const blue = [200, 250, 0.5] as const;
   // The board has an empty margin at both ends. Inside are the first letter and the last one.
   for (const margin of [
-    [0.4075, 0.475, 0.0035, 0.045],
-    [0.5808, 0.475, 0.0025, 0.045],
-  ] as const) {
-    expect((await read(page, margin)).mean[0]).toBeGreaterThan(130);
-    expect(await painted(page, margin, blue)).toBeLessThan(0.2);
-  }
-  expect(await painted(page, [0.4155, 0.48, 0.004, 0.035], blue)).toBeGreaterThan(0.6);
-  expect(await painted(page, [0.567, 0.485, 0.011, 0.03], blue)).toBeGreaterThan(0.25);
+    [0.4395, 0.475, 0.004, 0.045],
+    [0.57, 0.475, 0.007, 0.055],
+  ] as const)
+    expect(await painted(page, margin, blue)).toBeGreaterThan(0.9);
+  for (const letter of [
+    [0.446, 0.485, 0.01, 0.028],
+    [0.554, 0.487, 0.011, 0.028],
+  ] as const)
+    expect(await painted(page, letter, blue)).toBeLessThan(0.7);
 });

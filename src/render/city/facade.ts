@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { random, type Point } from '../../site/geometry';
+import { isCentre, settle, shopsIn } from '../../site/shops';
 import type { World } from '../../site/world';
 import type { Vec } from '../mesh-builder';
-import { chance, SIGNS, type WindowKind } from './atlas';
+import { chance, type WindowKind } from './atlas';
 import type { Batch } from './batch';
 import { Wall, type Paint } from './wall';
 
@@ -275,22 +276,52 @@ export function facade(
 }
 
 /** Whether the ground before a wall leaves the windows of a shop in sight, by metres along it. */
-export const inSight = (world: World, wall: Wall) => (u: number) => {
+const inSight = (world: World, wall: Wall) => (u: number) => {
   const ground = (d: number) => {
     const [x, , z] = wall.point(u, 0, d);
     return world.surface(x, z, -Infinity).height - wall.y;
   };
-  // Somebody who stands at seven metres looks at the lower half of the glass.
-  const [low, eye] = [0.9, Math.max(0, ground(7)) + 1.5];
-  return [1, 2, 3, 4, 5, 6].every((d) => ground(d) < low + ((eye - low) * d) / 7);
+  // Somebody who stands at seven metres sees the glass almost from its foot.
+  const [low, eye] = [0.35, Math.max(0, ground(7)) + 1.5];
+  // Nor is there a shop one floor over the ground: nobody could go in.
+  return (
+    ground(1.5) > -2.2 && [1, 2, 3, 4, 5, 6].every((d) => ground(d) < low + ((eye - low) * d) / 7)
+  );
 };
 
-export type ShopRow = {
-  /** Where a shop can be seen. Elsewhere the wall is blank. */
-  seen?: (u: number) => boolean;
-  /** Pairs of shops between columns that stand before the wall. */
-  pairs?: number;
-};
+/** What each unit of a row of shops sells: null when nobody knows, and undefined for no unit. */
+export type Row = readonly (string | null | undefined)[];
+
+/** Units in a row of shops, unless the wall marks another pace. */
+const unitsOf = (wall: Wall) => Math.max(1, Math.round(wall.length / 4.6));
+
+/** Who is in each unit of the walls of a building that have shops. */
+export function rowsOf(
+  world: World,
+  building: number,
+  walls: readonly Wall[],
+  units: (wall: Wall) => number = unitsOf,
+): Map<Wall, Row> {
+  const places = walls.flatMap((wall) => {
+    const count = units(wall);
+    const seen = inSight(world, wall);
+    return Array.from({ length: count }, (_, i) => {
+      const u = ((i + 0.5) * wall.length) / count;
+      const [x, , z] = wall.point(u, 0);
+      return { wall, at: [x, z] as Point, seen: seen(u) };
+    });
+  });
+  const open = places.filter(({ seen }) => seen);
+  const trades = settle(
+    shopsIn(building),
+    open.map(({ at }) => at),
+  );
+  const vacant = isCentre(building) ? null : undefined;
+  const rows = new Map<Wall, (string | null | undefined)[]>(walls.map((wall) => [wall, []]));
+  for (const place of places)
+    rows.get(place.wall)!.push(place.seen ? (trades[open.indexOf(place)] ?? vacant) : undefined);
+  return rows;
+}
 
 export type Base = 'shops' | 'parking' | 'plain' | 'blank';
 
@@ -301,45 +332,45 @@ export function groundFloor(
   look: Look,
   height: number,
   next: () => number,
-  { seen = () => true, pairs }: ShopRow = {},
+  { row = [], pairs = false }: { row?: Row; pairs?: boolean } = {},
 ) {
   const { length } = wall;
   if (kind === 'blank' || length < 3) {
     wall.face(look.wall, 0, length, 0, height);
     return;
   }
+  /** A stretch of wall with a door or a window. */
+  const room = (u0: number, u1: number, isDoor: boolean, back = 0) => {
+    const [low, high] = isDoor ? [0, 2.2] : [1, 2.25];
+    const half = isDoor ? 0.75 : 0.8;
+    const middle = (u0 + u1) / 2;
+    wall.face(look.wall, u0, middle - half, 0, height, back);
+    wall.face(look.wall, middle + half, u1, 0, height, back);
+    wall.face(look.wall, middle - half, middle + half, 0, low, back);
+    wall.face(look.wall, middle - half, middle + half, high, height, back);
+    wall.reveal(look.wall, middle - half, middle + half, low, high, back - 0.14, back);
+    wall.window(
+      isDoor ? 'door' : look.windows[0],
+      middle - half,
+      middle + half,
+      low,
+      high,
+      back - 0.14,
+    );
+    if (!isDoor) sill(wall, middle - half, middle + half, low, back);
+    // A course of cement keeps the splashes off the paint.
+    const foot = (from: number, to: number) =>
+      wall.block(['concrete', 0x9f9b90], from, to, 0, 0.32, back, back + 0.035);
+    if (isDoor) {
+      foot(u0, middle - half);
+      foot(middle + half, u1);
+    } else foot(u0, u1);
+  };
   if (kind === 'plain') {
     const count = Math.max(1, Math.round(length / 4));
     const w = length / count;
     const door = Math.floor(next() * count);
-    for (let i = 0; i < count; i++) {
-      const [u0, u1] = [i * w, (i + 1) * w];
-      const isDoor = i === door;
-      const [low, high] = isDoor ? [0, 2.2] : [1, 2.25];
-      const half = isDoor ? 0.75 : 0.8;
-      const middle = (u0 + u1) / 2;
-      wall.face(look.wall, u0, middle - half, 0, height);
-      wall.face(look.wall, middle + half, u1, 0, height);
-      wall.face(look.wall, middle - half, middle + half, 0, low);
-      wall.face(look.wall, middle - half, middle + half, high, height);
-      wall.reveal(look.wall, middle - half, middle + half, low, high, -0.14);
-      wall.window(
-        isDoor ? 'door' : look.windows[0],
-        middle - half,
-        middle + half,
-        low,
-        high,
-        -0.14,
-      );
-      if (!isDoor) sill(wall, middle - half, middle + half, low);
-      // A course of cement keeps the splashes off the paint.
-      const foot = (from: number, to: number) =>
-        wall.block(['concrete', 0x9f9b90], from, to, 0, 0.32, 0, 0.035);
-      if (isDoor) {
-        foot(u0, middle - half);
-        foot(middle + half, u1);
-      } else foot(u0, u1);
-    }
+    for (let i = 0; i < count; i++) room(i * w, (i + 1) * w, i === door);
     return;
   }
   if (kind === 'parking') {
@@ -359,38 +390,34 @@ export function groundFloor(
     return;
   }
   // Shops: glazing or roller shutters under a board and a thin canopy.
-  const count = pairs ? pairs * 2 : Math.max(1, Math.round(length / 4.6));
-  const w = length / count;
+  const w = length / row.length;
+  // Under a low ceiling the glass gives way to the board.
+  const glass = Math.min(2.6, height - 0.85);
   const pier: Paint = look.accent ?? look.wall;
-  let last = -1;
-  for (let i = 0; i < count; i++) {
+  row.forEach((trade, i) => {
     const [u0, u1] = [i * w, (i + 1) * w];
+    if (trade === undefined) {
+      room(u0, u1, false);
+      return;
+    }
     // The last shop has a pier at its other side too: without it the row ended in a gap.
-    const closing = i === count - 1 || (pairs !== undefined && i % 2 === 1);
+    const closing = row[i + 1] === undefined || (pairs && i % 2 === 1);
     const end = closing ? u1 - 0.35 : u1;
     wall.block(pier, u0, u0 + 0.35, 0, height, -0.5, 0.03);
     if (end < u1) wall.block(pier, end, u1, 0, height, -0.5, 0.03);
-    const closed = next() < 0.28;
-    const state = closed ? 'closed' : next() < 0.7 ? 'door' : 'window';
-    wall.face(look.wall, u0, u1, 2.6, height, 0);
+    wall.face(look.wall, u0, u1, glass, height, 0);
     wall.patch(look.wall, [
-      [u0, 2.6, -0.4],
-      [u1, 2.6, -0.4],
-      [u1, 2.6, 0],
-      [u0, 2.6, 0],
+      [u0, glass, -0.4],
+      [u1, glass, -0.4],
+      [u1, glass, 0],
+      [u0, glass, 0],
     ]);
-    const named = next() < 0.85;
-    let trade = Math.floor((named ? next() : chance(...wall.point(u0, 0))) * SIGNS);
-    // Two neighbours do not sell the same.
-    if (trade === last) trade = (trade + 5) % SIGNS;
-    last = trade;
-    if (!seen((u0 + u1) / 2)) {
-      wall.face(look.wall, u0 + 0.35, end, 0, 2.6, -0.4);
-      continue;
-    }
-    if (named) wall.sign(trade, u0 + 0.5, end - 0.15, 2.75, Math.min(3.5, height - 0.1), 0.16);
-    wall.shop(trade, state, u0 + 0.35, end, 0.05, 2.6, -0.4);
-  }
+    // The threshold: without it one looks down, between the wall and the glass, at the grass below.
+    wall.block(['concrete', 0xb3aea2], u0, u1, -0.02, 0.05, -0.4, 0.02);
+    if (trade)
+      wall.sign(trade, u0 + 0.5, end - 0.15, glass + 0.15, Math.min(3.5, height - 0.1), 0.16);
+    wall.shop(trade, next() < 0.7 ? 'door' : 'window', u0 + 0.35, end, 0.05, glass, -0.4);
+  });
   wall.block(['concrete', 0xa7a49c], 0, length, height - 0.02, height + 0.2, 0, 1.3);
 }
 

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { inside, type Point } from '../../site/geometry';
+import { densify, inside, type Point } from '../../site/geometry';
 import {
   CASTORES_LINES,
   PICACHO_STREETS,
@@ -78,6 +78,12 @@ export function buildStreet(world: World, registry: Registry): THREE.Group {
   place.take(station.x, station.z, 22);
 
   const furniture = new Furniture(place, registry).build();
+  // Nothing is planted on the floor before a shop, where it would also hide its sign.
+  for (const { outline } of registry.list('forecourt')) {
+    const [a, b, c, d] = outline!;
+    const middle = (p: Point, q: Point): Point => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    for (const [x, z] of densify([middle(a, b), middle(c, d)], 2)) place.take(x, z, 3);
+  }
   const grow = (
     name: SpeciesName,
     x: number,

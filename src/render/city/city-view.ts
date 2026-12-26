@@ -4,7 +4,9 @@ import { nearest } from '../../site/geometry';
 import type { World } from '../../site/world';
 import type { Registry } from '../registry';
 import { Batch } from './batch';
-import { buildStyled, streetsOf } from './building-view';
+import { mainStreets } from '../../site/fronts';
+import { buildStyled } from './building-view';
+import { paveFronts } from './forecourts';
 import { Landmarks } from './landmarks-view';
 import { buildCastoresGate, buildHouse, isCastoresHouse, isClose } from './castores-view';
 import { buildOpsGrounds } from './ops-grounds';
@@ -39,7 +41,7 @@ const at = (outline: Building['outline'], y: number): [number, number, number] =
 /** Whether a building opens on the streets of the town. */
 const isTown = (world: World, { outline }: Building) => {
   const [x, z] = centroid(outline);
-  return x > 760 && streetsOf(world).some((line) => nearest(line, x, z).distance < 26);
+  return x > 760 && mainStreets(world.network).some((line) => nearest(line, x, z).distance < 26);
 };
 
 /** Every building of the map. */
@@ -86,8 +88,22 @@ export function buildCity(world: World, registry: Registry): THREE.Group {
   group.add(buildSquare(world, batch, registry));
   for (const { trade, closed, x, y, z, heading } of batch.shops)
     registry.add(closed ? 'closed-shop' : 'shop', trade, x, y, z, 2.6, { heading });
-  for (const { trade, x, y, z, heading, width } of batch.boards)
-    registry.add('shop-sign', trade, x, y, z, 0.7, { heading, width });
+  for (const { trade, x, y, z, heading, width, height } of batch.boards)
+    registry.add('shop-sign', trade, x, y, z, height, { heading, width });
+  for (const outline of paveFronts(world, batch)) {
+    const [x, z] = centroid(outline);
+    registry.add(
+      'forecourt',
+      'Piso frente a un local',
+      x,
+      world.surface(x, z, -Infinity).height,
+      z,
+      0.1,
+      {
+        outline,
+      },
+    );
+  }
   group.add(batch.build(), landmarks.group, buildPylons(world, registry));
   return group;
 }

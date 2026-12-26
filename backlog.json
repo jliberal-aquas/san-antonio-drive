@@ -93,6 +93,16 @@
       "test": "npx playwright test tests/e2e/shop-signs.spec.ts",
       "priority": 13,
       "state": "done"
+    },
+    {
+      "id": "S49",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Locales comprobados y suelo limpio",
+      "functional": "Cada local abierto es un comercio que Google Maps muestra en ese edificio, y los estacionamientos, las islas y las aceras no tienen pedazos sueltos.",
+      "test": "npx playwright test tests/e2e/shop-signs.spec.ts tests/e2e/clean-ground.spec.ts",
+      "priority": 14,
+      "state": "done"
     }
   ]
 }

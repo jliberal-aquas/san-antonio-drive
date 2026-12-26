@@ -18,11 +18,10 @@ import { MeshBuilder, type Vec } from '../mesh-builder';
 import type { Registry } from '../registry';
 import { board, signMaterial } from '../signs';
 import type { ShapeName } from '../cars/form';
+import { paveCarParks } from './car-park-floor';
 import type { Placement, Spot } from './placement';
 
 const YELLOW = 0xe0a81c;
-/** Side of the squares that make a car park. Terrain cells are four times larger. */
-const TILE = 1.25;
 
 const { main, loop, fraternidad } = CASTORES_LINES;
 const CASTORES_STREETS = [main, loop, ...fraternidad];
@@ -541,6 +540,10 @@ export class Furniture {
   /** Cars on paved bays beside the climb, where the ground is almost level. */
   private kerbside(streets: readonly string[], every = 17) {
     const { next } = this.place;
+    const floors = this.registry.list('forecourt').map(({ outline }) => outline!);
+    /** A bay has no room on the floor before a shop, which would bury its wheels. */
+    const onFloor = ({ x, z }: { x: number; z: number }) =>
+      floors.some((outline) => inside(outline, x, z) || nearest(outline, x, z).distance < 2.6);
     for (const id of streets) {
       for (const side of [1, -1] as const) {
         for (const spot of this.place.verge(
@@ -552,6 +555,7 @@ export class Furniture {
           side,
         )) {
           if (next() < 0.45 || !this.place.free(spot.x, spot.z, 1.9, SIDEWALK + 1.1)) continue;
+          if (onFloor(spot)) continue;
           const [ux, uz] = [Math.cos(spot.heading), Math.sin(spot.heading)];
           const at = (along: number, out: number): Vec => {
             const [x, z] = [spot.x + ux * along - uz * out, spot.z + uz * along + ux * out];
@@ -579,47 +583,19 @@ export class Furniture {
   /** Asphalt that follows the ground inside the mapped car parks, with its stalls. */
   private carParks() {
     const { world } = this.place;
-    const lots = world.data.areas.filter(
-      ({ type, points }) => (type === 'parking' || type === 'mall_site') && points.length > 3,
-    );
-    const avenue = this.place.road('westbound').points;
-    for (const { points, name, id } of lots) {
-      const [x0, x1] = [Math.min(...points.map((p) => p[0])), Math.max(...points.map((p) => p[0]))];
-      const [z0, z1] = [Math.min(...points.map((p) => p[1])), Math.max(...points.map((p) => p[1]))];
+    paveCarParks(world, this.batch);
+    for (const { points, name, id, box } of world.network.carParks.list) {
+      const [x0, x1, z0, z1] = box;
       const [mx, mz] = [(x0 + x1) / 2, (z0 + z1) / 2];
-      if (nearest(avenue, mx, mz).distance > 170) continue;
-      const open = (x: number, z: number, room: number, fromRoad: number) =>
-        inside(points, x, z) &&
-        !this.place.indoors(x, z, room) &&
-        world.network.hits(x, z).every((hit) => hit.margin > fromRoad);
-      const grid = (value: number, origin: number) =>
-        origin + Math.floor((value - origin) / TILE) * TILE;
-      const { terrain } = world;
-      let tiles = 0;
-      for (let x = grid(x0, terrain.x0); x < x1; x += TILE) {
-        for (let z = grid(z0, terrain.z0); z < z1; z += TILE) {
-          if (!open(x + TILE / 2, z + TILE / 2, 0.2, SIDEWALK + 0.5)) continue;
-          const at = (i: number, j: number) => {
-            const [px, pz] = [x + i * TILE, z + j * TILE];
-            return [px, world.meshHeight(px, pz) + 0.05, pz] as const;
-          };
-          const uv = [
-            [x, z + TILE],
-            [x + TILE, z + TILE],
-            [x + TILE, z],
-            [x, z],
-          ] as const;
-          this.batch
-            .at('asphalt', x, z)
-            .color(0xb9b8b4)
-            .quad(at(0, 1), at(1, 1), at(1, 0), at(0, 0), uv);
-          tiles++;
-        }
-      }
-      if (tiles < 40) continue;
-      const y = world.meshHeight(mx, mz);
-      this.registry.add('parking', name ?? `Estacionamiento ${id}`, mx, y, mz, 0.05);
-      this.stalls(points, open);
+      this.registry.add(
+        'parking',
+        name ?? `Estacionamiento ${id}`,
+        mx,
+        world.lotHeight(mx, mz),
+        mz,
+        0.05,
+      );
+      this.stalls(points);
       // Nothing grows through the asphalt.
       for (let x = x0; x < x1; x += 2) {
         for (let z = z0; z < z1; z += 2) if (inside(points, x, z)) this.place.take(x, z, 1.5);
@@ -627,11 +603,14 @@ export class Furniture {
     }
   }
 
-  private stalls(
-    points: readonly Point[],
-    open: (x: number, z: number, room: number, fromRoad: number) => boolean,
-  ) {
-    const { next } = this.place;
+  private stalls(points: readonly Point[]) {
+    const { next, world } = this.place;
+    const open = (x: number, z: number) =>
+      inside(points, x, z) &&
+      !this.place.indoors(x, z, 0.6) &&
+      world.network
+        .hits(x, z)
+        .every((hit) => hit.margin > (world.network.isAisle(hit) ? 0.1 : SIDEWALK + 0.6));
     let best = 0;
     let turn = 0;
     points.forEach(([x, z], i) => {
@@ -641,7 +620,7 @@ export class Furniture {
     });
     const [ux, uz] = [Math.cos(turn), Math.sin(turn)];
     const [ox, oz] = points[0];
-    const reach = 150;
+    const reach = Math.max(...points.map(([x, z]) => Math.hypot(x - ox, z - oz)));
     for (let row = -reach; row < reach; row += 16.5) {
       for (const shift of [0, 5]) {
         for (let along = -reach; along < reach; along += 2.6) {
@@ -652,20 +631,17 @@ export class Furniture {
           const corners = [-1.2, 1.2].flatMap((s) =>
             [-2.4, 2.4].map((d): Point => [x + ux * s - uz * d, z + uz * s + ux * d]),
           );
-          if (!corners.every(([px, pz]) => open(px, pz, 0.6, SIDEWALK + 1))) continue;
-          if (!this.place.free(x, z, 1.2, SIDEWALK + 1)) continue;
+          if (!corners.every(([px, pz]) => open(px, pz))) continue;
+          if (!this.place.free(x, z, 1.2, 1.2)) continue;
           const paint = this.batch.at('plaster', x, z).color(0xdedcd4);
           for (const side of [-1.3, 1.3]) {
             const [lx, lz] = [x + ux * side, z + uz * side];
-            const [h1, h2] = [-2.3, 2.3].map((d) =>
-              this.place.world.meshHeight(lx - uz * d, lz + ux * d),
-            );
-            paint.quad(
-              [lx - uz * -2.3 - ux * 0.05, h1 + 0.075, lz + ux * -2.3 - uz * 0.05],
-              [lx - uz * 2.3 - ux * 0.05, h2 + 0.075, lz + ux * 2.3 - uz * 0.05],
-              [lx - uz * 2.3 + ux * 0.05, h2 + 0.075, lz + ux * 2.3 + uz * 0.05],
-              [lx - uz * -2.3 + ux * 0.05, h1 + 0.075, lz + ux * -2.3 + uz * 0.05],
-            );
+            const at = (d: number, wide: number): Vec => {
+              const [px, pz] = [lx - uz * d + ux * wide, lz + ux * d + uz * wide];
+              return [px, world.lotHeight(px, pz) + 0.035, pz];
+            };
+            for (let d = -2.3; d < 2.2; d += 0.92)
+              paint.quad(at(d, -0.05), at(d + 0.92, -0.05), at(d + 0.92, 0.05), at(d, 0.05));
           }
           if (next() < 0.46) {
             const heading =

@@ -14,9 +14,9 @@ import {
   flatRoof,
   groundFloor,
   longest,
+  rowsOf,
   variation,
   type Look,
-  inSight,
 } from './facade';
 import { mural } from './mural';
 import { Wall, type Paint } from './wall';
@@ -438,21 +438,20 @@ export class Landmarks {
     const ground = 4;
     const top = 11;
     let windows = 0;
-    for (const [a, b] of edges(outline)) {
-      const wall = new Wall(batch, a, b, y);
+    const bay = (wall: Wall) => Math.round(wall.length / 7.5);
+    const walls = edges(outline).map(([a, b]) => new Wall(batch, a, b, y));
+    const south = walls.filter((wall) => Math.sin(wall.heading) > 0.5 && wall.length >= 12);
+    // The shops keep the pace of the columns, so that none hides a sign.
+    const rows = rowsOf(this.world, building.id, south, (wall) => bay(wall) * 2);
+    for (const wall of walls) {
       wall.face(['concrete', 0xaaa69b], 0, wall.length, -6, 0);
-      const south = Math.sin(wall.heading) > 0.5;
-      if (!south || wall.length < 12) {
+      if (!south.includes(wall)) {
         groundFloor(wall, 'plain', look, ground, next);
         mural(wall, 0, wall.length, ground, 7.6, next);
         wall.face(look.wall, 0, wall.length, 7.6, top);
       } else {
-        const bays = Math.round(wall.length / 7.5);
-        // The shops keep the pace of the columns, so that none hides a sign.
-        groundFloor(wall, 'shops', look, ground, next, {
-          seen: inSight(this.world, wall),
-          pairs: bays,
-        });
+        const bays = bay(wall);
+        groundFloor(wall, 'shops', look, ground, next, { row: rows.get(wall), pairs: true });
         const w = wall.length / bays;
         for (let i = 0; i < bays; i++) {
           mural(wall, i * w + 0.35, (i + 1) * w - 0.35, ground, 8.1, next);
@@ -567,13 +566,13 @@ export class Landmarks {
     };
     const top = 3.2 + look.floor * 3;
     let windows = 0;
-    for (const [a, b] of edges(outline)) {
-      const wall = new Wall(batch, a, b, y);
+    const walls = edges(outline).map(([a, b]) => new Wall(batch, a, b, y));
+    const fronts = walls.filter(({ heading, length }) => Math.sin(heading) < 0.35 && length >= 3);
+    const rows = rowsOf(this.world, id, fronts);
+    for (const wall of walls) {
       wall.face(['plaster', 0x7a2c28], 0, wall.length, -6, 0.2);
       const front = Math.sin(wall.heading) < 0.35;
-      groundFloor(wall, front ? 'shops' : 'blank', look, 3.2, next, {
-        seen: inSight(this.world, wall),
-      });
+      groundFloor(wall, front ? 'shops' : 'blank', look, 3.2, next, { row: rows.get(wall) });
       facade(wall, front ? 'WW_' : '_w_', look, 3, 3.2, next, front);
       if (front) {
         for (const v of [3.4, 6.35])

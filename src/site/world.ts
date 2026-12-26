@@ -202,7 +202,8 @@ export class World {
     for (let r = 0; r < down; r++) {
       for (let c = 0; c < across; c++) {
         const [x, z] = [x0 + c * CELL, z0 + r * CELL];
-        const hits = this.network.hits(x, z);
+        // The floor of a car park lies over the ground, which needs no room for its ways.
+        const hits = this.network.streets(x, z);
         const road = this.network.blend(hits);
         // Keep the coarse ground mesh below the asphalt and the pavements. On a steep bank it
         // rises slowly from each road, or its large triangles would cover the kerb.
@@ -259,11 +260,30 @@ export class World {
     return Math.max(6, y - Math.min(...lowest) + 0.5);
   }
 
+  /** Whether a street, and not a way between stalls, is there or beside. */
+  private onStreet(x: number, z: number): boolean {
+    return this.network.streets(x, z).some(({ margin }) => margin <= SIDEWALK);
+  }
+
+  /** Floor of a car park: level with the streets beside it, and then over the ground mesh. */
+  lotHeight(x: number, z: number): number {
+    const mesh = this.meshHeight(x, z) + 0.05;
+    const road = this.network.blend(this.network.streets(x, z));
+    if (!road) return mesh;
+    const near = 1 - smoothstep(SIDEWALK, 9, road.margin);
+    return Math.max(mesh, mesh + (road.height + 0.024 - mesh) * near);
+  }
+
   /** What a wheel touches. `y` tells the level: on the overpass or below it. */
   surface(x: number, z: number, y: number): Surface {
     const deck = this.network.onDeck(x, z);
     if (deck.over && y > deck.height - 0.8) return { height: deck.height, deck: true };
     const road = this.network.blend(this.network.hits(x, z));
+    if (
+      this.network.carParks.has(x, z) &&
+      !(road && road.margin <= SIDEWALK && this.onStreet(x, z))
+    )
+      return { height: this.lotHeight(x, z), deck: false };
     if (!road || road.margin > SIDEWALK) return { height: this.meshHeight(x, z), deck: false };
     const kerb = KERB * Math.min(1, Math.max(0, road.margin / 0.2));
     return { height: road.height + kerb, deck: false };

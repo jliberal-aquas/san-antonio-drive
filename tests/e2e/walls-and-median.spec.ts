@@ -15,11 +15,12 @@ test('no grass comes through the concrete between the carriageways', async ({ pa
 test('from the pavement a wall shows its plaster and its years', async ({ page }) => {
   await openInHighQuality(page);
   const view = await page.evaluate(() => {
-    const shop = window.drive!.objects('shop').find(({ name }) => name === 'VIVERO')!;
-    const [c, s] = [Math.cos(shop.heading!), Math.sin(shop.heading!)];
-    const { x, y, z } = shop;
-    // The yellow wall that stands at the right of the plant shop.
-    return [x + c * 5, y + 1.4, z + s * 5, x + c * 2.5 + s * 4, y + 2, z + s * 2.5 - c * 4];
+    // The sunny yellow wall at the right of the last shop of the west wing of Don Blas.
+    const [x, z] = [-434.8, 7.6];
+    const { y } = window
+      .drive!.objects('closed-shop')
+      .sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
+    return [x, y + 1.4, z, x + 4.2, y + 2, z - 2.2];
   });
   await look(page, view.slice(0, 3), view.slice(3));
   const { grain } = await read(page, [0.48, 0.3, 0.27, 0.4]);

@@ -11,6 +11,7 @@ import {
   type Point,
   squareTo,
 } from './geometry';
+import { CarParks } from './car-parks';
 import { profile, Relief } from './relief';
 import type { SiteData } from './site-data';
 
@@ -26,6 +27,8 @@ export type Road = {
   heights: number[];
   stations: number[];
   closed: boolean;
+  /** Mapped as a way of service: inside a car park it is only the room between the stalls. */
+  service?: boolean;
 };
 
 export type RoadHit = {
@@ -216,6 +219,7 @@ export const isSideStreet = (road: Road) => road.kind === 'street' || road.kind 
 export class RoadNetwork {
   readonly roads: Road[] = [];
   readonly deck: Road;
+  readonly carParks: CarParks;
   /** Ground height below the deck at each of its points. */
   readonly deckGround: number[];
   private readonly index = new SegmentIndex<Road>(16, INFLUENCE + 5);
@@ -225,6 +229,7 @@ export class RoadNetwork {
     private readonly relief: Relief,
   ) {
     const { avenue } = data;
+    this.carParks = new CarParks(data.areas);
     const middle = this.middleLine(
       avenue.eastbound_via_overpass.points,
       avenue.westbound_via_overpass.points,
@@ -597,6 +602,19 @@ export class RoadNetwork {
             : 28,
     );
     this.add(id, name, kind, width / 2, points, heights);
+    this.roads[this.roads.length - 1].service = kind === 'street' && road.highway === 'service';
+  }
+
+  /** Whether a road is there no more than the way between the stalls of a car park. */
+  isAisle({ road, index, t }: Pick<RoadHit, 'road' | 'index' | 't'>): boolean {
+    if (!road.service) return false;
+    const [a, b] = [road.points[index], road.points[Math.min(index + 1, road.points.length - 1)]];
+    return this.carParks.has(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+  }
+
+  /** The roads near a place, without the ways between stalls. */
+  streets(x: number, z: number): RoadHit[] {
+    return this.hits(x, z).filter((hit) => !this.isAisle(hit));
   }
 
   private add(

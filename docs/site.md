@@ -35,6 +35,7 @@ Running 2 tests using 2 workers
 | Calle Venezuela, avenida Venezuela, Panamericana y las calles que las cruzan | medido | OpenStreetMap |
 | Nombre «Subida a Las Marianitas», giro de bajada y retorno circular en el colegio | estimado | El mapa no trae nombre ni ancho; hacía falta para dar la vuelta |
 | Retorno circular al final de La Fraternidad | estimado | El mapa la muestra sin salida; hacía falta para volver |
+| Comercios: que existen, su edificio y su rubro | medido en el mapa el 2026-12-25; el local dentro del edificio es estimado | [Comercios](research/shops.md) |
 | Plaza Bolívar e iglesia San Antonio de Padua | lugar medido; formas y colores vistos en fotos; alturas estimadas | [El pueblo](research/town.md) |
 | Nombre «Carretera El Faro» y calles del pueblo | medido; el nombre sale de Google Maps | [El pueblo](research/town.md) |
 | Vías, edificios y techos de La Gonzalera, La Morita y Las Polonias | lugar medido; ancho de las vías, pisos de las casas y colores estimados | [La zona sur](research/south.md) |
@@ -73,16 +74,17 @@ El catálogo de fachadas está en `src/render/city/styles.ts`. Las texturas son 
 | Ninguna entrada de garaje termina sobre una calle, y el asfalto llega a los brocales de la esquina del colegio | `tests/e2e/school-corner.spec.ts` | Abre `?start=marianitas` y mira los lados de la vuelta |
 | Las casas de la subida por La Suiza | `tests/e2e/suiza-buildings.spec.ts` | Abre `?start=suiza` y sube |
 | La Gonzalera, la iglesia, las torres de La Morita, el colegio y Las Polonias | `tests/e2e/south-buildings.spec.ts` | Abre `?start=gonzalera` y sube |
+| Cada estacionamiento tiene un solo piso, las islas son de concreto parejo y cada local abre al nivel del suelo, sobre concreto y no sobre la grama | `tests/e2e/clean-ground.spec.ts` | Abre `?start=san-antonio` y pasa frente a Don Blas |
 | Matas, postes, cables, murales y rejas | `tests/e2e/environment.spec.ts` | Maneja de día por la avenida |
 
 ## Qué no cubre
 
-- Remates finos: donde se juntan dos aceras, el relleno es de concreto liso y no de baldosas.
+- Remates finos: en los cruces y las islas la acera es de concreto liso; las baldosas van en los tramos corridos.
 - La semejanza de cada fachada con la real: solo tres colores se miden, el resto lo juzgas tú.
 - Los cambios posteriores a los sismos de junio de 2026. No se hallaron fotos de esa fecha.
 - Marcas registradas: los avisos muestran nombres o rubros en texto.
 - La grúa y el hueco de la foto aérea de OPS: se tomaron como obra temporal.
-- Los rubros de cada local de OPS: son inventados.
+- Los comercios que Google Maps no muestra, o que muestra sin lugar exacto: su local queda cerrado y sin letrero.
 - Los edificios que tapan los árboles en la foto del satélite.
 - Los pisos de las casas y torres que el mapa no trae: se estiman por la sombra.
 - El orden, el nombre y el giro exacto de cada torre detrás de El Picacho.

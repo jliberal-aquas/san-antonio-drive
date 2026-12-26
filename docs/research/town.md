@@ -28,7 +28,8 @@ Leído el 2026-12-23.
 | Trazado | medido | OpenStreetMap |
 | Nombre «Carretera El Faro» para la subida | visto | Google Maps. OpenStreetMap la llama «Calle Bolívar» |
 | Lugar, tamaño y color de los techos | medido y visto | [Techos vistos desde el satélite](satellite.md) |
-| Colores de las paredes y comercios en la planta baja | estimado, según las fotos de la plaza | Las mismas fotos |
+| Colores de las paredes | estimado, según las fotos de la plaza | Las mismas fotos |
+| Comercios en la planta baja | medido en el mapa | [Comercios](shops.md) |
 
 Las fotos se miraron y no se copiaron. Los rótulos de los comercios no se reproducen.
 

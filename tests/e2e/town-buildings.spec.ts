@@ -65,5 +65,6 @@ test('the buildings of the town stand on their roofs, with shops on its streets'
     ({ outline }) => !built.some((item) => away(centre(item.outline!), centre(outline)) < 14),
   );
   expect(missing.length, missing.map(({ id }) => id).join(', ')).toBeLessThan(roofs.length * 0.04);
-  expect((await objects(page, 'town-shop')).length).toBeGreaterThan(40);
+  const shops = (await objects(page, 'shop')).filter(({ x, z }) => x > 1000 && Math.abs(z) < 330);
+  expect(shops.length).toBeGreaterThan(25);
 });

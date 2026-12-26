@@ -57,6 +57,7 @@ Si tu computadora va lenta, agrega `?quality=low` a la dirección. Para empezar 
 - [Techos vistos desde el satélite](docs/research/satellite.md)
 - [El pueblo: plaza, iglesia y calles](docs/research/town.md)
 - [La zona sur: La Gonzalera, La Morita y Las Polonias](docs/research/south.md)
+- [Comercios comprobados en el mapa](docs/research/shops.md)
 
 Datos del trazado: © colaboradores de OpenStreetMap, licencia ODbL.
 

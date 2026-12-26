@@ -460,6 +460,274 @@ const TRADES: Record<string, Trade> = {
       }
     },
   },
+  RESTAURANTE: {
+    back: (b) => {
+      b.wall('#b98a62');
+      for (const x of [0.35, 1.75, 3.15]) {
+        b.box('#4a2c1c', x, 0.4, 0.9, 0.7);
+        b.box(b.pick(['#7fa0b0', '#c9a14a', '#7c9a62']), x + 0.06, 0.46, 0.78, 0.58);
+      }
+      b.box('#5b2f22', 0, 1.35, WIDE, 0.06);
+      b.box('#7a3f2c', 0, 1.41, WIDE, TALL - 1.41);
+    },
+    front: (b) => {
+      table(b, 1, '#efe6d6');
+      table(b, 3.3, '#efe6d6');
+    },
+  },
+  'COMIDA RÁPIDA': {
+    back: (b) => {
+      b.wall('#e8c04a');
+      menu(b, '#8d1b1b');
+      b.box('#c9cdce', 0.3, 1.1, 3.8, 0.4);
+      b.counter('#a01c1c', '#f3efe6', 0.2, 4);
+    },
+    front: (b) => {
+      table(b, 1, '#d9372c');
+      table(b, 3.3, '#d9372c');
+    },
+  },
+  PIZZERÍA: {
+    back: (b) => {
+      b.wall('#e6d3ae');
+      menu(b, '#1f4d2c');
+      b.disc('#9a4a2f', 2.2, 1.5, 0.75, 0.6);
+      b.box('#9a4a2f', 1.45, 1.5, 1.5, 0.5);
+      b.disc('#1c1512', 2.2, 1.55, 0.42, 0.3);
+      b.disc('#f09a2c', 2.2, 1.68, 0.3, 0.1);
+      b.counter('#1f6b3b', '#efe6d6', 0.2, 4, 0.75);
+    },
+    front: (b) => {
+      table(b, 1, '#c8372d');
+      table(b, 3.4, '#c8372d');
+    },
+  },
+  ROPA: {
+    back: (b) => {
+      b.wall('#e9e4da');
+      const garment: Item = (x, base, next) => {
+        const [w, h] = [0.07 + next() * 0.05, 0.6 + next() * 0.2];
+        b.box(b.pick([...BRIGHT, '#23262b', '#8f7a66']), x, base + 0.04, w, h);
+        return w;
+      };
+      for (const y of [0.45, 1.45]) {
+        for (let x = 0.2; x < WIDE - 0.3;) x += garment(x, y, b.next) + 0.02;
+        b.box('#8d9296', 0.15, y, WIDE - 0.3, 0.035);
+      }
+    },
+    front: (b) => {
+      // Two dummies with clothes.
+      for (const [x, top, low] of [
+        [0.95, '#b02a2a', '#23344f'],
+        [3.4, '#2f6b63', '#e6ddcb'],
+      ] as const) {
+        b.disc('#dcc9b4', x, TALL - 1.68, 0.1, 0.13);
+        b.box(top, x - 0.21, TALL - 1.52, 0.42, 0.62);
+        b.box(low, x - 0.18, TALL - 0.92, 0.36, 0.72);
+        b.box('#7d8286', x - 0.02, TALL - 0.2, 0.04, 0.18);
+        b.disc('#7d8286', x, TALL - 0.03, 0.2, 0.03);
+      }
+    },
+  },
+  BANCO: {
+    back: (b) => {
+      b.wall('#d6dde4');
+      b.box('#1c3f77', 0, 0.2, WIDE, 0.32);
+      for (let x = 0.3; x < 4; x += 0.98) {
+        b.box('#9fb4c2', x, 0.75, 0.86, 0.75);
+        b.box('#f1f3f4', x + 0.3, 1.2, 0.26, 0.3);
+      }
+      b.counter('#8d6a48', '#eceae4', 0.2, 4, 1.05);
+    },
+    front: (b) => {
+      for (const x of [0.7, 1.7, 2.7, 3.7]) {
+        b.box('#b9bdc0', x - 0.02, TALL - 0.95, 0.04, 0.92);
+        b.disc('#8c9195', x, TALL - 0.03, 0.15, 0.03);
+      }
+      b.box('#8d1f26', 0.7, TALL - 0.92, 3, 0.05);
+    },
+  },
+  GIMNASIO: {
+    back: (b) => {
+      b.wall('#5b5f63');
+      b.box('#93a5ae', 0.2, 0.4, WIDE - 0.4, 1.2);
+      b.box('#f2c21b', 0, 0.22, WIDE, 0.08);
+      for (const y of [1.75, 2.1]) {
+        b.box('#202224', 0.3, y, 3.8, 0.05);
+        for (let x = 0.4; x < 3.95; x += 0.32) {
+          b.box('#17181a', x, y - 0.17, 0.08, 0.17);
+          b.box('#a9adb0', x + 0.08, y - 0.11, 0.08, 0.05);
+          b.box('#17181a', x + 0.16, y - 0.17, 0.08, 0.17);
+        }
+      }
+    },
+    front: (b) => {
+      for (const x of [0.5, 2.6]) {
+        b.box('#1b1c1e', x, TALL - 0.25, 1.35, 0.16);
+        b.box('#33363a', x + 1.1, TALL - 1.3, 0.07, 1.1);
+        b.box('#c8372d', x + 0.95, TALL - 1.38, 0.32, 0.16);
+      }
+    },
+  },
+  MASCOTAS: {
+    back: (b) => {
+      b.wall('#cfe8ea');
+      b.shelves([0.6, 1], packet(BRIGHT, 0.12, 0.28)(b));
+      for (let x = 0.25; x < 3.9; x += 0.68) {
+        b.box(b.pick(['#c8372d', '#2f6fb4', '#e2a51d', '#3c8f4a']), x, 1.4, 0.56, 0.75);
+        b.box('#f3efe4', x + 0.08, 1.55, 0.4, 0.22);
+        b.disc('#7a5332', x + 0.28, 1.95, 0.11);
+      }
+      b.box('#8a8f92', 0.1, 2.17, WIDE - 0.2, 0.05);
+    },
+    front: (b) => {
+      b.disc('#a33b3b', 0.95, TALL - 0.12, 0.42, 0.13);
+      b.disc('#e9dcc4', 0.95, TALL - 0.17, 0.3, 0.07);
+      b.box('#8d9599', 3.1, TALL - 0.7, 0.9, 0.05);
+      for (let x = 3.1; x < 4.02; x += 0.1) b.box('#8d9599', x, TALL - 0.7, 0.02, 0.7);
+    },
+  },
+  CELULARES: {
+    back: (b) => {
+      b.wall('#e6e8f1');
+      for (const y of [0.35, 0.75, 1.15])
+        for (let x = 0.3; x < 4; x += 0.21) {
+          b.box(b.pick(['#1b1d22', '#2b2f86', '#d9dbe2', '#b84b6b', '#3f9aa8']), x, y, 0.14, 0.27);
+          b.box('#9fc4e6', x + 0.02, y + 0.03, 0.1, 0.2);
+        }
+      b.counter('#d5dbe0', '#2b2f86', 0.3, 3.8, 0.95);
+    },
+    front: (b) => b.counter('#aebfc9', '#eef2f4', 0.4, 1.7, 0.9),
+  },
+  TALLER: {
+    back: (b) => {
+      b.wall('#9aa1a5');
+      b.box('#2f4a6b', 0.25, 0.35, 2.1, 0.95);
+      for (let i = 0; i < 16; i++) {
+        const [x, y] = [0.35 + (i % 8) * 0.25, 0.42 + Math.floor(i / 8) * 0.45];
+        b.box('#cfd3d5', x, y, 0.04, 0.2 + b.next() * 0.12);
+        b.disc('#cfd3d5', x + 0.02, y, 0.05);
+      }
+      b.box('#b3231e', 2.8, TALL - 1.15, 1.2, 1.15);
+      for (let i = 0; i < 5; i++) b.box('#e1e3e4', 2.87, TALL - 1.06 + i * 0.22, 1.06, 0.02);
+      b.box('#54402f', 0.2, TALL - 0.9, 2.2, 0.08);
+      for (const x of [0.25, 2.2]) b.box('#54402f', x, TALL - 0.82, 0.1, 0.82);
+    },
+    front: (b) => {
+      tyre(b, 0.7, TALL - 0.33, 0.33);
+      b.box('#1f4f9b', 3.4, TALL - 0.8, 0.5, 0.8);
+    },
+  },
+  CARNICERÍA: {
+    back: (b) => {
+      b.wall('#eef0ee');
+      b.box('#a9afb2', 0.2, 0.35, 4, 0.05);
+      for (let x = 0.4; x < 4; x += 0.42) {
+        const long = 0.5 + b.next() * 0.35;
+        b.box('#8b9195', x + 0.13, 0.38, 0.02, 0.12);
+        b.disc('#a5322f', x + 0.14, 0.5 + long / 2, 0.15, long / 2);
+        b.disc('#e9c7b6', x + 0.1, 0.5 + long * 0.45, 0.04, long * 0.3);
+      }
+      b.counter('#f4f5f4', '#b01f26', 0.2, 4);
+    },
+    front: (b) => showcase(b, ['#a5322f', '#c4504a', '#e0a08e', '#8a2320']),
+  },
+  QUESOS: {
+    back: (b) => {
+      b.wall('#efe0b8');
+      const wheel: Item = (x, base, next) => {
+        const w = 0.24 + next() * 0.12;
+        b.box(b.pick(['#f0cf6a', '#f6e7b0', '#d99a3a', '#f8f3e2']), x, base - 0.18, w, 0.18);
+        return w;
+      };
+      b.shelves([0.6, 0.95, 1.3], wheel, '#8a5b34');
+      b.counter('#8a5b34', '#f3ead2', 0.2, 4);
+    },
+    front: (b) => showcase(b, ['#f0cf6a', '#f6e7b0', '#c9706a', '#e8a48c']),
+  },
+  HOGAR: {
+    back: (b) => {
+      b.wall('#d8cdbd');
+      b.box('#7a4a2b', 0.3, 0.5, 1.2, 1.6);
+      b.box('#5b3620', 0.88, 0.55, 0.03, 1.5);
+      b.box('#c9a14a', 1.9, 0.4, 0.9, 0.65);
+      b.box('#7fa0b0', 1.96, 0.46, 0.78, 0.53);
+      b.box('#e9e4d8', 3.2, 0.9, 0.9, 1.65);
+      b.box('#b9bdc0', 3.9, 1.1, 0.04, 0.5);
+    },
+    front: (b) => {
+      b.box('#8a3f3a', 1.4, TALL - 0.75, 1.7, 0.4);
+      b.box('#a14c45', 1.3, TALL - 0.45, 1.9, 0.33);
+      for (const x of [1.25, 3.05]) b.box('#7a3531', x, TALL - 0.6, 0.2, 0.5);
+    },
+  },
+  ENVÍOS: {
+    back: (b) => {
+      b.wall('#e4dccb');
+      const parcel: Item = (x, base, next) => {
+        const [w, h] = [0.2 + next() * 0.22, 0.16 + next() * 0.17];
+        b.box(b.pick(['#b98a55', '#a87642', '#caa06d']), x, base - h, w, h);
+        b.box('#e6d3a8', x + w * 0.42, base - h, w * 0.14, h);
+        return w;
+      };
+      b.shelves([0.55, 0.95, 1.35], parcel, '#7b8084');
+      b.counter('#b3441e', '#efece2', 0.2, 4);
+    },
+    front: (b) => {
+      for (const [x, y, w] of [
+        [0.4, 0.45, 0.6],
+        [0.5, 0.85, 0.42],
+        [1.05, 0.38, 0.5],
+      ]) {
+        b.box('#b98a55', x, TALL - y, w, 0.4);
+        b.box('#e6d3a8', x + w * 0.44, TALL - y, 0.06, 0.4);
+      }
+    },
+  },
+  CONSULTORIO: {
+    back: (b) => {
+      b.wall('#e3f0ef');
+      b.box('#ffffff', 0.4, 0.4, 0.7, 0.9);
+      b.box('#19706d', 0.7, 0.55, 0.1, 0.36);
+      b.box('#19706d', 0.57, 0.68, 0.36, 0.1);
+      b.box('#c9d8d8', 3.2, 0.45, 0.9, TALL - 0.45);
+      b.disc('#8a9a9a', 3.32, 1.5, 0.04);
+      b.counter('#ffffff', '#19706d', 1.4, 1.5);
+    },
+    front: (b) => {
+      for (const x of [0.4, 0.95, 3.1, 3.65]) {
+        b.box('#2f7f8c', x, TALL - 0.92, 0.45, 0.45);
+        b.box('#2f7f8c', x, TALL - 0.46, 0.45, 0.07);
+        for (const leg of [0.03, 0.38]) b.box('#8f989c', x + leg, TALL - 0.4, 0.04, 0.4);
+      }
+    },
+  },
+  JOYERÍA: {
+    back: (b) => {
+      b.wall('#3a3150');
+      for (const x of [0.3, 1.65, 3]) {
+        b.box('#d9cfb8', x, 0.4, 1.1, 1.05);
+        for (let y = 0.55; y < 1.4; y += 0.26)
+          for (let k = 0; k < 5; k++)
+            b.ring(b.pick(['#e6b93c', '#d9dde0']), x + 0.14 + k * 0.2, y, 0.055, 0.018);
+      }
+      b.counter('#5b3f2c', '#e9e4d8', 0.3, 3.8, 0.8);
+    },
+    front: (b) => showcase(b, ['#e6b93c', '#d9dde0', '#f3e3a8']),
+  },
+  TIENDA: {
+    back: (b) => {
+      b.wall('#e6e1d6');
+      b.shelves([0.55, 0.92, 1.29], packet(BRIGHT, 0.1, 0.3)(b), '#a08058');
+      b.counter('#7f86b8', '#f0eee6', 0.4, 3.6);
+    },
+    front: (b) => {
+      b.box('#a08058', 2.7, TALL - 0.6, 1.3, 0.06);
+      for (const x of [2.75, 3.88]) b.box('#a08058', x, TALL - 0.55, 0.07, 0.55);
+      for (let i = 0; i < 5; i++)
+        b.box(b.pick(BRIGHT), 2.8 + i * 0.23, TALL - 0.82, 0.17, 0.16 + b.next() * 0.06);
+    },
+  },
 };
 
 /** Paint the inside of a trade over the whole canvas cell, `layer` 0 for the back and 1 for the front. */

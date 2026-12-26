@@ -1,5 +1,7 @@
 import { area, clockwise, clamp, densify, inside, nearest, type Point } from './geometry';
 import { SIDEWALK, type Road, type RoadNetwork } from './roads';
+import { isFront } from './fronts';
+import { isCentre, shopsIn } from './shops';
 import type { SiteData } from './site-data';
 import { ROOFS, type RoofColor, type RoofUse } from './roofs';
 
@@ -84,7 +86,7 @@ export function placeBuildings(
       name,
       levels: levels === null ? null : Number(levels),
       outline: placed,
-      y: atStreet(placed, samples[Math.floor(samples.length * 0.45)], network),
+      y: atStreet(id, placed, samples[Math.floor(samples.length * 0.45)], network),
       unmapped: roof !== undefined,
       group: roof?.group,
       roof: roof?.color,
@@ -115,7 +117,23 @@ function covers(a: Placed, b: Placed): boolean {
 }
 
 /** A building beside the avenue opens at its level; the hill behind it was cut to fit. */
-function atStreet(outline: readonly Point[], y: number, network: RoadNetwork): number {
+function atStreet(id: number, outline: readonly Point[], y: number, network: RoadNetwork): number {
+  // One with shops opens at the level of the ground before them.
+  if (isCentre(id) || shopsIn(id).length) {
+    const heights = outline
+      .flatMap((a, i) => {
+        const b = outline[(i + 1) % outline.length];
+        const size = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const [nx, nz] = [(a[1] - b[1]) / size, (b[0] - a[0]) / size];
+        if (size < 3 || !isFront(network, a, b, Math.atan2(nz, nx))) return [];
+        return densify([a, b], 3).map(([x, z]) => network.ground(x + nx * 2.5, z + nz * 2.5));
+      })
+      .sort((a, b) => a - b);
+    if (heights.length) {
+      const level = heights[heights.length >> 1];
+      return clamp(y, level, level + 0.3);
+    }
+  }
   const isAvenue = (road: Road) => road.kind === 'avenue' || road.kind === 'ring';
   const street = densify(outline, 6, true)
     .flatMap(([x, z]) => network.hits(x, z, isAvenue))

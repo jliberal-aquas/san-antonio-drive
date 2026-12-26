@@ -20,8 +20,7 @@ export const WINDOWS = [
   'door',
   'glassdoor',
 ] as const;
-/** `shop` is not in the atlas: behind its glass there is a room. */
-export type WindowKind = (typeof WINDOWS)[number] | 'shop';
+export type WindowKind = (typeof WINDOWS)[number];
 const COLUMNS = 4;
 const ROWS = 3;
 
@@ -240,16 +239,39 @@ const BOARDS: readonly (readonly [string, string, string])[] = [
   ['CAFÉ', '#3b241a', '#f0d9b0'],
   ['LAVANDERÍA', '#dff1f7', '#1870a5'],
   ['ABASTO', '#c22026', '#ffffff'],
+  ['RESTAURANTE', '#7b1f24', '#f8ead0'],
+  ['COMIDA RÁPIDA', '#f0b323', '#a01c1c'],
+  ['PIZZERÍA', '#1f6b3b', '#ffffff'],
+  ['ROPA', '#f1ede6', '#2a2a2c'],
+  ['BANCO', '#1c3f77', '#ffffff'],
+  ['GIMNASIO', '#1d1e20', '#f2c21b'],
+  ['MASCOTAS', '#2f9fb0', '#ffffff'],
+  ['CELULARES', '#2b2f86', '#ffffff'],
+  ['TALLER', '#d2d4d5', '#17396b'],
+  ['CARNICERÍA', '#ffffff', '#b01f26'],
+  ['QUESOS', '#f3dc8a', '#5a3a12'],
+  ['HOGAR', '#8a5b34', '#ffffff'],
+  ['ENVÍOS', '#e8e2d2', '#b3441e'],
+  ['CONSULTORIO', '#e6f2f1', '#19706d'],
+  ['JOYERÍA', '#1f1a2b', '#e6c66a'],
+  ['TIENDA', '#d9d5ca', '#3b3f8a'],
 ];
-export const SIGNS = BOARDS.length;
-export const tradeOf = (index: number) => BOARDS[index][0];
-export const signCell = (index: number) => cell(index % SIGNS, 4, 4);
+const COLUMNS_OF_SIGNS = 4;
+/** Rows of the pictures with something for each trade, four in a row. */
+export const TRADE_ROWS = BOARDS.length / COLUMNS_OF_SIGNS;
+export const TRADES = BOARDS.map(([word]) => word);
+export function tradeIndex(trade: string): number {
+  const index = TRADES.indexOf(trade);
+  if (index < 0) throw new Error(`Trade without a board: ${trade}`);
+  return index;
+}
+export const signCell = (index: number) => cell(index, COLUMNS_OF_SIGNS, TRADE_ROWS);
 
 export function signAtlasMaterial(): THREE.Material {
   const [w, h] = [256, 64];
-  const map = paint(w * 4, h * 4, (pen) => {
+  const map = paint(w * COLUMNS_OF_SIGNS, h * TRADE_ROWS, (pen) => {
     BOARDS.forEach(([text, background, color], i) => {
-      const [x, y] = [(i % 4) * w, Math.floor(i / 4) * h];
+      const [x, y] = [(i % COLUMNS_OF_SIGNS) * w, Math.floor(i / COLUMNS_OF_SIGNS) * h];
       pen.fillStyle = background;
       pen.fillRect(x, y, w, h);
       pen.fillStyle = color;

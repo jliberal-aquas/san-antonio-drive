@@ -4,7 +4,7 @@ import type { Building } from '../../site/buildings';
 import type { World } from '../../site/world';
 import type { Registry } from '../registry';
 import { board, lettering } from '../signs';
-import { chance, SIGNS } from './atlas';
+import { settle, shopsIn } from '../../site/shops';
 import type { Batch } from './batch';
 import { cap, centroid, edges, variation } from './facade';
 import { Wall, type Paint } from './wall';
@@ -43,7 +43,6 @@ export function buildOpsMall(
     building.y,
   );
   let windows = 0;
-  let signs = 3;
   const walls = edges(outline).map(([a, b]) => new Wall(batch, a, b, y));
   const south = walls.filter((wall) => Math.sin(wall.heading) > 0.55);
   const corner = south
@@ -56,8 +55,24 @@ export function buildOpsMall(
     const turn = (wall.heading - other.heading) * step;
     return -DEEP * Math.tan(Math.atan2(Math.sin(turn), Math.cos(turn)) / 2);
   };
+  /** Shops of each gallery: those that do not fit at the level of the avenue are upstairs. */
+  const openTo = (wall: Wall) => (wall === corner ? wall.length - 8 : wall.length);
+  const baysOf = (wall: Wall) => Math.max(1, Math.round(wall.length / 6));
+  const units = south.flatMap((wall) =>
+    Array.from({ length: baysOf(wall) }, (_, i) => ({ wall, i })).filter(
+      ({ i }) => ((i + 1) * wall.length) / baysOf(wall) <= openTo(wall) + 0.1,
+    ),
+  );
+  const spots = units.map(({ wall, i }): Point => {
+    const [x, , z] = wall.point(((i + 0.5) * wall.length) / baysOf(wall), 0);
+    return [x, z];
+  });
+  const [below, above] = [shopsIn(id).slice(0, units.length), shopsIn(id).slice(units.length)];
+  const floors = [below, above].map((shops) => settle(shops, spots));
+  const tradeAt = (wall: Wall, floor: number, i: number) =>
+    floors[floor][units.findIndex((unit) => unit.wall === wall && unit.i === i)] ?? null;
   for (const wall of walls) {
-    if (south.includes(wall)) gallery(wall, wall === corner ? wall.length - 8 : wall.length);
+    if (south.includes(wall)) gallery(wall, openTo(wall));
     else if (Math.cos(wall.heading) > 0.5) glazed(wall);
     else {
       wall.face(CONCRETE, 0, wall.length, -4, TOP);
@@ -80,11 +95,11 @@ export function buildOpsMall(
   /** Shops in the shade, up to `open`: the rest of the wall belongs to the name. */
   function gallery(wall: Wall, open: number) {
     const { length } = wall;
-    const bays = Math.max(1, Math.round(length / 6));
+    const bays = baysOf(wall);
     const w = length / bays;
     const [from, to] = [meeting(wall, -1), length - meeting(wall, 1)];
     wall.face(STAINED, 0, length, -4, 0.05);
-    for (const v of [0, FLOOR]) {
+    for (const [floor, v] of [0, FLOOR].entries()) {
       const [low, high] = [v + 0.05, v + FLOOR - 0.55];
       wall.patch(CONCRETE, [
         [0, low, 0],
@@ -103,8 +118,8 @@ export function buildOpsMall(
       );
       for (let i = 0; i < bays; i++) {
         const u0 = i * w;
-        const seen = u0 + w <= open + 0.1;
-        shop(wall, u0, w, low, high, seen, [i ? u0 : from, i < bays - 1 ? u0 + w : to]);
+        const ends = [i ? u0 : from, i < bays - 1 ? u0 + w : to] as const;
+        shop(wall, u0, w, low, high, tradeAt(wall, floor, i), ends);
         bracket(wall, u0 + 0.25, high);
         wall.block(CONCRETE, u0, u0 + 0.5, low, high, -2.6, -2.1);
       }
@@ -131,26 +146,13 @@ export function buildOpsMall(
     w: number,
     low: number,
     high: number,
-    seen: boolean,
+    trade: string | null,
     [from, to]: readonly [number, number],
   ) {
     const [a, b] = [Math.max(u0, from) + 0.15, Math.min(u0 + w, to) - 0.15];
-    const middle = (a + b) / 2;
-    const draw = next();
-    // Few and discreet signs, in the shade and far from the beams that could hide a letter.
-    const picked = next() < 0.3;
-    if (picked) signs += 5;
-    const named = picked && seen;
-    const trade = picked ? signs % SIGNS : Math.floor(chance(...wall.point(u0, low)) * SIGNS);
-    if (named) wall.sign(trade, u0 + w * 0.29, u0 + w * 0.75, high - 0.68, high - 0.04, -0.6);
-    // A sign never hangs over a dark, empty glass.
-    if (draw < 0.55 || named) {
-      const state = draw < 0.2 ? 'closed' : draw < 0.55 ? 'window' : 'door';
-      wall.shop(trade, state, a, b, low, low + 2.3, DEEP, 0xb4b4b4);
-    } else {
-      wall.window('dark', a, middle, low, low + 2.3, DEEP, 0xb4b4b4);
-      wall.window('glassdoor', middle, b, low, low + 2.3, DEEP, 0xb4b4b4);
-    }
+    // Discreet signs, in the shade and far from the beams that could hide a letter.
+    if (trade) wall.sign(trade, u0 + w * 0.29, u0 + w * 0.75, high - 0.68, high - 0.04, -0.6);
+    wall.shop(trade, next() < 0.6 ? 'window' : 'door', a, b, low, low + 2.3, DEEP, 0xb4b4b4);
     wall.face(DARK, from, to, low + 2.3, high, DEEP);
     wall.face(DARK, from, a, low, low + 2.3, DEEP);
     wall.face(DARK, b, to, low, low + 2.3, DEEP);

@@ -42,7 +42,7 @@ Con la velocidad, la vista se abre y la calle se desenfoca. Tu carro queda níti
 
 El asfalto, el concreto, el friso, el ladrillo, las tejas, la lámina, la piedra, la corteza, la grama, la acera y las hojas son [superficies reales escaneadas](research/scans.md). Ninguna es de San Antonio: son parecidas. Las manchas grandes y la suciedad las agrega el juego, para que no se note la repetición.
 
-Detrás de cada vitrina hay un local con fondo, pasillos y techo, que cambia de ángulo cuando pasas. No está construido: se calcula en cada punto del vidrio. Muestra lo que dice su letrero, y ningún letrero cuelga sobre un vidrio vacío. Donde el terreno taparía la vitrina no hay local, y los muros de la calle se interrumpen delante de los locales. En OPS algunos vidrios sin letrero son oscuros: no tienen local detrás. Los oficios y la mercancía son inventados: no se sabe qué vende hoy cada local real.
+Detrás de cada vitrina hay un local con fondo, pasillos y techo, que cambia de ángulo cuando pasas. No está construido: se calcula en cada punto del vidrio. Muestra lo que dice su letrero, y ningún letrero cuelga sobre un vidrio vacío. Cada letrero es de un [comercio hallado en Google Maps](research/shops.md) en ese edificio. En un centro comercial, el local que no se pudo comprobar tiene la santamaría abajo y no lleva letrero. En los demás edificios sin comercio conocido, la planta baja es pared. Donde el terreno taparía la vitrina no hay local, y los muros de la calle se interrumpen delante de los locales. En OPS algunos vidrios sin letrero son oscuros: no tienen local detrás. La mercancía es un dibujo del rubro, no la del local real.
 
 El friso tiene ondas, grietas finas y sitios donde se cayó la pintura. El concreto de OPS lleva las juntas y los huecos de sus paneles. Ese desgaste es inventado: no copia el de cada pared real.
 
@@ -63,8 +63,8 @@ Los colores de los edificios salen de fotos y videos que se miraron, sin copiarl
 | Al derrapar quedan marcas negras y sale humo, que se va solo | `tests/e2e/skid-effects.spec.ts` | Dobla con `Espacio` a buena velocidad |
 | `N` trae el atardecer, la noche y otra vez el día; de noche alumbran faros, postes y ventanas | `tests/e2e/day-and-night.spec.ts` | Pulsa `N`, o abre `?hora=noche` o `?hora=atardecer` |
 | Detrás del vidrio está lo que dice el letrero; de noche los locales abiertos alumbran y las santamarías no | `tests/e2e/shop-windows.spec.ts` | Para frente a una vitrina y pulsa `N` |
-| Debajo de cada letrero hay un local de ese oficio, abierto o con la santamaría abajo; los 30 locales abiertos más cercanos a la avenida alumbran de noche; ni el terreno ni un muro tapan una vitrina | `tests/e2e/shop-signs.spec.ts` | Abre `?start=ops` y pulsa `N` |
-| El letrero de la lavandería de OPS se lee completo desde la avenida | `tests/e2e/shop-windows.spec.ts` | Abre `?start=ops` |
+| Cada local abierto es un comercio de la lista, cerca de su punto en el mapa y con el letrero de su rubro; los 30 más cercanos a la avenida alumbran de noche; ni el terreno ni un muro tapan una vitrina | `tests/e2e/shop-signs.spec.ts` | Abre `?start=ops` y pulsa `N` |
+| El letrero de la tienda de celulares de OPS se lee completo desde la avenida | `tests/e2e/shop-windows.spec.ts` | Abre `?start=ops` |
 | El friso y el concreto de OPS muestran su material, y la isla central no tiene grama sobre el concreto | `tests/e2e/walls-and-median.spec.ts` | Para junto a una pared; mira la isla al salir de la Redoma de San Antonio |
 | Los árboles y las matas tienen hojas reales y copas llenas | `tests/e2e/vegetation.spec.ts` | Para junto a un árbol |
 | El asfalto y la acera muestran su material de cerca | `tests/e2e/scanned-surfaces.spec.ts` | Para junto a la acera |

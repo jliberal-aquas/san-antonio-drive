@@ -1,13 +1,17 @@
 import * as THREE from 'three';
 import { nearest, type Point } from '../site/geometry';
 import { CASTORES_STRIP, isSideStreet, KERB, SIDEWALK, type Road } from '../site/roads';
-import { fillCorners } from './corner-fill';
+import { fillCorners, pastEnd } from './corner-fill';
 import type { World } from '../site/world';
 import { surface } from './materials/surface';
 import { MeshBuilder, type Vec } from './mesh-builder';
 
 const PAINT = 0.022;
 const KERB_WIDTH = 0.22;
+/** A strip narrower than this between two streets is an island. */
+const ISLAND = 4;
+/** Nor is a stretch of tiles worth less than these metres. */
+const SHORT = 14;
 
 type Frame = { x: number; z: number; rx: number; rz: number; s: number };
 
@@ -48,8 +52,11 @@ export function buildGround(world: World): { group: THREE.Group; raised: Point[]
       const [x, z] = [frame.x + frame.rx * offset, frame.z + frame.rz * offset];
       return [x, height(x, z) + up, z];
     };
+    const plain = { 1: plainParts(road, line, 1), [-1]: plainParts(road, line, -1) };
     for (let i = 0; i < line.length - 1; i++) {
       const [a, b] = [line[i], line[i + 1]];
+      // The floor of a car park has neither kerbs nor pavements, and it is made elsewhere.
+      if ([0, 1].every((t) => network.isAisle({ road, index: i, t }))) continue;
       asphalt.quad(
         edge(a, road.half, lift),
         edge(b, road.half, lift),
@@ -65,7 +72,7 @@ export function buildGround(world: World): { group: THREE.Group; raised: Point[]
       for (const side of [1, -1]) {
         if (road.kind === 'avenue' && side === -1) continue;
         if (road.closed && isInner(road, a, side)) continue;
-        pavementPiece(road, a, b, side);
+        pavementPiece(road, a, b, side, plain[side as 1 | -1][i]);
       }
     }
     paintRoad(road, line);
@@ -79,7 +86,7 @@ export function buildGround(world: World): { group: THREE.Group; raised: Point[]
       return Math.max(1.6, ...gaps);
     }
 
-    function pavementPiece(owner: Road, a: Frame, b: Frame, side: number) {
+    function pavementPiece(owner: Road, a: Frame, b: Frame, side: number, plain: boolean) {
       const middle = (owner.half + SIDEWALK / 2) * side;
       const clear = (frame: Frame, offset: number, room = 0.15) =>
         network
@@ -92,6 +99,7 @@ export function buildGround(world: World): { group: THREE.Group; raised: Point[]
       if (!clear(a, middle) || !clear(b, middle) || !clear(a, (owner.half + 0.2) * side)) return;
       // Nor may its outer edge lie on the asphalt of a road beside it: a kerb parts them.
       const outer = (owner.half + SIDEWALK) * side;
+
       if (!clear(a, outer, 0) || !clear(b, outer, 0)) return;
       const face = (builder: MeshBuilder, from: number, to: number, low: number, high: number) => {
         const [p, q, r, t] = [
@@ -114,12 +122,34 @@ export function buildGround(world: World): { group: THREE.Group; raised: Point[]
       const { half } = owner;
       face(kerbs, half, half, -0.05, KERB);
       face(kerbs, half, half + KERB_WIDTH, KERB, KERB);
-      face(pavement, half + KERB_WIDTH, half + SIDEWALK, KERB, KERB);
+      face(plain ? concrete : pavement, half + KERB_WIDTH, half + SIDEWALK, KERB, KERB);
       face(concrete, half + SIDEWALK, half + SIDEWALK + 0.02, KERB, -foot(a, b, side));
     }
   });
 
   fillCorners(network, asphalt, concrete, kerbs);
+
+  /**
+   * Tiles run along a street. Beside a crossing and on an island all is plain concrete, and so
+   * are the few metres of pavement that would remain between two of them.
+   */
+  function plainParts(road: Road, line: Frame[], side: number): boolean[] {
+    const offset = (road.half + SIDEWALK) * side;
+    const meets = line.map((frame) =>
+      network
+        .hits(frame.x + frame.rx * offset, frame.z + frame.rz * offset, (other) => other !== road)
+        .some((hit) => hit.margin < ISLAND && !pastEnd(hit) && !network.isAisle(hit)),
+    );
+    const parts = line.slice(1).map((_, i) => meets[i] || meets[i + 1]);
+    for (let from = 0; from < parts.length; from++) {
+      if (parts[from]) continue;
+      let to = from;
+      while (to < parts.length && !parts[to]) to++;
+      if (line[to].s - line[from].s < SHORT) parts.fill(true, from, to);
+      from = to;
+    }
+    return parts;
+  }
 
   function isInner(road: Road, frame: Frame, side: number) {
     const cx = road.points.reduce((sum, p) => sum + p[0], 0) / road.points.length;
@@ -181,7 +211,9 @@ export function buildGround(world: World): { group: THREE.Group; raised: Point[]
   group.add(
     pavement.mesh(surface('pavers', { color: 0xe2dccd, weather: 0.8, normal: 1.8 }), false),
   );
-  group.add(concrete.mesh(surface('concrete', { weather: 0.6, side: THREE.DoubleSide })));
+  group.add(
+    concrete.mesh(surface('concrete', { color: 0xd3cec3, weather: 0.6, side: THREE.DoubleSide })),
+  );
   return { group, raised };
 }
 
