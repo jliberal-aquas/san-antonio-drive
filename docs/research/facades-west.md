@@ -101,7 +101,7 @@ V1 2:08-2:33: a single deck, double solid white centre line, one lane each direc
 - Ramp end walls [seen]: solid sloping walls; west side outer face painted with wide diagonal stripes (black, yellow, white, green, blue), each about 0.8 m wide (V2 14:46, 27:00). Under the deck: raised islands with sloped sides painted worn blue/green, parked buses, small booths.
 - Under-deck lighting: [nf]. New lighting installed 2023 per council; fittings not seen.
 
-## 3. C.C. Los Altos, cm totem, C.C. Don Blas and walls, PDV, Complejo Cultural, Teatro
+## 3. C.C. Los Altos, supermarket totem, C.C. Don Blas and walls, petrol station, Complejo Cultural, Teatro
 
 V2 = https://www.youtube.com/watch?v=DYgWDRbyMPw ; V1 = https://www.youtube.com/watch?v=96qaK8uvULo (times given as m:ss).
 
@@ -114,15 +114,15 @@ Seen: V2 14:46, 14:58, 15:30 (870-930 s), 21:05 (interior), 21:50; V1 2:05-2:12.
 - Roof edge: repeated folded-concrete "teeth" (saw/fold canopy) projecting about 1.5 m, grey `#8C8E8F`, one fold about every 2.5 m.
 - Ground floor: shop arcade under long sloped white-framed canopies (curved awnings); roller shutters; car-park entrance with sign "ESTACIONAMIENTO" (white on teal); black wrought grille with square motif; barrier booth with dark curved canopy.
 - Upper windows: long strip glazing and louvred vents in dark frames under the roof.
-- Signs: "cm CENTRAL MADEIRENSE" maroon `#8E2233` pillow-shaped plate, white letters, on the west half about 6 m up; shop boards at ground level (yellow "Ferretería Los Castores"); round post sign "NOSTIMO" at the kerb.
+- Signs: supermarket name on a maroon `#8E2233` pillow-shaped plate, white letters, on the west half about 6 m up; shop boards at ground level (one yellow, a hardware shop); round restaurant post sign at the kerb.
 - In front: parking/service lane with yellow kerbs, yellow bollards, painted arrows; then raised concrete pavement and the yellow avenue kerb. Black chain-link screen fence with angled top on the west lot.
 - Interior (not needed): terrazzo floor, exposed beams, arched skylights (V2 21:05).
 - Rear and side faces: [nf].
 
-### 3b. "cm" totem (stands west of the mall, about station 445 [est from satellite shadow])
+### 3b. Supermarket totem (stands west of the mall, about station 445 [est from satellite shadow])
 Seen: V2 14:31 (871 s), V1 2:04-2:08, lacima 2023 photo.
 - Two parallel pale olive-grey concrete legs `#9C9E8C`, rectangular about 0.6 x 0.9 m, gap about 0.6 m, tied by small cross plates at intervals; some graffiti at base.
-- Head: horizontal lens/pillow shape about 5 m wide x 2.8 m high x 1 m [est], maroon `#8E2233`, white rim; white lowercase "cm" very large, "CENTRAL MADEIRENSE" small white capitals below; two faces.
+- Head: horizontal lens/pillow shape about 5 m wide x 2.8 m high x 1 m [est], maroon `#8E2233`, white rim; white lowercase initials very large, the name in small white capitals below; two faces.
 - Total height about **18 m (range 14-22)** [est: about 1.7-2 times the mall height; not measured].
 - Trademark: use a look-alike if published.
 
@@ -130,7 +130,7 @@ Seen: V2 14:31 (871 s), V1 2:04-2:08, lacima 2023 photo.
 Seen: V2 7:30-12:00; high view https://mmedia.eluniversal.com/19759/la-avenida-perimetral-en-san-antonio-de-los-altos-cerrada-142281.jpg ; aerial https://elarchivo.org/wp-content/uploads/2024/02/060630-scaled.jpg
 It is not one uniform block. West to east as walked:
 1. Entrance pavilion (V2 7:31): 1 storey, red-orange brick `#A8553C`, flat brick parapet, terracotta tile awning `#B8623C` across the front on brick piers; roof sign boards behind (white, black).
-2. Cream-yellow 2-storey house-like block (V2 7:50): wall `#D9C07A`, tile awnings between floors, dark windows with dark frames about 1.2 x 1.3 m, shopfront glazing below; motorcycle shop sign "BERA". Balconies on the set-back upper floor further east.
+2. Cream-yellow 2-storey house-like block (V2 7:50): wall `#D9C07A`, tile awnings between floors, dark windows with dark frames about 1.2 x 1.3 m, shopfront glazing below; motorcycle shop sign. Balconies on the set-back upper floor further east.
 3. Single-storey arcade (V2 8:10-10:00): deep corrugated-metal roof on steel trusses, black-and-white striped awning edge, tan stone-brick plinths `#C2A878`, dark glazing; bakery with green interior.
 4. Brick-pattern kiosk/booth: white wall with red-brick stripes and green band (V2 9:30); black steel railings with yellow posts.
 5. Bank module with cobalt-blue columns `#173A8A`, yellow tops, white canopy, round orange "24 horas" sign (V2 11:00).
@@ -141,7 +141,7 @@ It is not one uniform block. West to east as walked:
 - **North low wall facing the avenue (below the palms)**: about 0.8-1 m, painted with flat geometric/leaf shapes in cobalt blue, green, yellow, white (V1 1:41, 1:49). The OSM inventory's "green plants and white flowers" mural was not seen by me.
 - **The long painted mural wall seen from Don Blas is on the SOUTH side** (V2 12:40, 760 s): about 2.5 m high; blue sky/green mountain background with orange flowers, a portrait of a man with moustache and black hat (Jose Gregorio Hernandez style), a saint with child, white capitals "SIEMPRE CONTIGO PORQUE SOMOS EJEMPLO" on green-blue triangles, then a white wall with the Protección Civil roundel and black script "24 HORAS todo por San Antonio". East of it at the traffic light: black-and-white crazy-paving stone panel with a small niche (V1 1:56).
 
-### 3d. PDV Don Blas petrol station (about station 80)
+### 3d. Petrol station by Don Blas (about station 80)
 Seen: V2 6:22 (382 s), V1 1:32.
 - Flat canopy, long (about 35 x 10 m [est from satellite]), clear height about 4.5 m, fascia about 0.9 m: **red `#C4342B` with thin white stripes**, white soffit. (Satellite roof top reads dark blue-green.)
 - Central blue columns `#2A50A0`, one row; pumps on raised islands with yellow tube guard rails.
@@ -165,7 +165,7 @@ Seen: V2 https://www.youtube.com/watch?v=DYgWDRbyMPw 22:00, 22:14, 22:30 (1320-1
 - Walls white/off-white `#DDDBD4`; recessed bays have **vertical red-brick/terracotta strips** `#A34E3A` between window columns; a brick-red horizontal band; one stair bay with brick lattice (perforated) full height. Weathered: grey streaks and mould on side walls (23:20 very stained).
 - Windows: narrow, dark frames, about 1.0 x 1.4 m, paired vertically in columns; some small box balconies with red-brown parapet and grilles.
 - Roof: flat/very low with thin dark projecting eave; small raised penthouse block in the middle and a lattice antenna mast.
-- Ground floor: shop signs: blue "Domino's", orange "El Fogón de Montana"-type board (exact wording not certain), black boards; Chinese restaurant with terracotta scalloped awning; bakery "Conchanata" with red board, blue-white striped awning.
+- Ground floor: shop signs: blue pizzeria board, orange grill board, black boards; Chinese restaurant with terracotta scalloped awning; bakery with red board, blue-white striped awning.
 - In front: raised lawn bank with clipped hedge and palms, large open car park with bay lines, small single-storey white kiosk with dark roof, and a **black steel railing fence** (vertical bars about 2 m) along the avenue pavement; blue post sign.
 
 ### 4b. Centro Comercial Don Silverio Zabala (OSM way 382677848)
@@ -175,16 +175,16 @@ Seen: V1 2:14 (deck), V2 21:40, 24:30-25:20; 2007 photo https://live.staticflick
 - Ground floor: restaurant with curved terrace roof; **black steel fence with outward-curved tops** about 2.2 m (V2 24:30); terracotta tile strip in the pavement; orange vertical banner.
 - Signs: many shop boards; main lettering not read.
 
-### 4c. Hexagonal pavilion (OSM way 279561882, Bonsai Sushi)
+### 4c. Hexagonal pavilion (OSM way 279561882, restaurants)
 - Seen on satellite only: hexagonal faceted pyramid roof about 18-20 m across, light grey/beige, lantern at apex, trees around, behind 4b on Calle La Ermita.
 - A tall red-orange pointed roof is visible from the avenue in this area (2007 photo, about where Silverio/pavilion are) [seen]; whether it is this building: not confirmed.
 - Facade, floors (OSM 3), windows: **[nf]**.
 - The corner house with black-white striped awning, red walls, climbing vine and "SE VENDE" banner (V2 25:20) is a different low building on the east corner of the junction [seen]; 2 storeys, red `#9C4430`, brick plinth, exterior stair.
 
-### 4d. Banco de Venezuela (OSM way 341476707)
+### 4d. Bank (OSM way 341476707)
 Seen: V2 26:00 (1562 s).
 - Wide low block, 2 levels above a planted bank [seen]; height about 8 m [est].
-- Roof fascia with **alternating colour blocks** (red `#C8413C`, blue, teal, orange, purple) and a white "BDV Banco de Venezuela" sign; dark recessed glazing below; orange brick wall `#B8663F` at ground level; stair on the right.
+- Roof fascia with **alternating colour blocks** (red `#C8413C`, blue, teal, orange, purple) and a white bank sign; dark recessed glazing below; orange brick wall `#B8663F` at ground level; stair on the right.
 - In front: **grey steel fence with curved spiked pickets** on a low grey wall; clipped hedges and lawn slope.
 - Frontage about 45 m [est, satellite: dark grey flat roof about 45 x 25 m].
 

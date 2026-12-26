@@ -106,7 +106,7 @@ All from OSM, measured. Side: N = westbound carriageway, S = eastbound.
 - Pedestrian crossings: only two, both about 10 m outside the San Antonio ring on the Panamericana links (nodes 2148175868, 4130879837). None on the avenue.
 
 ### Inferences
-- "OPS" in the user's request may be the local place, not a texture type. OSM has Centro Comercial OPS, Supermercado OPS and Torres 1-2 of OPS near station 1,200-1,300. Worth asking.
+- "OPS" in the user's request may be the local place, not a texture type. OSM has Centro Comercial OPS, a supermarket and Torres 1-2 of OPS near station 1,200-1,300. Worth asking.
 
 ### Gaps
 - Speed bumps: **not found** in OSM or press. That does not prove there are none. The user should supply positions.

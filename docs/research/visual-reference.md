@@ -54,7 +54,7 @@ V2 time index [SEEN]: 5:10 west roundabout; 7:00 petrol station and pavement; 14
 **C. News, travel and property photos (all rights reserved or unstated; look only)**
 - [El Diario](https://eldiario.com/2023/07/17/teexplicamoseldia-lunes-17-de-julio/), July 2023: traffic, cream towers, kerb [SEEN]. Caption places it in San Antonio; exact spot INFERRED.
 - [Gobernación de Miranda](http://www.miranda.gob.ve/index.php/reactivado-transito-en-la-avenida-perimetral-de-san-antonio-de-los-altos/), file path 2024/02: avenue covered in dried mud, overpass behind [SEEN image; article did not load].
-- [El Universal](https://www.eluniversal.com/caracas/174414/la-avenida-perimetral-en-san-antonio-de-los-altos-cerrada), date not read: high view of petrol station, commercial strip and "cm" pylon, muddy closure [SEEN image; article did not load].
+- [El Universal](https://www.eluniversal.com/caracas/174414/la-avenida-perimetral-en-san-antonio-de-los-altos-cerrada), date not read: high view of petrol station, commercial strip and supermarket pylon, muddy closure [SEEN image; article did not load].
 - [Casas Hogar, Res. OPS flat](https://casashogar.com/product/moderno-apartamento-tipo-estudio-en-san-antonio-de-los-altos-estado-miranda/), image name suggests January 2024: **best high view of the eastern S-curve**, wet, low cloud [SEEN].
 - [Minube, Redoma de San Antonio](https://www.minube.com/rincon/redoma-de-san-antonio-de-los-altos--a3658433): two large photos, date not checked: [chapel and fountain](https://images.mnstatic.com/76/d3/76d3a144c207db0aca863a424b10b464.jpg), [small houses from the road](https://images.mnstatic.com/46/30/4630d4f9e0060aca1bcf1f2b61681ccd.jpg) [SEEN].
 - [Redoma de Rosalito, graffiti wall](https://www.flickr.com/photos/justuno/3770168540/), justuno, 2009-07-28, all rights reserved [SEEN].
@@ -104,7 +104,7 @@ Sources: V1 = [2024 drive](https://www.youtube.com/watch?v=96qaK8uvULo), V2 = [2
 - Timber or metal utility poles with crossarms, transformers and dense black cable bundles, mostly on the south side and around Rosalito (V1 1:22, 2:35, 3:51; V2 40:15).
 - Traffic lights hang from a yellow lattice arm with a countdown display (V1 1:58).
 - Yellow gantry before the overpass: red "ATENCIÓN", yellow "CONTROL DE ALTURA" panel with two round limit signs; a second yellow frame at the far end (V1 2:08, 2:29). **Limit value not legible.**
-- Tall twin-leg "cm" supermarket pylon; double-sided street advertising panels; rusty empty billboard frame (V2 14:00, 22:06; N24).
+- Tall twin-leg supermarket pylon; double-sided street advertising panels; rusty empty billboard frame (V2 14:00, 22:06; N24).
 
 **Overpass ("elevado")**
 - Narrow deck, **one lane each way**, gently humped, no median. Surface lanes run on both sides (V1 2:08 to 2:29; F07).

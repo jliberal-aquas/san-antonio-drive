@@ -41,7 +41,7 @@ Where sources disagree, prefer V2, then V1. The 2007 and 2017 paint is history, 
 - S (V2 14:50): mural wall is large triangles, each about 1.5-3 m (I): teal, mid blue, navy, pale grey, coral, dull yellow. Grey concrete columns and beam frame it; grey vertical louvres run in a strip above.
 - S (V2 14:50): roof edge is folded concrete plates with a deep zig-zag front, weathered `#8F8A7E`, dark below. S (V1 2:14): the east part has a row of rounded barrel canopies instead.
 - S (N 364070658, 2007; V1 2:14 confirms canopies and sign remain): entrance has stacked barrel vaults on thin ribs, a gridded glass wall behind, and white letters on a dark beam.
-- S (V2 14:50): "cm" sign is a rounded square, white letters on dark maroon-grey, on the wall. Car park entry has a dark curved shelter, yellow ticket machines, yellow-and-black bollards, yellow kerbs.
+- S (V2 14:50): supermarket sign is a rounded square, white letters on dark maroon-grey, on the wall. Car park entry has a dark curved shelter, yellow ticket machines, yellow-and-black bollards, yellow kerbs.
 - S (N 364068582, 2007): terracotta tile floor under the arcade. Today: not checked.
 
 ### Overpass
@@ -78,8 +78,8 @@ Where sources disagree, prefer V2, then V1. The 2007 and 2017 paint is history, 
 - S (V1 1:40): cream-yellow parapet bands with brown trim remain in 2024.
 
 ### Petrol station (beside Don Blas)
-- S (V1 1:32): dark maroon-red canopy fascia with a thin light line, pale underside, dark blue price sign, "SUZUKI" shed on the left.
-- S (https://pxcdn.2001online.com/2001/032025/1741034866998.jpg, 2025): fascia `#C2283A` with two white stripes, "5.40 m", silver-grey plank underside, red columns. I: same station; the Suzuki sign matches V1.
+- S (V1 1:32): dark maroon-red canopy fascia with a thin light line, pale underside, dark blue price sign, shed with a car brand sign on the left.
+- S (https://pxcdn.2001online.com/2001/032025/1741034866998.jpg, 2025): fascia `#C2283A` with two white stripes, "5.40 m", silver-grey plank underside, red columns. I: same station; the car brand sign matches V1.
 
 ### Don Silverio
 - S (V2 24:10): orange-red face brick, stretcher bond, clear pale joints, `#B0654A`. Thick grey concrete parapet band with rounded corner. Tall narrow black openings with bars. No white surrounds.
@@ -144,7 +144,7 @@ Where sources disagree, prefer V2, then V1. The 2007 and 2017 paint is history, 
 - S (V1 3:27 frame, V1 2:29): a few roof and side tanks. Counts per building: nothing new found.
 
 ### Nothing new found
-Fire station, Casa de Reposo, Banco de Venezuela, El Galpon warehouse details, frutería.
+Fire station, Casa de Reposo, bank, Rosalito shed details, frutería.
 
 ---
 

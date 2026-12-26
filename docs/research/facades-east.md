@@ -19,7 +19,7 @@ Facades that face the avenue on the north side face roughly south-south-west; "f
 | P7 | Entrance gate and booth, 2017 (news) | https://cualeselrollo.com/wp-content/uploads/2017/05/San-Antonio-OPS5-800x445.jpeg |
 | M1 | C.C. OPS front from the avenue (news) | https://mmedia.eluniversal.com/18929/conjunto-residencial-ops-en-san-antonio-de-los-altos-87500.jpg |
 | M2 | C.C. OPS west end: brick, concrete shaft, stair, car park (Google Maps) | https://lh3.googleusercontent.com/grass-cs/AL4_8Wjg9CimyQw4jTdGwDUlVidx88zE_VHFVYx5v7WSHcR3f0B-3XZRyOJVHVCMbsjPcIQp1IsgzLJJ9NbeNqgAumUJ0kDmia1pRHG6FLxNBjMB32j6jVGJUkgp5DigQRAwNrFq4Iq06Q=w1600-h1200-k-no |
-| M3 | Farmacia OPS shopfront (Google Maps) | https://lh3.googleusercontent.com/grass-cs/AL4_8WiEMnl6DumI_VQPsuyW_6ClQ7QuZ76CEumG227szv_eoXgbQPxCFwwU6xbZZ0DBSvrKbpI1sBAaO0PuIFiuHk6sEFnNnScMZRpEuylgVs7rp4hoPxyIJIH9xDn_6JatWeHCQmgn=w1600-h1200-k-no |
+| M3 | Pharmacy shopfront (Google Maps) | https://lh3.googleusercontent.com/grass-cs/AL4_8WiEMnl6DumI_VQPsuyW_6ClQ7QuZ76CEumG227szv_eoXgbQPxCFwwU6xbZZ0DBSvrKbpI1sBAaO0PuIFiuHk6sEFnNnScMZRpEuylgVs7rp4hoPxyIJIH9xDn_6JatWeHCQmgn=w1600-h1200-k-no |
 | R1 | Road with the towers ahead, driving west (El Diario, Jul 2023) | https://eldiario.com/wp-content/uploads/2023/07/San-Antonio-de-los-Altos-760x524.jpg |
 | R2 | View east from an OPS tower over the avenue (Google Maps) | https://lh3.googleusercontent.com/grass-cs/AL4_8WhO3RbrMz0eMtCBcxPt5vYDCIg0n43vNy7SPs34sk4ZXnov0AODCyHuFJgiNv_KzC1ZoWH7ihpq-KBpdPUKU_lIYQg20pNlGYod_Olz0tlDJxIAedNbA_YETiP7AhysK_8A7i7z=w1000-h1500-k-no |
 
@@ -107,7 +107,7 @@ Narrow asphalt drive rising gently along the building, kerb painted yellow, rais
 ### Back (north) and east end
 Not seen. The terrace is at the back, under the towers (OSM). The visual-reference video notes (V1 2:46, V2 34:20) describe the mall from the road as a windowless reddish-brown brick volume with one long dark slit, which matches the west block (not re-verified by me).
 
-**Shop sign (seen, M3)**: Farmacia OPS has a white fascia board about 0.8 m high with raised red serif letters "Farmacia", green "OPS", a green-and-red mortar logo at the left, a small green/orange neon "TURNO" above; full-height glazing below in slim red frames, low white plinth, "24 HORAS" lettering on glass. Invent a look-alike name if rights are a concern.
+**Shop sign (seen, M3)**: the pharmacy has a white fascia board about 0.8 m high with raised serif letters, the trade in red and the name in green, a green-and-red mortar logo at the left, a small green/orange neon "TURNO" above; full-height glazing below in slim red frames, low white plinth, "24 HORAS" lettering on glass. Invent a look-alike name if rights are a concern.
 
 **Colours**: brick `#8E4B3B`, mortar `#B7A798`, raw concrete lit `#A9A59C`, concrete stained `#6E6B64`, gallery shadow `#242424`, railings and fence `#1C1C1E`, lettering block `#D5D2C8`, bus canopy blue `#27458C`, kerb yellow `#E0A81C`.
 
@@ -376,13 +376,13 @@ Driving west from Rosalito: two-way stretch, on the right a long dark charcoal w
 
 **Seen**: satellite only (earlier research): green and grey flat roofs around courtyards, dense tree line along the road. **Floors, facade, colours of walls, windows, sign**: not found. Placeholder (estimated, not observed): 1 to 2 storeys, 6 m, plain light wall behind trees.
 
-## 20. El Galpon Rosalito
+## 20. Shed at Rosalito
 
 **OSM way**: not found. Google pin 10.375447 N, 66.954283 W (station about 1400); listing shows no usable photo. Bing returns a "Galpon 2.000 m2 San Antonio de los Altos" sale listing that **could not be tied to this address**, so it was not used.
 
 **Seen**: from above, very dark grey/black roof on a large low shed (earlier research). R2 (photo index) shows in this area a big open-sided shed with grey metal roof and fence, rows of low white sheds with blue doors and a gravel parking lot with a bus (identification of each roof not confirmed). **Facade, sign wording**: not found. Estimated: 1 storey, 6 m eave, low-pitched metal roof.
 
-## 21. La Fruteria Rosalito
+## 21. Greengrocer at Rosalito
 
 **OSM way**: not found. Google pin 10.375182 N, 66.953932 W (station about 1465).
 

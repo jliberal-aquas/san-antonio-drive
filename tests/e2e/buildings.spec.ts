@@ -11,8 +11,8 @@ const UNMAPPED: [string, number][] = [
   ['Liceo José Manuel Siso Martínez', 2],
   ['SATMIR', 4],
   ['Casa de Reposo San José', 2],
-  ['El Galpón Rosalito', 1],
-  ['La Frutería Rosalito', 1],
+  ['Galpón de Rosalito', 1],
+  ['Frutas de Rosalito', 1],
 ];
 
 test('every mapped building stands in its place with its floors and windows', async ({ page }) => {
