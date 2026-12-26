@@ -901,6 +901,104 @@
         "86827dadbe368640597b360e4c10b359c0057f0b",
         "af74490baac26e458550e1a3a21615191abc3f1a"
       ]
+    },
+    {
+      "id": "F8",
+      "type": "feature",
+      "parent": "I1",
+      "title": "Fachadas y vitrinas",
+      "acceptance": "Por la avenida, cada vitrina muestra lo que dice su letrero, de día y de noche, y las paredes muestran su material.",
+      "test": "npx playwright test tests/e2e/street-fronts.spec.ts",
+      "capabilities": [
+        "C4"
+      ],
+      "spec": "work/specs/f8.md",
+      "priority": 8,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "4542e472bf29ce4cbfa143e427b3c98f308df557"
+      ]
+    },
+    {
+      "id": "S45",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Vitrinas y letreros",
+      "functional": "Detrás del vidrio veo lo que dice el letrero; de noche los locales abiertos alumbran y las santamarías no; los letreros de OPS se leen completos.",
+      "test": "npx playwright test tests/e2e/shop-windows.spec.ts",
+      "priority": 10,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "135d307dcce62e3f99c8aa876e07e66cb7c8c28b",
+        "543fd69ba5ba804883052407be06676c1513b826",
+        "83242e10e84d6869310b22c0d4db479e14e1de0b"
+      ]
+    },
+    {
+      "id": "S46",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Paredes e isla central",
+      "functional": "De cerca las paredes muestran su friso, su desgaste y las marcas del concreto, y no sale grama del concreto de la isla central.",
+      "test": "npx playwright test tests/e2e/walls-and-median.spec.ts",
+      "priority": 11,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "d755394f6404cde99c519cb95ea2a0648bfb4d70",
+        "1da3c2a98e3423c6f90abe6418ed5eed462fe6a9",
+        "a618bf2006ad2cc96d44977f27274f9f75ef2e5c"
+      ]
+    },
+    {
+      "id": "S47",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Cada letrero con su local",
+      "functional": "Debajo de cada letrero hay un local que vende eso, y de noche ningún local abierto junto a la avenida queda oscuro.",
+      "test": "npx playwright test tests/e2e/shop-signs.spec.ts",
+      "priority": 12,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "20c90572e9804b5eec6afd0590ecbde80d42f1cc",
+        "b7448dbec699bf930da75e21fe2ac3196562065e",
+        "b7fdf388ae2840b72cf7ba65735c2c7c06289e42"
+      ]
+    },
+    {
+      "id": "S48",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Vitrinas a la vista",
+      "functional": "Ni el terreno, ni un muro, ni una columna tapa la vitrina o el letrero de un local.",
+      "test": "npx playwright test tests/e2e/shop-signs.spec.ts",
+      "priority": 13,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "42a88f17be76273495ca1708e516b0bde99d593d",
+        "f5613ba701168bf83bdaf7883caccac24a6aa54b",
+        "f04f9ecc756748eb6410b6bdad1fca06be7131e5"
+      ]
+    },
+    {
+      "id": "S49",
+      "type": "slice",
+      "parent": "F8",
+      "title": "Locales comprobados y suelo limpio",
+      "functional": "Cada local abierto es un comercio que Google Maps muestra en ese edificio, y los estacionamientos, las islas y las aceras no tienen pedazos sueltos.",
+      "test": "npx playwright test tests/e2e/shop-signs.spec.ts tests/e2e/clean-ground.spec.ts",
+      "priority": 14,
+      "state": "done",
+      "closed_at": "2026-12-25",
+      "evidence": [
+        "2cfbd56058ddb6b0278a433193683c71ac0e6216",
+        "7173cc2b639a1aa5a0b1c8f19a9cfd6b8ee6cbfe",
+        "9b6a07d6ca0dc5ad0de1462fa1e08bf6fe7a8ca7"
+      ]
     }
   ]
 }
